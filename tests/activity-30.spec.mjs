@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import fs from 'node:fs/promises';
 import {activities,base} from './common.mjs';
 test('30 — complete journey, all videos, four task types, medals, report and restart',async({page})=>{
- await page.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>External isolated</title>'}));
+ await page.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.fulfill({status:200,contentType:'text/html',body:'<!doctype html><html lang="pt-BR"><title>External isolated</title><body data-video="'+new URL(r.request().url()).searchParams.get('v')+'">Player isolado</body></html>'}));
  await page.goto('/'+activities[29].path);
  const answers=[[1,2,0,3],1,[1,2,0],0,[2,1,0],1,0,[0,2],1,[1,2,0,3],[1,2,0],0,[2,0,1],2,[1,3],1,2,[0,2],[1,2,0],1];
  const seen=new Set(),task=page.locator('#task');
@@ -10,7 +10,7 @@ test('30 — complete journey, all videos, four task types, medals, report and r
  for(let i=0;i<20;i++){
   seen.add(await page.locator('#player').getAttribute('src'));
   const playerFrame=page.frameLocator('#player');
-  if(i%2===0){await expect(playerFrame.locator('title')).toHaveText('External isolated');await playerFrame.locator('body').evaluate((b,i)=>b.dataset.testMission=String(i),i);}else{await expect(playerFrame.locator('body')).toHaveAttribute('data-test-mission',String(i-1));}
+  if(i%2===0){const expected=new URL(await page.locator('#player').getAttribute('src')).searchParams.get('v');await page.locator('#player').scrollIntoViewIfNeeded();await expect(playerFrame.locator('body')).toHaveAttribute('data-video',expected);await playerFrame.locator('body').evaluate((b,i)=>b.dataset.testMission=String(i),i);}else{await expect(playerFrame.locator('body')).toHaveAttribute('data-test-mission',String(i-1));}
   await expect(page.locator('#stage')).toContainText('Missão '+(Math.floor(i/2)+1)+' de 10');
   const order=task.locator('.order-row'),selects=task.locator('select'),inputs=task.locator('input');
   if(await order.count()){

@@ -65,8 +65,9 @@ test('30 all missions, end and restart cover ten URLs',async({page})=>{
  const a=activities[29];await isolate(page);await page.goto('/'+a.path);const seen=new Set();
  for(let i=0;i<20;i++){
   for(const v of await inspect(page,a))seen.add(v);
-  const task=page.locator('#task'),radios=task.locator('input[type=radio],input[type=checkbox]'),selects=task.locator('select');
+  const task=page.locator('#task'),radios=task.locator('input[type=radio]'),checks=task.locator('input[type=checkbox]'),selects=task.locator('select');
   if(await radios.count())await radios.first().check();
+  else if(await checks.count()){const instruction=await page.locator('#instructions').textContent(),required=Number(instruction.match(/exatamente (\d+)/)?.[1]);expect(required).toBeGreaterThan(0);for(let j=0;j<required;j++)await checks.nth(j).check();}
   else if(await selects.count())for(let j=0;j<await selects.count();j++)await selects.nth(j).selectOption(String(j));
   await page.locator('#submit').click();await expect(page.locator('#next')).toBeVisible();await page.locator('#next').click();
  }

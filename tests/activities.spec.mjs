@@ -41,6 +41,7 @@ for(const a of activities){
   try{
    const response=await page.goto('/'+a.path,{waitUntil:'domcontentloaded'});expect(response?.status()).toBe(200);
    await expect(page.locator('main[data-activity-region="main"]')).toBeVisible();
+   audit.performance={htmlBytes:fs.statSync(a.path).size,...await page.evaluate(()=>{const n=performance.getEntriesByType('navigation')[0];return {domContentLoadedMs:Math.round(n.domContentLoadedEventEnd),responseEndMs:Math.round(n.responseEnd),domElements:document.querySelectorAll('*').length,externalMediaIsolated:true};})};
    await phase('initial DOM',async()=>{audit.runtime=await inspect(page,a);});
    await phase('interaction',async()=>{
     const [selector,action,value,observed,rule]=interactions[a.id];const input=page.locator(selector),watch=page.locator(observed);
@@ -51,10 +52,17 @@ for(const a of activities){
    await phase('post-interaction DOM',async()=>{audit.afterInteraction=await inspect(page,a);});
    for(const width of widths)await phase('viewport '+width,async()=>{await page.setViewportSize({width,height:850});const overflow=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,content:document.documentElement.scrollWidth}));audit.widths.push({width,...overflow,overflow:Math.max(0,overflow.content-overflow.viewport)});if(width===390||width===1440)audit.axe.push({width,...await scan(page)});});
    await phase('iframe',async()=>{const embed=await page.goto('/__embed-test?path='+encodeURIComponent(a.path),{waitUntil:'domcontentloaded'});expect(embed?.status()).toBe(200);const frame=page.frameLocator('iframe[title="Activity"]');await expect(frame.locator('main[data-activity-region="main"]')).toBeVisible();await expect(frame.locator('iframe').first()).toBeAttached();});
+   await phase('cross-origin Moodle-like iframe',async()=>{
+    const origin='http://127.0.0.1:4174',url=origin+'/__moodle-fixture';
+    await page.route(url,r=>r.fulfill({status:200,contentType:'text/html',body:'<!doctype html><html lang="pt-BR"><title>Moodle-like external content fixture</title><iframe title="Activity" src="'+base+'/'+a.path+'" style="width:100%;height:800px;border:0" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></html>'}));
+    await page.goto(url,{waitUntil:'domcontentloaded'});const frame=page.frameLocator('iframe[title="Activity"]'),main=frame.locator('main[data-activity-region="main"]');await expect(main).toBeVisible();await expect(frame.locator('iframe[data-panda-player]').first()).toBeAttached();
+    const info=await main.evaluate(()=>{let isolated=false;try{void window.parent.location.href;}catch(e){isolated=e.name==='SecurityError';}return {origin:location.origin,isolated};});expect(info).toEqual({origin:base,isolated:true});audit.crossOriginEmbed=info;
+   });
    if(strict){await phase('overflow',async()=>expect(audit.widths.filter(w=>w.overflow>2)).toEqual([]));await phase('axe violations',async()=>expect(audit.axe.flatMap(x=>x.violations)).toEqual([]));}
    expect(log.javascript,'uncaught JS errors').toEqual([]);expect(log.internal,'local network errors').toEqual([]);expect(audit.errors,'functional phases').toEqual([]);
   }finally{
    save('activity-'+a.id+'.json',audit);
+   console.log('PRODUCTION-AUDIT '+JSON.stringify({id:a.id,axe:audit.axe.map(s=>({width:s.width,violations:s.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)})),incomplete:s.incomplete.length})),overflow:audit.widths.filter(w=>w.overflow>2),javascript:audit.network.javascript,console:audit.network.console,localNetwork:audit.network.internal,errors:audit.errors,performance:audit.performance,crossOriginEmbed:audit.crossOriginEmbed}));
    await info.attach('activity-audit.json',{body:JSON.stringify(audit,null,2),contentType:'application/json'});
   }
  });
