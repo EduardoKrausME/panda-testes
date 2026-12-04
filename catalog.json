@@ -229,6 +229,25 @@
         "https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=ce65fa8f-d9ed-4c24-aeab-f7e5337789b1"
       ],
       "next": 30
+    },
+    {
+      "id": 30,
+      "title": "A grande jornada do conhecimento científico",
+      "path": "30-jornada-conhecimento/index.html",
+      "video": "https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=864a3c37-7759-4e96-bb0b-1b552f802025",
+      "videos": [
+        "https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=864a3c37-7759-4e96-bb0b-1b552f802025",
+        "https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=fde6bb23-3e2f-42a4-97a9-0abe9593a879",
+        "https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=98cc7197-a399-4406-b11e-4c72aef6c54a",
+        "https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=95b13bce-036b-46d7-bc04-7ac615ea9a5f",
+        "https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=d7d369e4-e397-4065-92bd-4320c15f55c8",
+        "https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=3a486aac-9b38-46c4-924e-8c5914622e2f",
+        "https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=dcc0c6f8-55c0-43fa-b677-908d19b2ba5b",
+        "https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=36ee8b4c-2045-42ca-a9af-29615c3734c8",
+        "https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=029f4f74-766d-4764-add4-25e0e631eba3",
+        "https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=ce65fa8f-d9ed-4c24-aeab-f7e5337789b1"
+      ],
+      "next": null
     }
   ]
 }
