@@ -35,9 +35,9 @@ for(const a of activities)test('architecture '+a.id+' — '+a.title,()=>{
  const media=sections.filter(s=>attr(s,'data-activity-media')==='true');assert.ok(media.length>0);
  for(const s of media)assert.ok(walk(s).some(n=>n.tagName==='iframe'||['player','players'].includes(attr(n,'id'))),'media section must contain player or mount');
  for(const f of byTag('iframe'))assert.ok(media.some(s=>walk(s).includes(f)));
- const closings=nodes.filter(n=>attr(n,'data-activity-closing')==='true');assert.ok(closings.length<=1);const closing=closings[0];if(closing)assert.equal(closing.tagName,'footer');
+ const closings=nodes.filter(n=>attr(n,'data-activity-closing')==='true');assert.equal(closings.length,0);const closing=null;
  for(const n of byTag('nav'))assert.equal(attr(n,'data-activity-region'),'navigation');
- for(const n of byTag('footer'))assert.equal(attr(n,'data-activity-region'),'footer');
+ assert.equal(byTag('footer').length,0);
  const scripts=byTag('script'),styles=byTag('style');
  assert.ok(scripts.length&&styles.length);
  for(const n of scripts){assert.equal(n.parentNode,body);assert.ok(!attr(n,'src'));assert.ok(n.sourceCodeLocation.startOffset>=main.sourceCodeLocation.endOffset);}

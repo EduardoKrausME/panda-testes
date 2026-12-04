@@ -11,7 +11,7 @@ for(const a of activities){
   else{await expect(main).toHaveAccessibleName(/\S/);await expect(page.locator('#activity-title')).toHaveCount(0);}
   const media=page.locator('[data-activity-media="true"]');
   await expect(media.first().locator('iframe').first()).toBeAttached();
-  await expect(page.locator('[data-activity-closing="true"]')).toHaveCount(a.id>=21&&a.id!==29?1:0);
+  await expect(page.locator('footer,[data-activity-closing="true"]')).toHaveCount(0);
   for(const section of await page.locator('[data-activity-region="section"]').all()){
    const label=await section.getAttribute('aria-labelledby');
    const heading=section.locator('h2').first();

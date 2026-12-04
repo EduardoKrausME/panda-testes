@@ -8,6 +8,17 @@ export function stripCollectionChrome(h,a){
  h=h.replace(/<nav\b(?=[^>]*data-collection-nav="1")[^>]*>[\s\S]*?<\/nav>/g,"")
     .replace(/<style data-collection-design="1">[\s\S]*?<\/style>/g,"")
     .replace(/<footer\b[^>]*>\s*<\/footer>/g,"");
+ const footerPattern=/<footer data-activity-region="footer" data-activity-closing="true">[\s\S]*?<\/footer>/g;
+ const footer=[...h.matchAll(footerPattern)];
+ if(footer.length){
+  if(footer.length!==1)throw Error("Unexpected footer "+a.id);
+  let preserve="";
+  if(a.id===21){const p=footer[0][0].match(/<p>Referências:[\s\S]*?<\/p>/);if(!p)throw Error("Missing references");preserve=p[0];}
+  if(a.id===24)preserve="<p>Material histórico e educacional, não orientação clínica.</p>";
+  if(a.id===26)preserve="<p>Ilustração esquemática original, sem pretensão de reproduzir a planta histórica.</p>";
+  h=h.replace(footerPattern,"");
+  if(preserve){const end=h.indexOf("</main>"),last=h.lastIndexOf("</section>",end);if(last<0||end<0)throw Error("Missing section");h=h.slice(0,last)+preserve+h.slice(last);}
+ }
  const headerPattern=/<header data-activity-region="header" data-activity-intro="true">[\s\S]*?<\/header>/g;
  const intro=[...h.matchAll(headerPattern)];
  if(intro.length){

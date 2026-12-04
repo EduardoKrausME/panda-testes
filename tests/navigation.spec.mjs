@@ -7,7 +7,7 @@ async function verify(scope){
  await expect(scope.locator('main[data-activity-region="main"]')).toBeVisible();
  await expect(scope.locator('[data-collection-nav],[data-collection-position],[data-collection-link]')).toHaveCount(0);
  await expect(scope.locator('header[data-activity-region="header"]')).toHaveCount(0);
- await expect(scope.locator('footer nav,footer button')).toHaveCount(0);
+ await expect(scope.locator('footer,[data-activity-closing="true"]')).toHaveCount(0);
 }
 for(const a of activities)test('standalone activity '+a.id,async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));await isolate(page);

@@ -7,3 +7,5 @@ Cabeçalhos meramente identificadores foram removidos, mantendo os títulos, int
 npm run navigation:sync remove elementos antigos caso reapareçam, sem recriar navegação. npm run test:navigation valida o catálogo, a ausência de elementos de coleção e a preservação do título. Playwright verifica as páginas diretamente e em iframe local. O catálogo não indica conclusão individual nem envia notas ao Moodle.
 
 Os 21 cabeçalhos introdutórios também foram removidos por completo. A identificação do conteúdo permanece nos metadados e no nome acessível do main. As nove seções hero independentes não são cabeçalhos HTML e foram preservadas.
+
+Os nove rodapés restantes também foram removidos. As referências da atividade 21 e os avisos de contexto das atividades 24 e 26 foram transferidos para a última seção de conteúdo. As 30 atividades não possuem rodapé HTML.

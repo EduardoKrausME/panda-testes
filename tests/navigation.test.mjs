@@ -21,7 +21,7 @@ for(const a of activities)test('standalone activity '+a.id,()=>{
  const headers=nodes.filter(n=>n.tagName==='header');
  assert.equal(headers.length,0);
  const footers=nodes.filter(n=>n.tagName==='footer');
- for(const f of footers){assert.ok(plain(f).trim());assert.ok(!walk(f).some(n=>n.tagName==='button'||n.tagName==='nav'));assert.ok(!/Atividade\s+\d+\s+de\s+30/i.test(plain(f)));}
+ assert.equal(footers.length,0);
  assert.equal(nodes.filter(n=>n.tagName==='h1').length,a.id>=21&&a.id!==29?1:0);
  report.push({id:a.id,standalone:true,header:headers.length,footer:footers.length});
 });
