@@ -4,9 +4,9 @@ async function isolate(page){
  await page.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.request().resourceType()==='document'?r.fulfill({status:200,contentType:'text/html',body:'<!doctype html><html lang="pt-BR"><title>Player isolado</title></html>'}):r.abort());
 }
 async function verify(scope){
- await expect(scope.locator('#activity-title')).toBeVisible();
+ await expect(scope.locator('main[data-activity-region="main"]')).toBeVisible();
  await expect(scope.locator('[data-collection-nav],[data-collection-position],[data-collection-link]')).toHaveCount(0);
- await expect(scope.locator('header:not(:has(h1))')).toHaveCount(0);
+ await expect(scope.locator('header[data-activity-region="header"]')).toHaveCount(0);
  await expect(scope.locator('footer nav,footer button')).toHaveCount(0);
 }
 for(const a of activities)test('standalone activity '+a.id,async({page})=>{
@@ -19,8 +19,12 @@ for(const a of activities)test('standalone activity '+a.id,async({page})=>{
  expect(new URL(page.url()).pathname).toBe('/__embed-test');expect(errors).toEqual([]);
  save('collection-nav-'+a.id+'.json',{id:a.id,standalone:true,nestedIframe:true});
 });
-test('catalog links still open all activities and do not imply completion',async({page})=>{
- await isolate(page);await page.goto('/index.html');await expect(page.locator('main article')).toHaveCount(30);
- await page.locator('a[href="'+activities[0].path+'"]').click();await verify(page);
- await page.goto('/index.html');await page.locator('a[href="'+activities[29].path+'"]').click();await verify(page);await expect(page.locator('#report')).toBeHidden();
+test('catalog links still open activities without implying completion',async({page})=>{
+ await isolate(page);await page.goto('/index.html');await expect(page.locator('.example-card')).toHaveCount(30);
+ for(const a of [activities[0],activities[29]]){
+  await page.locator('.card-link[href="'+a.path+'"]').click();
+  const preview=page.frameLocator('#large-frame');await verify(preview);
+  if(a.id===30)await expect(preview.locator('#report')).toBeHidden();
+  await page.locator('#close-dialog').click();
+ }
 });

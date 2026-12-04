@@ -17,12 +17,14 @@ for(const a of activities)test('architecture '+a.id+' — '+a.title,()=>{
  assert.ok(doc.childNodes.some(n=>n.nodeName==='#documentType'&&n.name==='html'));
  const description=one(n=>n.tagName==='meta'&&attr(n,'name')==='description','description');
  assert.equal(description.parentNode,head);assert.ok(attr(description,'content').trim().length>10);
- const main=byRegion('main'),title=one(n=>n.tagName==='h1','h1'),intro=one(n=>attr(n,'data-activity-intro')==='true','intro');
- assert.equal(main.tagName,'main');assert.equal(byTag('main').length,1);assert.equal(byTag('header').length,intro.tagName==='header'?1:0);assert.equal(attr(title,'id'),'activity-title');
- assert.equal(attr(main,'aria-labelledby'),'activity-title');assert.ok(walk(intro).includes(title));
- assert.ok((intro.tagName==='header'&&attr(intro,'data-activity-region')==='header')||(intro.tagName==='section'&&attr(intro,'data-activity-region')==='intro'));
+ const main=byRegion('main'),hasHero=a.id>=21&&a.id!==29;
+ assert.equal(main.tagName,'main');assert.equal(byTag('main').length,1);assert.equal(byTag('header').length,0);
+ assert.equal(byTag('h1').length,hasHero?1:0);
+ const intros=nodes.filter(n=>attr(n,'data-activity-intro')==='true');assert.equal(intros.length,hasHero?1:0);
+ if(hasHero){const intro=intros[0],title=byTag('h1')[0];assert.equal(intro.tagName,'section');assert.equal(attr(intro,'data-activity-region'),'intro');assert.equal(attr(title,'id'),'activity-title');assert.equal(attr(main,'aria-labelledby'),'activity-title');assert.ok(walk(intro).includes(title));}
+ else{assert.ok(attr(main,'aria-label')?.trim());assert.equal(attr(main,'aria-labelledby'),undefined);}
  const sections=nodes.filter(n=>attr(n,'data-activity-region')==='section');
- assert.ok(sections.length>0);assert.equal(sections.length,byTag('section').length-(intro.tagName==='section'?1:0));
+ assert.ok(sections.length>0);assert.equal(sections.length,byTag('section').length-(hasHero?1:0));
  const ids=nodes.map(n=>attr(n,'id')).filter(Boolean);assert.equal(ids.length,new Set(ids).size,'duplicate ids');
  for(const [i,s] of sections.entries()){
   assert.equal(s.tagName,'section');assert.ok(walk(main).includes(s));

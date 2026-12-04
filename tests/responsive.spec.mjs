@@ -49,7 +49,7 @@ for(const a of activities)test('responsive matrix '+a.id,async({page},info)=>{
    expect(g.scroll).toBeGreaterThan(g.width);expect(g.delta).toBeGreaterThan(0);
   }
   await page.goto('/__embed-test?path='+encodeURIComponent(a.path),{waitUntil:'domcontentloaded'});
-  const frame=page.frameLocator('iframe[title="Activity"]');await expect(frame.locator('h1')).toBeVisible();
+  const frame=page.frameLocator('iframe[title="Activity"]');await expect(frame.locator('main[data-activity-region="main"]')).toBeVisible();
   // FrameLocator has no evaluate; evaluate inside the actual activity frame.
   const inner=await page.locator('iframe[title="Activity"]').elementHandle(),f=await inner.contentFrame();
   for(const [width,height] of [[320,720],[390,844],[844,390],[1024,768]]){

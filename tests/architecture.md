@@ -19,3 +19,5 @@ Executar `npm run test:architecture` e `npm run test:browser`. O relatório `arc
 
 
 Atualização: cabeçalhos apenas identificadores e navegação de coleção foram removidos. O título e a introdução continuam obrigatórios; o cabeçalho semântico só existe se contiver a introdução. Rodapé é opcional e contém apenas conteúdo pertinente, como créditos e referências. Consulte tests/navigation.md.
+
+Atualização: o cabeçalho introdutório HTML foi removido nas 21 atividades que o utilizavam. O main recebe aria-label com o título anterior; as nove seções hero independentes permanecem com H1 e aria-labelledby. Os avisos didáticos das atividades 06 e 10 permanecem na primeira seção. Não há cabeçalhos de coleção nas atividades.

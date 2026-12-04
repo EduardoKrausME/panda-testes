@@ -19,10 +19,10 @@ for(const a of activities)test('standalone activity '+a.id,()=>{
  for(const k of ['data-collection-nav','data-collection-design','data-collection-position','data-collection-link'])assert.ok(!nodes.some(n=>attr(n,k)!==undefined),k);
  assert.equal(stripCollectionChrome(h,a),h);
  const headers=nodes.filter(n=>n.tagName==='header');
- for(const header of headers){assert.ok(walk(header).some(n=>n.tagName==='h1'));assert.ok(!/atividade\s+\d+/i.test(plain(header)));}
+ assert.equal(headers.length,0);
  const footers=nodes.filter(n=>n.tagName==='footer');
  for(const f of footers){assert.ok(plain(f).trim());assert.ok(!walk(f).some(n=>n.tagName==='button'||n.tagName==='nav'));assert.ok(!/Atividade\s+\d+\s+de\s+30/i.test(plain(f)));}
- assert.equal(nodes.filter(n=>n.tagName==='h1').length,1);
+ assert.equal(nodes.filter(n=>n.tagName==='h1').length,a.id>=21&&a.id!==29?1:0);
  report.push({id:a.id,standalone:true,header:headers.length,footer:footers.length});
 });
 test.after(()=>save('navigation.json',{version:2,activities:report}));

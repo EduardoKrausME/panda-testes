@@ -8,16 +8,18 @@ export function stripCollectionChrome(h,a){
  h=h.replace(/<nav\b(?=[^>]*data-collection-nav="1")[^>]*>[\s\S]*?<\/nav>/g,"")
     .replace(/<style data-collection-design="1">[\s\S]*?<\/style>/g,"")
     .replace(/<footer\b[^>]*>\s*<\/footer>/g,"");
- h=h.replace(/<header\b[^>]*>[\s\S]*?<\/header>/g,header=>{
-  if(!header.includes('id="activity-title"')){
-   if(header.includes('data-activity-intro="true"'))throw Error("Unexpected introduction "+a.id);
-   return "";
-  }
-  if([19,20,29].includes(a.id))return header.replace(/<div class="tag">[^<]*ATIVIDADE \d{2}<\/div>/,"");
-  return header.replace(/ · ATIVIDADE \d{2}(?=<\/)/g,"").replace(/Atividade \d{2} \/ 30 · /g,"");
- });
+ const headerPattern=/<header data-activity-region="header" data-activity-intro="true">[\s\S]*?<\/header>/g;
+ const intro=[...h.matchAll(headerPattern)];
+ if(intro.length){
+  if(intro.length!==1)throw Error("Unexpected header "+a.id);
+  const title=intro[0][0].match(/<h1 id="activity-title">([^<]+)<\/h1>/)?.[1];
+  if(!title)throw Error("Missing title "+a.id);
+  const notices=intro[0][0].match(/<p class="(?:notice|muted)">[\s\S]*?<\/p>/g)||[];
+  h=h.replace(headerPattern,"").replace('<main data-activity-region="main" aria-labelledby="activity-title">','<main data-activity-region="main" aria-label="'+title.replaceAll('"','&quot;')+'">');
+  if(notices.length)h=h.replace(/(<section\b[^>]*data-activity-section="01"[^>]*>[\s\S]*?<\/h2>)/,m=>m+notices.join(""));
+ }
  if(a.id===22)h=h.replace('<p class="eyebrow">História da ciência brasileira</p>','<p class="eyebrow">História da ciência brasileira · 1928 a 2014</p>');
  if(a.id===26)h=h.replace('<p class="eyebrow">Administração, história e ciência</p>','<p class="eyebrow">Rio de Janeiro · 1903</p>');
- for(const re of [/<script\b[^>]*>[\s\S]*?<\/script>/g,/<svg\b[^>]*>[\s\S]*?<\/svg>/g,/<iframe\b[^>]*>/g,/<h1\b[^>]*>[\s\S]*?<\/h1>/g])if(JSON.stringify(old.match(re))!==JSON.stringify(h.match(re)))throw Error("Protected content "+a.id);
+ for(const re of [/<script\b[^>]*>[\s\S]*?<\/script>/g,/<svg\b[^>]*>[\s\S]*?<\/svg>/g,/<iframe\b[^>]*>/g])if(JSON.stringify(old.match(re))!==JSON.stringify(h.match(re)))throw Error("Protected content "+a.id);
  return h;
 }

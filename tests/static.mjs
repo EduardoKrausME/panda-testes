@@ -25,6 +25,7 @@ for(const a of activities){
  if(!fs.existsSync(a.path)){error('Missing file');continue;}
  if(!homeLinks.some(v=>target(v,'index.html')?.rel===a.path))error('Missing index link');
  const {html,nodes,errors,ids}=read(a.path);
+ if(nodes.some(n=>n.tagName==='header'&&attr(n)['data-activity-region']==='header'))error('Standalone activity header must be absent');
  // Editorial standard for learner-facing text, including inline data and scripts.
  const typographic=/[\u2013\u2014\u2018\u2019\u201c\u201d]|&(?:mdash|ndash|ldquo|rdquo|lsquo|rsquo);|&#(?:0*821[1267]|0*822[01]|x0*201[3489cd]);/gi;
  for(const m of html.matchAll(typographic))error('Forbidden typographic punctuation at source offset '+m.index);

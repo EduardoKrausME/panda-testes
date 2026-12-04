@@ -40,7 +40,7 @@ for(const a of activities){
   async function phase(name,fn){try{await fn();}catch(e){audit.errors.push({phase:name,message:String(e)});}}
   try{
    const response=await page.goto('/'+a.path,{waitUntil:'domcontentloaded'});expect(response?.status()).toBe(200);
-   await expect(page.locator('h1')).toBeVisible();
+   await expect(page.locator('main[data-activity-region="main"]')).toBeVisible();
    await phase('initial DOM',async()=>{audit.runtime=await inspect(page,a);});
    await phase('interaction',async()=>{
     const [selector,action,value,observed,rule]=interactions[a.id];const input=page.locator(selector),watch=page.locator(observed);
@@ -50,7 +50,7 @@ for(const a of activities){
    });
    await phase('post-interaction DOM',async()=>{audit.afterInteraction=await inspect(page,a);});
    for(const width of widths)await phase('viewport '+width,async()=>{await page.setViewportSize({width,height:850});const overflow=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,content:document.documentElement.scrollWidth}));audit.widths.push({width,...overflow,overflow:Math.max(0,overflow.content-overflow.viewport)});if(width===390||width===1440)audit.axe.push({width,...await scan(page)});});
-   await phase('iframe',async()=>{const embed=await page.goto('/__embed-test?path='+encodeURIComponent(a.path),{waitUntil:'domcontentloaded'});expect(embed?.status()).toBe(200);const frame=page.frameLocator('iframe[title="Activity"]');await expect(frame.locator('h1')).toBeVisible();await expect(frame.locator('iframe').first()).toBeAttached();});
+   await phase('iframe',async()=>{const embed=await page.goto('/__embed-test?path='+encodeURIComponent(a.path),{waitUntil:'domcontentloaded'});expect(embed?.status()).toBe(200);const frame=page.frameLocator('iframe[title="Activity"]');await expect(frame.locator('main[data-activity-region="main"]')).toBeVisible();await expect(frame.locator('iframe').first()).toBeAttached();});
    if(strict){await phase('overflow',async()=>expect(audit.widths.filter(w=>w.overflow>2)).toEqual([]));await phase('axe violations',async()=>expect(audit.axe.flatMap(x=>x.violations)).toEqual([]));}
    expect(log.javascript,'uncaught JS errors').toEqual([]);expect(log.internal,'local network errors').toEqual([]);expect(audit.errors,'functional phases').toEqual([]);
   }finally{

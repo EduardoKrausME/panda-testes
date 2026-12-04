@@ -5,3 +5,5 @@ O catálogo JSON mantém a ordem e os caminhos das 30 atividades, e o index mant
 Cabeçalhos meramente identificadores foram removidos, mantendo os títulos, introduções e etiquetas temáticas pertinentes. Rodapés vazios foram removidos; créditos, fontes e avisos educacionais foram mantidos. Controles pedagógicos e links relacionados permanecem.
 
 npm run navigation:sync remove elementos antigos caso reapareçam, sem recriar navegação. npm run test:navigation valida o catálogo, a ausência de elementos de coleção e a preservação do título. Playwright verifica as páginas diretamente e em iframe local. O catálogo não indica conclusão individual nem envia notas ao Moodle.
+
+Os 21 cabeçalhos introdutórios também foram removidos por completo. A identificação do conteúdo permanece nos metadados e no nome acessível do main. As nove seções hero independentes não são cabeçalhos HTML e foram preservadas.

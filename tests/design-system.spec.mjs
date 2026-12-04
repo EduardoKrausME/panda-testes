@@ -11,7 +11,7 @@ for(const a of activities)test('visual contract '+a.id,async({page},info)=>{
  for(const width of widths){
   await page.setViewportSize({width,height:900});
   const inspect=()=>page.evaluate(()=>{
-   const main=document.querySelector('[data-activity-region="main"]'),title=document.querySelector('#activity-title'),section=document.querySelector('[data-activity-region="section"]'),s=e=>getComputedStyle(e);
+   const main=document.querySelector('[data-activity-region="main"]'),title=document.querySelector('#activity-title')||document.querySelector('[data-activity-region="section"] h2'),section=document.querySelector('[data-activity-region="section"]'),s=e=>getComputedStyle(e);
    const elements=[...document.querySelectorAll('main,section,svg,iframe,button,input,select,textarea,[hidden]')];
    return {body:s(document.body).backgroundColor,ink:s(document.body).color,font:s(title).fontFamily,titleSize:s(title).fontSize,mainWidth:s(main).maxWidth,section:s(section).backgroundColor,radius:s(section).borderRadius,sectionPadding:s(section).paddingTop,overflow:Math.max(0,document.documentElement.scrollWidth-document.documentElement.clientWidth),display:elements.map(e=>s(e).display),buttons:[...document.querySelectorAll('button')].slice(0,20).map(e=>({label:e.textContent.trim().slice(0,80),background:s(e).backgroundColor,color:s(e).color,border:s(e).borderRadius})),progress:[...document.querySelectorAll('progress')].map(e=>s(e).accentColor)};
   });
