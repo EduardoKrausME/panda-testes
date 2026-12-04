@@ -54,6 +54,72 @@ iframe[data-panda-player="1"] {
 }
 [data-panda-controls] a, a[data-panda-open] { overflow-wrap: anywhere; }
 [data-panda-controls][hidden] { display: none; }
+</style><style data-collection-design="1">
+/* Shared collection navigation v1 */
+nav[data-collection-nav="1"] {
+  display: block;
+  clear: both;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 18px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--pv-line);
+  font: 400 .95rem/1.45 var(--pv-font);
+  color: var(--pv-text);
+}
+[data-collection-nav="1"] .collection-position {
+  display: block;
+  margin: 0 0 12px;
+  font-weight: 700;
+  color: var(--pv-muted);
+}
+[data-collection-nav="1"] .collection-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .65fr) minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+[data-collection-nav="1"] .collection-link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid var(--pv-control-line);
+  border-radius: var(--pv-control-radius);
+  background: var(--pv-surface);
+  color: var(--pv-brand-strong);
+  font-weight: 650;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+[data-collection-nav="1"] .collection-link small {
+  color: var(--pv-muted);
+  font-size: .8rem;
+  font-weight: 500;
+}
+[data-collection-nav="1"] .collection-link[data-collection-link="next"],
+[data-collection-nav="1"] .collection-link[data-collection-link="finish"] {
+  color: #fff;
+  background: var(--pv-brand);
+  border-color: var(--pv-brand);
+}
+[data-collection-nav="1"] .collection-link[data-collection-link="next"] small { color: #fff; }
+[data-collection-nav="1"] .collection-link:hover { text-decoration: underline; }
+[data-collection-nav="1"] .collection-link:focus-visible { outline: 3px solid var(--pv-focus); outline-offset: 2px; }
+[data-collection-nav="1"] .collection-empty {
+  align-self: center;
+  color: var(--pv-muted);
+  font-size: .85rem;
+}
+[data-collection-nav="1"] .collection-note { margin: 10px 0 0; color: var(--pv-muted); font-size: .85rem; }
+@media (max-width: 620px) {
+  [data-collection-nav="1"] .collection-links { grid-template-columns: minmax(0, 1fr); }
+}
 </style><style data-activity-design="1">
 /* Shared visual system v1 - generated inline in every activity.
    Generic rules follow local CSS; specialized selectors keep their specificity.
@@ -237,7 +303,7 @@ section[data-activity-region="section"] {
 <section data-activity-region="section" data-activity-section="03" aria-labelledby="activity-section-03-title"><h2 id="activity-section-03-title">Desafios experimentais</h2><p>Ajuste a bancada para reproduzir cada situação. O botão preparar configura apenas o modo e restaura os controles; você completa o experimento.</p><div class="actions" id="task-list"></div><h3 id="task-title"></h3><p id="task-prompt"></p><div class="actions"><button id="start-task">Preparar experimento</button><button id="check-task">Conferir parâmetros</button><button id="hint-task" class="secondary">Dica</button><button id="reset-tasks" class="secondary">Reiniciar desafios</button></div><p id="task-feedback" class="feedback" role="status"></p><p id="task-hint"></p><p id="task-progress" aria-live="polite">0 de 4 desafios concluídos.</p></section>
 <section data-activity-region="section" data-activity-section="04" aria-labelledby="activity-section-04-title"><h2 id="activity-section-04-title">Por que o calibre importa tanto?</h2><p>A equação de Hagen-Poiseuille descreve o escoamento laminar, estacionário, plenamente desenvolvido, de um fluido newtoniano incompressível em um tubo cilíndrico rígido. Considerando o raio r, comprimento L e viscosidade η:</p><div class="formula">R = 8ηL/(πr⁴) · Q = ΔP/R · v = Q/A</div><p>No modelo normalizado, a resistência relativa é dada por (η/η₀) × (L/L₀) ÷ (d/d₀)⁴. Como o raio é metade do diâmetro, a razão de diâmetros é igual à razão de raios.</p><p>Em um tubo com metade do diâmetro original, a resistência teórica é 16 vezes maior, com as demais condições constantes. Isso não significa que a pressão arterial de uma pessoa ficará 16 vezes maior.</p><div class="grid"><div class="card"><h3>Fluxo constante</h3><p>Se a resistência aumenta, a diferença de pressão necessária também aumenta. A velocidade média cresce se a área diminui.</p></div><div class="card"><h3>Diferença de pressão constante</h3><p>Se a resistência aumenta, o fluxo diminui. Com as demais condições constantes, neste modelo a velocidade média também diminui quando o diâmetro diminui.</p></div></div><h3 style="margin-top:18px">Relação com a circulação real</h3><p>Na circulação sistêmica, a diferença entre pressão arterial média e pressão atrial direita está relacionada ao débito cardíaco e à resistência vascular sistêmica. A vasodilatação pode reduzir a resistência, mas o organismo também modifica débito cardíaco, tônus vascular e volume. A ECA participa de vias que influenciam o tônus, como estudado na atividade anterior. Não há equivalência direta entre o diâmetro de um único vaso e a pressão medida no braço.</p></section>
 <section data-activity-region="section" data-activity-section="05" aria-labelledby="activity-section-05-title"><h2 id="activity-section-05-title">Confira seu entendimento</h2><div id="quiz"></div><p id="score" aria-live="polite">0 de 6 corretas · 0 respondidas</p><button id="reset-quiz" class="secondary">Refazer questões</button></section>
-<section data-activity-region="section" data-activity-section="06" aria-labelledby="activity-section-06-title"><h2 id="activity-section-06-title">Limites e fontes</h2><p>O simulador não usa mmHg, batimentos cardíacos ou dados de pacientes. Não representa pulsatilidade, elasticidade das artérias, comportamento não newtoniano do sangue, autorregulação, redes em paralelo nem efeitos de medicamentos. Os resultados são relativos e exclusivamente educacionais, não servem para diagnóstico ou tratamento.</p><ul><li><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/20-2-blood-flow-blood-pressure-and-resistance" target="_blank" rel="noopener noreferrer">OpenStax, Blood Flow, Blood Pressure, and Resistance</a></li><li><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system" target="_blank" rel="noopener noreferrer">OpenStax, Homeostatic Regulation of the Vascular System</a></li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK538308/" target="_blank" rel="noopener noreferrer">NCBI Bookshelf, Physiology, Peripheral Vascular Resistance</a></li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK470310/" target="_blank" rel="noopener noreferrer">NCBI Bookshelf, Physiology, Cardiovascular Hemodynamics</a></li></ul><p class="muted">SVG e código originais, pontuação local, sem envio de notas ao Moodle.</p></section></main><footer data-activity-region="footer" data-activity-closing="true"><a href="../15-do-veneno-ao-medicamento/index.html">Atividade anterior</a> · <a href="../index.html">Voltar ao catálogo</a></footer><script>"use strict";
+<section data-activity-region="section" data-activity-section="06" aria-labelledby="activity-section-06-title"><h2 id="activity-section-06-title">Limites e fontes</h2><p>O simulador não usa mmHg, batimentos cardíacos ou dados de pacientes. Não representa pulsatilidade, elasticidade das artérias, comportamento não newtoniano do sangue, autorregulação, redes em paralelo nem efeitos de medicamentos. Os resultados são relativos e exclusivamente educacionais, não servem para diagnóstico ou tratamento.</p><ul><li><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/20-2-blood-flow-blood-pressure-and-resistance" target="_blank" rel="noopener noreferrer">OpenStax, Blood Flow, Blood Pressure, and Resistance</a></li><li><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system" target="_blank" rel="noopener noreferrer">OpenStax, Homeostatic Regulation of the Vascular System</a></li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK538308/" target="_blank" rel="noopener noreferrer">NCBI Bookshelf, Physiology, Peripheral Vascular Resistance</a></li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK470310/" target="_blank" rel="noopener noreferrer">NCBI Bookshelf, Physiology, Cardiovascular Hemodynamics</a></li></ul><p class="muted">SVG e código originais, pontuação local, sem envio de notas ao Moodle.</p></section></main><footer data-activity-region="footer" data-activity-closing="true"><nav aria-label="Navegação da coleção" data-activity-region="navigation" data-collection-nav="1"><p class="collection-position" data-collection-position="16" aria-label="Posição na coleção">Atividade 16 de 30</p><div class="collection-links"><a class="collection-link" data-collection-link="previous" href="../15-do-veneno-ao-medicamento/index.html" target="_self">← Atividade anterior<small>15 · Do veneno ao medicamento</small></a><a class="collection-link" data-collection-link="catalog" href="../index.html" target="_self">Catálogo de atividades</a><a class="collection-link" data-collection-link="next" href="../17-caminho-descoberta-cientifica/index.html" target="_self">Próxima atividade →<small>17 · O caminho de uma descoberta científica</small></a></div><p class="collection-note">A posição indica a ordem na coleção, não o progresso individual.</p></nav></footer><script>"use strict";
 function solve(d,mu,L,mode,drive){if(![d,mu,L,drive].every(x=>Number.isFinite(x)&&x>0)||!["flow","pressure"].includes(mode))throw Error("Parâmetros inválidos");const R=mu*L/Math.pow(d,4),Q=mode==="flow"?drive:drive/R,P=mode==="pressure"?drive:Q*R,V=Q/(d*d);return {R,Q,P,V};}
 function matches(actual,task){return actual.mode===task.mode&&Object.entries(task.target).every(([k,v])=>Math.abs(actual[k]-v)<0.000001);}
 const tasks=[{"title":"Vasoconstrição com fluxo fixo","mode":"flow","prompt":"Mantenha fluxo, viscosidade e comprimento em 100%. Reduza o diâmetro até 80% da referência.","hint":"Compare a diferença de pressão com a referência. A resistência cresce muito mais que a redução percentual do diâmetro.","target":{"d":0.8,"mu":1,"L":1,"drive":1}},{"title":"Vasodilatação com pressão fixa","mode":"pressure","prompt":"Mantenha diferença de pressão, viscosidade e comprimento em 100%. Amplie o diâmetro até 120%.","hint":"Agora é o fluxo que aumenta, pois a diferença de pressão foi mantida fixa.","target":{"d":1.2,"mu":1,"L":1,"drive":1}},{"title":"Mudança de viscosidade","mode":"pressure","prompt":"Mantenha diâmetro, comprimento e diferença de pressão em 100%. Eleve a viscosidade até 150%.","hint":"A resistência aumenta na mesma proporção que a viscosidade; o fluxo cai para dois terços.","target":{"d":1,"mu":1.5,"L":1,"drive":1}},{"title":"Comprimento e demanda de fluxo","mode":"flow","prompt":"Mantenha diâmetro e viscosidade em 100%, comprimento em 125% e fluxo em 120%.","hint":"A diferença de pressão necessária será 1,25 × 1,20 = 1,50 vez a referência.","target":{"d":1,"mu":1,"L":1.25,"drive":1.2}}],questions=[{"q":"Se o diâmetro cair à metade, com comprimento e viscosidade constantes, qual será a resistência relativa?","o":["2 vezes","4 vezes","16 vezes"],"a":2,"f":"R é inversamente proporcional à quarta potência do diâmetro: 1/(0,5⁴) = 16."},{"q":"Com diferença de pressão constante, o que ocorre com o fluxo quando a resistência aumenta?","o":["Diminui","Permanece igual","Aumenta"],"a":0,"f":"Q = ΔP/R. Mantendo ΔP constante, maior resistência implica menor fluxo."},{"q":"Para manter o fluxo em um vaso mais estreito, o que deve acontecer à diferença de pressão?","o":["Diminuir","Aumentar","Desaparecer"],"a":1,"f":"ΔP = Q × R. A bomba precisa produzir maior diferença de pressão para sustentar o mesmo fluxo."},{"q":"Se a viscosidade dobrar e nada mais mudar, a resistência...","o":["Cai à metade","Não muda","Dobra"],"a":2,"f":"A resistência é diretamente proporcional à viscosidade e ao comprimento do tubo no modelo."},{"q":"Com fluxo constante e área transversal menor, a velocidade média...","o":["Aumenta","Diminui","Não muda"],"a":0,"f":"A velocidade média é fluxo dividido pela área transversal. Isso não implica que o fluxo aumentou."},{"q":"Por que este simulador não prevê a pressão de um paciente?","o":["Porque não existe resistência vascular","Porque ignora elasticidade, regulação, pulsações e redes de vasos","Porque o sangue não circula em vasos"],"a":1,"f":"O modelo representa um único tubo rígido idealizado. A circulação real possui mecanismos de regulação e uma rede complexa."}];

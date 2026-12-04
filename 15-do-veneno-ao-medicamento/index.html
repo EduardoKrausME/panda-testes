@@ -54,6 +54,72 @@ iframe[data-panda-player="1"] {
 }
 [data-panda-controls] a, a[data-panda-open] { overflow-wrap: anywhere; }
 [data-panda-controls][hidden] { display: none; }
+</style><style data-collection-design="1">
+/* Shared collection navigation v1 */
+nav[data-collection-nav="1"] {
+  display: block;
+  clear: both;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 18px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--pv-line);
+  font: 400 .95rem/1.45 var(--pv-font);
+  color: var(--pv-text);
+}
+[data-collection-nav="1"] .collection-position {
+  display: block;
+  margin: 0 0 12px;
+  font-weight: 700;
+  color: var(--pv-muted);
+}
+[data-collection-nav="1"] .collection-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .65fr) minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+[data-collection-nav="1"] .collection-link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid var(--pv-control-line);
+  border-radius: var(--pv-control-radius);
+  background: var(--pv-surface);
+  color: var(--pv-brand-strong);
+  font-weight: 650;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+[data-collection-nav="1"] .collection-link small {
+  color: var(--pv-muted);
+  font-size: .8rem;
+  font-weight: 500;
+}
+[data-collection-nav="1"] .collection-link[data-collection-link="next"],
+[data-collection-nav="1"] .collection-link[data-collection-link="finish"] {
+  color: #fff;
+  background: var(--pv-brand);
+  border-color: var(--pv-brand);
+}
+[data-collection-nav="1"] .collection-link[data-collection-link="next"] small { color: #fff; }
+[data-collection-nav="1"] .collection-link:hover { text-decoration: underline; }
+[data-collection-nav="1"] .collection-link:focus-visible { outline: 3px solid var(--pv-focus); outline-offset: 2px; }
+[data-collection-nav="1"] .collection-empty {
+  align-self: center;
+  color: var(--pv-muted);
+  font-size: .85rem;
+}
+[data-collection-nav="1"] .collection-note { margin: 10px 0 0; color: var(--pv-muted); font-size: .85rem; }
+@media (max-width: 620px) {
+  [data-collection-nav="1"] .collection-links { grid-template-columns: minmax(0, 1fr); }
+}
 </style><style data-activity-design="1">
 /* Shared visual system v1 - generated inline in every activity.
    Generic rules follow local CSS; specialized selectors keep their specificity.
@@ -235,7 +301,7 @@ section[data-activity-region="section"] {
 <section data-activity-region="section" data-activity-section="04" aria-labelledby="activity-section-04-title"><h2 id="activity-section-04-title">Formule uma hipótese</h2><p>Se a ECA for inibida, o que acontece com a velocidade das duas reações representadas (formação de angiotensina II e degradação da bradicinina)? Escolha antes de executar o teste.</p><div class="actions" id="pred-options"></div><div class="actions"><button id="test-pred" disabled>Testar hipótese</button><button id="reset-pred" class="secondary">Recomeçar</button></div><p id="pred-feedback" class="feedback" role="status"></p></section>
 <section data-activity-region="section" data-activity-section="05" aria-labelledby="activity-section-05-title"><h2 id="activity-section-05-title">Da observação ao medicamento</h2><p>Selecione cada marco para conhecer a contribuição científica e consultar sua fonte.</p><div class="actions" id="timeline"></div><div class="history"><p class="eyebrow" id="year"></p><h3 id="history-title"></h3><p id="history-body"></p><a id="history-source" target="_blank" rel="noopener noreferrer"></a></div><h3 style="margin-top:22px">Reconstrua a descoberta</h3><p>Organize as etapas do passado ao presente. Use os botões de subir e descer, inclusive pelo teclado.</p><ol id="order"></ol><div class="actions"><button id="check-order">Conferir sequência</button><button id="reset-order" class="secondary">Recomeçar</button></div><p id="order-feedback" class="feedback" role="status"></p></section>
 <section data-activity-region="section" data-activity-section="06" aria-labelledby="activity-section-06-title"><h2 id="activity-section-06-title">Teste seus conhecimentos</h2><div id="quiz"></div><p id="score" aria-live="polite">0 de 6 corretas · 0 respondidas</p><button id="reset-quiz" class="secondary">Refazer questões</button></section>
-<section data-activity-region="section" data-activity-section="07" aria-labelledby="activity-section-07-title"><h2 id="activity-section-07-title">O que o laboratório não representa</h2><p>O esquema não prevê respostas de pacientes, doses, eficácia comparativa nem efeitos sobre a pressão em valores reais. Inibidores da ECA podem ter efeitos adversos, incluindo tosse e angioedema. Nunca manipule serpentes ou venenos, nem use esta atividade para decidir sobre tratamento. O captopril é uma molécula sintética distinta dos componentes do veneno.</p><h3>Fontes científicas</h3><ul><li><a href="https://sites.usp.br/embrapii/descoberta-da-bradicinina-e-desenvolvimento-do-captopril/" target="_blank" rel="noopener noreferrer">USP, Da descoberta da bradicinina ao desenvolvimento do captopril</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1704050/" target="_blank" rel="noopener noreferrer">Ferreira, 1965, A bradykinin-potentiating factor (BPF) present in the venom of Bothrops jararaca</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/4341481/" target="_blank" rel="noopener noreferrer">Ferreira e colaboradores, 1972, Inibição da conversão de angiotensina I e potencialização da bradicinina</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10535891/" target="_blank" rel="noopener noreferrer">Revisão histórica, Sérgio Ferreira and Bothrops jararaca at the Royal College of Surgeons, London</a></li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK535386/" target="_blank" rel="noopener noreferrer">NCBI Bookshelf, Captopril: mecanismo de ação</a></li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK431051/" target="_blank" rel="noopener noreferrer">NCBI Bookshelf, Angiotensin-Converting Enzyme Inhibitors</a></li></ul><p class="muted">Diagramas SVG originais e simplificados. As pontuações são locais, não notas oficiais do Moodle.</p></section></main><footer data-activity-region="footer" data-activity-closing="true"><a href="../14-mulheres-na-ciencia/index.html">Atividade anterior</a> · <a href="../index.html">Voltar ao catálogo</a></footer><script>"use strict";
+<section data-activity-region="section" data-activity-section="07" aria-labelledby="activity-section-07-title"><h2 id="activity-section-07-title">O que o laboratório não representa</h2><p>O esquema não prevê respostas de pacientes, doses, eficácia comparativa nem efeitos sobre a pressão em valores reais. Inibidores da ECA podem ter efeitos adversos, incluindo tosse e angioedema. Nunca manipule serpentes ou venenos, nem use esta atividade para decidir sobre tratamento. O captopril é uma molécula sintética distinta dos componentes do veneno.</p><h3>Fontes científicas</h3><ul><li><a href="https://sites.usp.br/embrapii/descoberta-da-bradicinina-e-desenvolvimento-do-captopril/" target="_blank" rel="noopener noreferrer">USP, Da descoberta da bradicinina ao desenvolvimento do captopril</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1704050/" target="_blank" rel="noopener noreferrer">Ferreira, 1965, A bradykinin-potentiating factor (BPF) present in the venom of Bothrops jararaca</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/4341481/" target="_blank" rel="noopener noreferrer">Ferreira e colaboradores, 1972, Inibição da conversão de angiotensina I e potencialização da bradicinina</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10535891/" target="_blank" rel="noopener noreferrer">Revisão histórica, Sérgio Ferreira and Bothrops jararaca at the Royal College of Surgeons, London</a></li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK535386/" target="_blank" rel="noopener noreferrer">NCBI Bookshelf, Captopril: mecanismo de ação</a></li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK431051/" target="_blank" rel="noopener noreferrer">NCBI Bookshelf, Angiotensin-Converting Enzyme Inhibitors</a></li></ul><p class="muted">Diagramas SVG originais e simplificados. As pontuações são locais, não notas oficiais do Moodle.</p></section></main><footer data-activity-region="footer" data-activity-closing="true"><nav aria-label="Navegação da coleção" data-activity-region="navigation" data-collection-nav="1"><p class="collection-position" data-collection-position="15" aria-label="Posição na coleção">Atividade 15 de 30</p><div class="collection-links"><a class="collection-link" data-collection-link="previous" href="../14-mulheres-na-ciencia/index.html" target="_self">← Atividade anterior<small>14 · Mulheres que abriram caminhos na ciência</small></a><a class="collection-link" data-collection-link="catalog" href="../index.html" target="_self">Catálogo de atividades</a><a class="collection-link" data-collection-link="next" href="../16-simulador-pressao-arterial/index.html" target="_self">Próxima atividade →<small>16 · Simulador de pressão arterial</small></a></div><p class="collection-note">A posição indica a ordem na coleção, não o progresso individual.</p></nav></footer><script>"use strict";
 const refs=[["USP, Da descoberta da bradicinina ao desenvolvimento do captopril","https://sites.usp.br/embrapii/descoberta-da-bradicinina-e-desenvolvimento-do-captopril/"],["Ferreira, 1965, A bradykinin-potentiating factor (BPF) present in the venom of Bothrops jararaca","https://pmc.ncbi.nlm.nih.gov/articles/PMC1704050/"],["Ferreira e colaboradores, 1972, Inibição da conversão de angiotensina I e potencialização da bradicinina","https://pubmed.ncbi.nlm.nih.gov/4341481/"],["Revisão histórica, Sérgio Ferreira and Bothrops jararaca at the Royal College of Surgeons, London","https://pmc.ncbi.nlm.nih.gov/articles/PMC10535891/"],["NCBI Bookshelf, Captopril: mecanismo de ação","https://www.ncbi.nlm.nih.gov/books/NBK535386/"],["NCBI Bookshelf, Angiotensin-Converting Enzyme Inhibitors","https://www.ncbi.nlm.nih.gov/books/NBK431051/"]],milestones=[{"year":"1949","title":"Uma substância produzida no plasma","body":"Maurício Rocha e Silva, Wilson Teixeira Beraldo e Gastão Rosenfeld descreveram a bradicinina, liberada de proteínas plasmáticas pela ação de componentes do veneno da jararaca. A bradicinina é um peptídeo produzido no organismo, não simplesmente um medicamento presente no veneno.","ref":0},{"year":"1965","title":"Uma pista sobre a duração do efeito","body":"Sérgio Henrique Ferreira descreveu o fator potenciador da bradicinina (BPF), uma mistura de pequenos peptídeos do veneno que aumentava os efeitos da bradicinina. A observação abriu caminho para investigar sua inativação enzimática.","ref":1},{"year":"1970 a 1972","title":"Duas vias, uma enzima","body":"Estudos de Ferreira e outros pesquisadores relacionaram peptídeos potenciadores à inibição da enzima conversora de angiotensina (ECA), que também degrada bradicinina.","ref":2},{"year":"1977","title":"Do alvo biológico ao captopril","body":"David Cushman, Miguel Ondetti e colaboradores desenvolveram o captopril, uma pequena molécula sintética que inibe a ECA. O medicamento não é veneno purificado: sua criação envolveu desenho molecular, síntese e investigação farmacológica.","ref":0},{"year":"1981","title":"Da pesquisa à prática clínica","body":"O captopril foi aprovado nos Estados Unidos em 1981. A trajetória demonstra como descobertas fundamentais, desenvolvimento farmacêutico e avaliação clínica se complementam.","ref":3}],conditions=[{"id":"control","name":"Controle sem inibidor","activity":100,"angiotensin":"Formação preservada","bradykinin":"Degradação preservada","explain":"A ECA converte angiotensina I em angiotensina II e também inativa parte da bradicinina. Este é o cenário de referência."},{"id":"bpp","name":"Peptídeos BPP","activity":35,"angiotensin":"Formação reduzida","bradykinin":"Degradação reduzida","explain":"Alguns peptídeos potenciadores da bradicinina inibem a ECA, prolongando a ação da bradicinina e reduzindo a formação de angiotensina II."},{"id":"captopril","name":"Captopril","activity":35,"angiotensin":"Formação reduzida","bradykinin":"Degradação reduzida","explain":"O captopril inibe a ECA. O mecanismo é semelhante ao dos BPP inibidores neste esquema, embora as moléculas, estabilidade e propriedades farmacológicas sejam diferentes."}],questions=[{"q":"De onde vem a bradicinina descrita nos estudos iniciais?","o":["É captopril extraído diretamente do veneno","É liberada de precursores presentes no plasma","É angiotensina II com outro nome"],"a":1,"f":"Os componentes do veneno permitiram observar a liberação de um peptídeo endógeno, a bradicinina."},{"q":"Qual é a dupla função da ECA?","o":["Formar angiotensina II e degradar bradicinina","Produzir captopril e bradicinina","Degradar angiotensina I e sintetizar veneno"],"a":0,"f":"A ECA converte angiotensina I em II e também participa da inativação da bradicinina."},{"q":"O que se espera quando a ECA é inibida, mantendo as outras condições?","o":["Mais formação de angiotensina II","Degradação mais rápida da bradicinina","Menos formação de angiotensina II e menor degradação da bradicinina"],"a":2,"f":"As duas reações dependem da atividade da enzima e diminuem com a inibição."},{"q":"Por que o captopril não equivale ao veneno da jararaca?","o":["É uma molécula sintética desenvolvida a partir do conhecimento do alvo","É veneno integral engarrafado","É a própria bradicinina"],"a":0,"f":"A descoberta dos BPP orientou a pesquisa, mas o captopril é um composto sintético distinto."},{"q":"Por que a avaliação clínica continua necessária?","o":["Porque um efeito molecular garante ausência de riscos","Porque efeito sobre uma enzima não garante eficácia e segurança em pessoas","Porque a pesquisa histórica substitui todos os testes"],"a":1,"f":"Resultados bioquímicos não estabelecem sozinhos benefício clínico, segurança nem indicação."},{"q":"Que efeito indesejado pode estar associado ao acúmulo de bradicinina com inibidores da ECA?","o":["Tosse seca e, raramente, angioedema","Imunidade a picadas de cobra","Produção de veneno"],"a":0,"f":"A bradicinina e outros mediadores participam desses efeitos. Angioedema pode ser grave; o laboratório não fornece orientação terapêutica individual."}];
 function model(activity){if(!Number.isFinite(activity)||activity<0||activity>100)throw Error("Atividade inválida");const a=activity/100;return {conversion:a,degradation:a,remaining:1-a};}
 function isOrder(a){return a.length===5&&a.every((x,i)=>x===i);}

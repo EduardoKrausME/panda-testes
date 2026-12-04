@@ -56,6 +56,72 @@ iframe[data-panda-player="1"] {
 }
 [data-panda-controls] a, a[data-panda-open] { overflow-wrap: anywhere; }
 [data-panda-controls][hidden] { display: none; }
+</style><style data-collection-design="1">
+/* Shared collection navigation v1 */
+nav[data-collection-nav="1"] {
+  display: block;
+  clear: both;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 18px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--pv-line);
+  font: 400 .95rem/1.45 var(--pv-font);
+  color: var(--pv-text);
+}
+[data-collection-nav="1"] .collection-position {
+  display: block;
+  margin: 0 0 12px;
+  font-weight: 700;
+  color: var(--pv-muted);
+}
+[data-collection-nav="1"] .collection-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .65fr) minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+[data-collection-nav="1"] .collection-link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid var(--pv-control-line);
+  border-radius: var(--pv-control-radius);
+  background: var(--pv-surface);
+  color: var(--pv-brand-strong);
+  font-weight: 650;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+[data-collection-nav="1"] .collection-link small {
+  color: var(--pv-muted);
+  font-size: .8rem;
+  font-weight: 500;
+}
+[data-collection-nav="1"] .collection-link[data-collection-link="next"],
+[data-collection-nav="1"] .collection-link[data-collection-link="finish"] {
+  color: #fff;
+  background: var(--pv-brand);
+  border-color: var(--pv-brand);
+}
+[data-collection-nav="1"] .collection-link[data-collection-link="next"] small { color: #fff; }
+[data-collection-nav="1"] .collection-link:hover { text-decoration: underline; }
+[data-collection-nav="1"] .collection-link:focus-visible { outline: 3px solid var(--pv-focus); outline-offset: 2px; }
+[data-collection-nav="1"] .collection-empty {
+  align-self: center;
+  color: var(--pv-muted);
+  font-size: .85rem;
+}
+[data-collection-nav="1"] .collection-note { margin: 10px 0 0; color: var(--pv-muted); font-size: .85rem; }
+@media (max-width: 620px) {
+  [data-collection-nav="1"] .collection-links { grid-template-columns: minmax(0, 1fr); }
+}
 </style><style data-activity-design="1">
 /* Shared visual system v1 - generated inline in every activity.
    Generic rules follow local CSS; specialized selectors keep their specificity.
@@ -236,7 +302,7 @@ section[data-activity-region="section"] {
 <div class="game"><aside><svg class="map" viewBox="0 0 320 270" role="img" aria-labelledby="maptitle"><title id="maptitle">Rota esquemática com quatro paradas da expedição</title><path d="M-20 240C90 250 10 150 105 150S185 190 201 105 260 80 340 9" fill="none" stroke="#9ec9c2" stroke-width="39" stroke-linecap="round"/><path d="M35 235C85 230 30 155 105 150S185 190 201 105 260 80 290 25" fill="none" stroke="#377e79" stroke-width="2" stroke-dasharray="5 6"/><g><circle id="stop0" cx="35" cy="235" r="10"/><text x="51" y="240">1 · Ilha</text><circle id="stop1" cx="105" cy="150" r="10"/><text x="18" y="128">2 · Cedro</text><circle id="stop2" cx="201" cy="105" r="10"/><text x="128" y="80">3 · Vila</text><circle id="stop3" cx="290" cy="25" r="10"/><text x="178" y="26">4 · Base</text></g></svg><div class="stats"><div class="stat"><strong id="budget">100</strong><span>Recursos restantes</span></div><div class="stat"><strong id="access">0</strong><span>Acesso</span></div><div class="stat"><strong id="diagnosis">0</strong><span>Diagnóstico</span></div><div class="stat"><strong id="prevention">0</strong><span>Prevenção</span></div><div class="stat"><strong id="community">0</strong><span>Participação e vigilância</span></div></div></aside>
 <div><p id="stage" class="eyebrow"></p><progress id="progress" value="0" max="4" aria-label="Paradas concluídas"></progress><div id="round"><h3 id="question" tabindex="-1"></h3><p id="description"></p><div id="choices"></div><div id="feedback" class="feedback" role="status" hidden></div><div class="actions"><button class="primary" id="advance" hidden>Próxima parada</button></div></div><div id="result" hidden><h3 id="result-title" tabindex="-1">Relatório da expedição</h3><p id="summary"></p><ol class="history" id="history"></ol><p>Compare suas escolhas com as necessidades de cada comunidade. Guardar recursos não é, por si só, sinal de uma estratégia melhor.</p><button class="primary" id="restart">Refazer a missão</button></div></div></div></section>
 <section class="panel" data-activity-region="section" data-activity-section="03" aria-labelledby="activity-section-03-title"><h2 id="activity-section-03-title">Para discutir depois da missão</h2><p>Por que a equipe não deve depender apenas da presença de febre para compreender a transmissão da malária? Como o acesso aos serviços e a participação da população influenciam o trabalho científico?</p><details><summary>Reflexão orientada</summary><p>O vídeo destaca as infecções assintomáticas e o compromisso social do pesquisador. Uma estratégia de saúde pública precisa combinar evidências, serviços acessíveis, prevenção e diálogo com as comunidades. A avaliação de pessoas e a escolha de tratamentos cabem aos profissionais de saúde.</p></details></section>
-<footer data-activity-region="footer" data-activity-closing="true"><p>Material educacional, sem orientação clínica individual. Vídeo: Ciência em Gotas com Luiz Hildebrando, incorporado pelo Panda Videos.</p><p>Referências: <a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/m/malaria" target="_blank" rel="noopener noreferrer">Ministério da Saúde, Malária</a> · <a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/m/malaria/tipos-de-diagnosticos" target="_blank" rel="noopener noreferrer">Diagnóstico</a> · <a href="https://www.who.int/news-room/fact-sheets/detail/malaria" target="_blank" rel="noopener noreferrer">OMS, Malaria</a>.</p></footer>
+<footer data-activity-region="footer" data-activity-closing="true"><p>Material educacional, sem orientação clínica individual. Vídeo: Ciência em Gotas com Luiz Hildebrando, incorporado pelo Panda Videos.</p><p>Referências: <a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/m/malaria" target="_blank" rel="noopener noreferrer">Ministério da Saúde, Malária</a> · <a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/m/malaria/tipos-de-diagnosticos" target="_blank" rel="noopener noreferrer">Diagnóstico</a> · <a href="https://www.who.int/news-room/fact-sheets/detail/malaria" target="_blank" rel="noopener noreferrer">OMS, Malaria</a>.</p><nav aria-label="Navegação da coleção" data-activity-region="navigation" data-collection-nav="1"><p class="collection-position" data-collection-position="21" aria-label="Posição na coleção">Atividade 21 de 30</p><div class="collection-links"><a class="collection-link" data-collection-link="previous" href="../20-laboratorio-traducao-cientifica/index.html" target="_self">← Atividade anterior<small>20 · Laboratório de tradução científica</small></a><a class="collection-link" data-collection-link="catalog" href="../index.html" target="_self">Catálogo de atividades</a><a class="collection-link" data-collection-link="next" href="../22-uma-vida-dedicada-a-ciencia/index.html" target="_self">Próxima atividade →<small>22 · Uma vida dedicada à ciência</small></a></div><p class="collection-note">A posição indica a ordem na coleção, não o progresso individual.</p></nav></footer>
 </main><script>
 'use strict';
 const scenarios=[{"place":"Comunidade da Ilha","title":"A primeira travessia","detail":"Uma comunidade ribeirinha está longe da unidade de saúde. Há moradores com febre e o transporte é irregular. O que sua equipe deve priorizar?","choices":[{"label":"Organizar atendimento itinerante com a comunidade","cost":25,"points":[3,2,0,2],"why":"A aproximação com moradores e serviços de saúde facilita a avaliação e o diagnóstico oportunos."},{"label":"Reforçar apenas a unidade distante","cost":15,"points":[1,1,0,0],"why":"Melhora a estrutura, mas não resolve sozinha a dificuldade de deslocamento."},{"label":"Distribuir material informativo e planejar visitas","cost":10,"points":[1,0,1,1],"why":"A informação ajuda, mas quem tem sintomas também precisa de acesso rápido à avaliação."}]},{"place":"Porto do Cedro","title":"Febre não é diagnóstico","detail":"A equipe encontra pessoas com febre e calafrios. Os sintomas podem ter outras causas. Como agir?","choices":[{"label":"Organizar diagnóstico e encaminhamento pelo SUS","cost":25,"points":[2,3,0,1],"why":"A confirmação diagnóstica e o tratamento adequado, orientado por profissionais, são fundamentais."},{"label":"Promover orientação e facilitar deslocamentos","cost":15,"points":[2,1,0,1],"why":"Facilita a procura de atendimento, mas a equipe ainda precisa garantir acesso ao diagnóstico."},{"label":"Registrar relatos e aguardar uma nova visita","cost":5,"points":[0,0,0,1],"why":"Registros são úteis, porém aguardar pode atrasar a avaliação de quem está doente."}]},{"place":"Vila das Águas","title":"Prevenir novas infecções","detail":"As famílias relatam exposição a mosquitos, sobretudo no início da noite. Há recursos limitados para prevenção.","choices":[{"label":"Articular proteção contra picadas e orientação local","cost":25,"points":[1,0,3,2],"why":"Mosquiteiros, telas, repelentes e orientação adequada ajudam a reduzir a exposição a picadas."},{"label":"Distribuir mosquiteiros sem acompanhamento","cost":15,"points":[0,0,2,0],"why":"É uma medida útil, mas orientar o uso e acompanhar as necessidades melhora a estratégia."},{"label":"Preparar reunião comunitária sobre prevenção","cost":5,"points":[0,0,1,2],"why":"A participação é importante, mas deve ser acompanhada de acesso às medidas de proteção."}]},{"place":"Base do Rio Madeira","title":"O que os sintomas não revelam","detail":"A equipe recorda a pesquisa de Hildebrando sobre infecções assintomáticas. Como planejar os próximos passos?","choices":[{"label":"Articular vigilância, investigação e seguimento com a rede de saúde","cost":25,"points":[1,2,1,3],"why":"Pessoas infectadas podem não apresentar sintomas. A vigilância deve seguir os protocolos oficiais e a avaliação profissional."},{"label":"Priorizar somente quem procura atendimento","cost":15,"points":[1,1,0,0],"why":"O atendimento de casos sintomáticos é essencial, mas não revela necessariamente todas as infecções."},{"label":"Registrar a hipótese e discutir com agentes locais","cost":5,"points":[0,0,0,2],"why":"A discussão é um bom começo, mas é necessário integrá-la à investigação e à rede de saúde."}]}];

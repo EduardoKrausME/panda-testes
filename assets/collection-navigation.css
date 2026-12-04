@@ -1,0 +1,65 @@
+/* Shared collection navigation v1 */
+nav[data-collection-nav="1"] {
+  display: block;
+  clear: both;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 18px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--pv-line);
+  font: 400 .95rem/1.45 var(--pv-font);
+  color: var(--pv-text);
+}
+[data-collection-nav="1"] .collection-position {
+  display: block;
+  margin: 0 0 12px;
+  font-weight: 700;
+  color: var(--pv-muted);
+}
+[data-collection-nav="1"] .collection-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .65fr) minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+[data-collection-nav="1"] .collection-link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid var(--pv-control-line);
+  border-radius: var(--pv-control-radius);
+  background: var(--pv-surface);
+  color: var(--pv-brand-strong);
+  font-weight: 650;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+[data-collection-nav="1"] .collection-link small {
+  color: var(--pv-muted);
+  font-size: .8rem;
+  font-weight: 500;
+}
+[data-collection-nav="1"] .collection-link[data-collection-link="next"],
+[data-collection-nav="1"] .collection-link[data-collection-link="finish"] {
+  color: #fff;
+  background: var(--pv-brand);
+  border-color: var(--pv-brand);
+}
+[data-collection-nav="1"] .collection-link[data-collection-link="next"] small { color: #fff; }
+[data-collection-nav="1"] .collection-link:hover { text-decoration: underline; }
+[data-collection-nav="1"] .collection-link:focus-visible { outline: 3px solid var(--pv-focus); outline-offset: 2px; }
+[data-collection-nav="1"] .collection-empty {
+  align-self: center;
+  color: var(--pv-muted);
+  font-size: .85rem;
+}
+[data-collection-nav="1"] .collection-note { margin: 10px 0 0; color: var(--pv-muted); font-size: .85rem; }
+@media (max-width: 620px) {
+  [data-collection-nav="1"] .collection-links { grid-template-columns: minmax(0, 1fr); }
+}

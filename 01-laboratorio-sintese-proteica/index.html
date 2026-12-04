@@ -56,6 +56,72 @@ iframe[data-panda-player="1"] {
 }
 [data-panda-controls] a, a[data-panda-open] { overflow-wrap: anywhere; }
 [data-panda-controls][hidden] { display: none; }
+</style><style data-collection-design="1">
+/* Shared collection navigation v1 */
+nav[data-collection-nav="1"] {
+  display: block;
+  clear: both;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 18px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--pv-line);
+  font: 400 .95rem/1.45 var(--pv-font);
+  color: var(--pv-text);
+}
+[data-collection-nav="1"] .collection-position {
+  display: block;
+  margin: 0 0 12px;
+  font-weight: 700;
+  color: var(--pv-muted);
+}
+[data-collection-nav="1"] .collection-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .65fr) minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+[data-collection-nav="1"] .collection-link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid var(--pv-control-line);
+  border-radius: var(--pv-control-radius);
+  background: var(--pv-surface);
+  color: var(--pv-brand-strong);
+  font-weight: 650;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+[data-collection-nav="1"] .collection-link small {
+  color: var(--pv-muted);
+  font-size: .8rem;
+  font-weight: 500;
+}
+[data-collection-nav="1"] .collection-link[data-collection-link="next"],
+[data-collection-nav="1"] .collection-link[data-collection-link="finish"] {
+  color: #fff;
+  background: var(--pv-brand);
+  border-color: var(--pv-brand);
+}
+[data-collection-nav="1"] .collection-link[data-collection-link="next"] small { color: #fff; }
+[data-collection-nav="1"] .collection-link:hover { text-decoration: underline; }
+[data-collection-nav="1"] .collection-link:focus-visible { outline: 3px solid var(--pv-focus); outline-offset: 2px; }
+[data-collection-nav="1"] .collection-empty {
+  align-self: center;
+  color: var(--pv-muted);
+  font-size: .85rem;
+}
+[data-collection-nav="1"] .collection-note { margin: 10px 0 0; color: var(--pv-muted); font-size: .85rem; }
+@media (max-width: 620px) {
+  [data-collection-nav="1"] .collection-links { grid-template-columns: minmax(0, 1fr); }
+}
 </style><style data-activity-design="1">
 /* Shared visual system v1 - generated inline in every activity.
    Generic rules follow local CSS; specialized selectors keep their specificity.
@@ -233,7 +299,7 @@ section[data-activity-region="section"] {
 <section class="panel" aria-labelledby="lab" data-activity-region="section" data-activity-section="02"><h2 id="lab">Sua bancada molecular</h2><label for="progress">Etapas concluídas</label><progress id="progress" max="4" value="0"></progress><div class="steps" id="steps"></div><div class="layout"><div class="visual"><svg viewBox="0 0 400 300" role="img" aria-labelledby="diagramTitle diagramDesc"><title id="diagramTitle">Modelo de uma célula eucariótica</title><desc id="diagramDesc">Núcleo à esquerda, ribossomo à direita e caminho do RNA mensageiro.</desc><rect x="8" y="12" width="384" height="276" rx="60" fill="#174653" stroke="#65b7b0" stroke-width="2"/><circle cx="108" cy="145" r="82" fill="#23436c" stroke="#94b9ed" stroke-width="2"/><text x="108" y="80" fill="white" text-anchor="middle" font-size="14">Núcleo</text><g id="dna"><path d="M65 105 Q145 125 65 145 T65 185" fill="none" stroke="#efb568" stroke-width="5"/><path d="M145 105 Q65 125 145 145 T145 185" fill="none" stroke="#a3d9ec" stroke-width="5"/><path d="M84 113H126 M98 125H112 M84 137H126 M84 153H126 M98 165H112 M84 177H126" stroke="#d9e8ee" stroke-width="3"/></g><g id="rna" opacity=".22"><path d="M150 185 Q190 220 225 175 T350 185" stroke="#7ee2bb" stroke-width="5" fill="none"/><text x="205" y="235" fill="#b7f4dc" text-anchor="middle" font-size="13">RNA mensageiro</text></g><g id="ribosome" opacity=".22"><ellipse cx="285" cy="170" rx="48" ry="24" fill="#b7a7e9"/><ellipse cx="285" cy="192" rx="39" ry="15" fill="#8e7fd2"/><text x="285" y="225" fill="white" text-anchor="middle" font-size="13">Ribossomo</text></g><g id="chain" opacity=".22"><path d="M285 147L285 125L315 105L340 125L355 95" stroke="#ffd27e" stroke-width="4" fill="none"/><circle cx="285" cy="125" r="10" fill="#e6ae58"/><circle cx="315" cy="105" r="10" fill="#f5d18b"/><circle cx="340" cy="125" r="10" fill="#e6ae58"/><text x="300" y="73" fill="white" text-anchor="middle" font-size="13">Cadeia</text></g></svg><p id="visualCaption">O DNA permanece no núcleo. A informação será copiada para o RNA.</p></div><div><h3 id="stageTitle" tabindex="-1"></h3><div id="task"></div><p id="feedback" role="status" aria-live="polite">Escolha uma sequência e comece.</p><div class="actions"><button id="check" type="button">Conferir</button><button id="next" type="button" disabled>Próxima etapa</button><button id="reset" type="button" class="secondary">Reiniciar</button></div></div></div>
 <details><summary>Consultar tabela do código genético</summary><p>Códons do RNA mensageiro, lidos de 5′ para 3′. AUG pode iniciar a tradução; UAA, UAG e UGA sinalizam parada.</p><div class="tablewrap"><table><thead><tr><th scope="col">Aminoácido</th><th scope="col">Códons</th></tr></thead><tbody id="codeTable"></tbody></table></div></details>
 <details><summary>Limites do modelo</summary><p>As sequências são artificiais, com um íntron didático marcado previamente; o processamento real inclui splicing, cap 5′ e cauda poli-A. O modelo começa em AUG e termina no primeiro códon de parada. Os segmentos de três bases foram escolhidos para simplificar o exercício; éxons e íntrons reais não precisam ter comprimentos múltiplos de três. A fita molde é apresentada de 3′ para 5′. Utilizamos a tabela padrão, que possui variantes em outros contextos biológicos. Uma cadeia curta não representa necessariamente uma proteína funcional: dobramento, modificações e interações podem ser necessários.</p><p><a href="https://www.ncbi.nlm.nih.gov/datasets/docs/v2/data-processing/taxonomy-processing/genetic-codes/" target="_blank" rel="noopener noreferrer">NCBI, código genético padrão (tabela 1)</a></p></details></section>
-<nav aria-label="Atividades" data-activity-region="navigation" data-activity-closing="true"><a href="../">Voltar ao catálogo</a><a class="btn" href="../02-viagem-pela-celula/">02 · Uma viagem por dentro da célula →</a></nav></main>
+<nav aria-label="Navegação da coleção" data-activity-region="navigation" data-activity-closing="true" data-collection-nav="1"><p class="collection-position" data-collection-position="1" aria-label="Posição na coleção">Atividade 01 de 30</p><div class="collection-links"><span class="collection-empty">Início da coleção</span><a class="collection-link" data-collection-link="catalog" href="../index.html" target="_self">Catálogo de atividades</a><a class="collection-link" data-collection-link="next" href="../02-viagem-pela-celula/index.html" target="_self">Próxima atividade →<small>02 · Uma viagem por dentro da célula</small></a></div><p class="collection-note">A posição indica a ordem na coleção, não o progresso individual.</p></nav></main>
 <script>
 'use strict';
 const groups={Met:'AUG',Phe:'UUU UUC',Leu:'UUA UUG CUU CUC CUA CUG',Ile:'AUU AUC AUA',Val:'GUU GUC GUA GUG',Ser:'UCU UCC UCA UCG AGU AGC',Pro:'CCU CCC CCA CCG',Thr:'ACU ACC ACA ACG',Ala:'GCU GCC GCA GCG',Tyr:'UAU UAC',His:'CAU CAC',Gln:'CAA CAG',Asn:'AAU AAC',Lys:'AAA AAG',Asp:'GAU GAC',Glu:'GAA GAG',Cys:'UGU UGC',Trp:'UGG',Arg:'CGU CGC CGA CGG AGA AGG',Gly:'GGU GGC GGA GGG',STOP:'UAA UAG UGA'};

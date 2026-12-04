@@ -17,3 +17,5 @@ Regra editorial das atividades: não usar travessões, meias-riscas ou aspas tip
 Etapa 05: `npm run design:sync` atualiza as cópias inline de `assets/design-system.css`; `npm run test:design` valida sincronização e contrato. Playwright gera 60 screenshots e relatórios computados. Consulte `tests/design-system.md`.
 
 Etapa 06: `npm run test:player` valida o contrato Panda; `npm run player:sync` sincroniza as fontes CSS/JS inline. Consulte `tests/player.md`.
+
+Etapa 07: `npm run navigation:sync` atualiza o CSS inline e os links gerados de `catalog.json`. `npm run test:navigation` valida a coleção e os destinos. Consulte `tests/navigation.md`.
