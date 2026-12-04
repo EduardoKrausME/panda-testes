@@ -15,6 +15,7 @@ test('catalog shows all activities and opens a single full-screen preview',async
  await page.locator('#tab-html').click();await expect(page.locator('#code-view')).toBeVisible();await expect(page.locator('#source-code')).toContainText('<!doctype html>',{ignoreCase:true});
  await page.locator('#tab-preview').click();await expect(frame).toBeVisible();await expect(page.locator('#open-tab')).toHaveAttribute('href',activities[0].path);
  await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();await expect(frame).not.toHaveAttribute('src',/.+/);await expect(first).toBeFocused();
+ const illustration=page.locator('button.card-preview').nth(1);await illustration.click();await expect(frame).toHaveAttribute('src',activities[1].path);await page.locator('#close-dialog').click();await expect(illustration).toBeFocused();
  await page.locator('#search').fill('malária');await expect(cards.filter({visible:true})).not.toHaveCount(30);await expect(page.locator('#example-count')).toContainText('de 30');
  await page.locator('#search').fill('');await page.locator('#filters button[data-category="g0"]').click();await expect(cards.filter({visible:true})).toHaveCount(5);
  await page.locator('#filters button[data-category=all]').click();await expect(cards.filter({visible:true})).toHaveCount(30);
