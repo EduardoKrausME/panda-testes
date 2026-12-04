@@ -1,0 +1,73 @@
+{
+  "activity": 14,
+  "verified": "2026-12-04",
+  "images": [
+    {
+      "id": "1910",
+      "year": 1910,
+      "src": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Bertha_Lutz_03.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Bertha_Lutz_03.jpg",
+      "alt": "Retrato de estúdio de uma jovem com blusa clara de gola alta, fotografia em sépia.",
+      "caption": "Retrato de Bertha Lutz, abril de 1910.",
+      "credit": "Fotógrafo não identificado no catálogo; Domínio público / Acervo Arquivo Nacional. BR_RJANRIO_Q0_BLZ_PES_ICA_FOT_0001_007.",
+      "rights": "Domínio público; Public Domain Mark 1.0",
+      "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "1925",
+      "year": 1925,
+      "src": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Dona_Bertha_Lutz%2C_4-27-25_LCCN2016839665.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Dona_Bertha_Lutz,_4-27-25_LCCN2016839665.jpg",
+      "alt": "Retrato em preto e branco de uma mulher sentada em cadeira de vime, com vestido estampado.",
+      "caption": "Bertha Lutz, 27 de abril de 1925.",
+      "credit": "National Photo Company Collection / Library of Congress, LCCN 2016839665. O negativo traz uma identificação incorreta de nacionalidade.",
+      "rights": "Domínio público nos EUA; Library of Congress informa ausência de restrições conhecidas. Podem existir diferenças de proteção em outras jurisdições.",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:Dona_Bertha_Lutz,_4-27-25_LCCN2016839665.jpg#Licensing"
+    },
+    {
+      "id": "1945",
+      "year": 1945,
+      "src": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Bertha_Lutz_na_Confer%C3%AAncia_de_S%C3%A3o_Francisco_02.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Bertha_Lutz_na_Confer%C3%AAncia_de_S%C3%A3o_Francisco_02.jpg",
+      "alt": "Delegados junto a uma mesa com papéis e placa Brazil; uma mulher escreve enquanto um homem lê.",
+      "caption": "Delegação brasileira na Conferência de São Francisco, 1945.",
+      "credit": "Fotógrafo não identificado; Domínio público / Acervo Arquivo Nacional. BR_RJANRIO_Q0_ADM_EVE_CNF_FOT_0010_007.",
+      "rights": "Domínio público no Brasil e nos EUA, conforme a ficha do acervo.",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:Bertha_Lutz_na_Confer%C3%AAncia_de_S%C3%A3o_Francisco_02.jpg#Licensing"
+    }
+  ],
+  "sources": {
+    "museum": {
+      "name": "Museu Nacional — Seção de Memória e Arquivo",
+      "url": "https://www.museunacional.ufrj.br/semear/berthalutz.html"
+    },
+    "camara": {
+      "name": "Câmara dos Deputados — Biografia",
+      "url": "https://www.camara.leg.br/deputados/4855/biografia"
+    },
+    "cnpq": {
+      "name": "CNPq — Pioneiras da Ciência",
+      "url": "https://www.gov.br/cnpq/pt-br/acesso-a-informacao/acoes-e-programas/programas/mulher-e-ciencia/pioneiras-da-ciencia-1/pioneiras-1a-edicao"
+    },
+    "senado": {
+      "name": "Senado — Bertha Lutz e o sufrágio",
+      "url": "https://www12.senado.leg.br/noticias/materias/2006/03/09/bertha-lutz-lutou-pelo-direito-de-voto-para-as-mulheres"
+    },
+    "decreto": {
+      "name": "Decreto 21.076, de 24/02/1932",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto/1930-1949/d21076.htm"
+    },
+    "onu": {
+      "name": "ONU Genebra — Bertha Lutz",
+      "url": "https://sites.ungeneva.org/not-a-womans-job/2021/en/latin-american-and-caribbean-group/bertha-lutz.html"
+    },
+    "carta": {
+      "name": "ONU Brasil — Carta das Nações Unidas",
+      "url": "https://brasil.un.org/pt-br/91220-carta-das-na%C3%A7%C3%B5es-unidas"
+    },
+    "unesco": {
+      "name": "UNESCO — Feminism, science and politics",
+      "url": "https://www.unesco.org/en/memory-world/lac/feminism-science-and-politics-bertha-lutzs-legacy?hub=84793"
+    }
+  }
+}
