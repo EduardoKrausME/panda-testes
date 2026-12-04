@@ -9,6 +9,8 @@ test('30 — complete journey, all videos, four task types, medals, report and r
  await expect(page.locator('#tiles .tile')).toHaveCount(10);
  for(let i=0;i<20;i++){
   seen.add(await page.locator('#player').getAttribute('src'));
+  const playerFrame=page.frameLocator('#player');
+  if(i%2===0){await expect(playerFrame.locator('title')).toHaveText('External isolated');await playerFrame.locator('body').evaluate((b,i)=>b.dataset.testMission=String(i),i);}else{await expect(playerFrame.locator('body')).toHaveAttribute('data-test-mission',String(i-1));}
   await expect(page.locator('#stage')).toContainText('Missão '+(Math.floor(i/2)+1)+' de 10');
   const order=task.locator('.order-row'),selects=task.locator('select'),inputs=task.locator('input');
   if(await order.count()){
@@ -20,6 +22,7 @@ test('30 — complete journey, all videos, four task types, medals, report and r
    for(const [j,k] of answers[i].entries())await selects.nth(j).selectOption(String(k));
   }else{
    if(i===1||i===7){await page.locator('#submit').click();await expect(page.locator('#feedback')).toContainText('Complete');}
+   if(i===7){await inputs.nth(0).check();await page.locator('#submit').click();await expect(page.locator('#feedback')).toContainText('exatamente 2');await expect(page.locator('#finished')).toHaveText('7/20');await inputs.nth(1).check();await inputs.nth(2).check();await page.locator('#submit').click();await expect(page.locator('#feedback')).toContainText('exatamente 2');await expect(page.locator('#score')).toHaveText('70/200');await inputs.nth(1).uncheck();}
    for(const k of Array.isArray(answers[i])?answers[i]:[answers[i]])await inputs.nth(k).check();
   }
   await page.locator('#submit').click();await expect(page.locator('#feedback')).toBeFocused();await expect(page.locator('#feedback')).toContainText('Correto');
@@ -32,7 +35,7 @@ test('30 — complete journey, all videos, four task types, medals, report and r
  await expect(page.locator('#report')).toBeVisible();await expect(page.locator('#report-title')).toBeFocused();await expect(page.locator('#review li')).toHaveCount(10);await expect(page.locator('#medals .earned')).toHaveCount(10);
  await expect(page.locator('#tile-9')).not.toHaveClass(/active/);await expect(page.locator('#player')).not.toHaveAttribute('src',/.+/);
  const pending=page.waitForEvent('download');await page.locator('#export').click();const download=await pending;expect(download.suggestedFilename()).toBe('relatorio-jornada-cientifica.txt');
- const content=await fs.readFile(await download.path(),'utf8');expect(content).toContain('200/200');expect(content).toContain('10/10');expect(content.match(/Resposta fundamentada:/g)).toHaveLength(20);
+ const content=await fs.readFile(await download.path(),'utf8');expect(content).toContain('200/200');expect(content).toContain('10/10');expect(content.match(/Resposta fundamentada:/g)).toHaveLength(20);expect(content.match(/Resultado: Acerto \(10\/10\)/g)).toHaveLength(20);expect(content.match(/Pontuação da missão: 20\/20/g)).toHaveLength(10);expect(content).toContain('Desafios respondidos: 20/20');expect(content).toContain('Missões completas: 10/10');
  for(const width of [320,390,768,1440]){await page.setViewportSize({width,height:850});expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(2);}
  await page.locator('#restart').click();await expect(page.locator('#score')).toHaveText('0/200');await expect(page.locator('#achievements')).toHaveText('0/10');
  await page.locator('#submit').click();await expect(page.locator('#feedback')).toContainText('Revise');
