@@ -1,0 +1,74 @@
+{
+  "activity": 19,
+  "checked": "2026-12-04",
+  "method": "Comparação textual de VTT obtidos pela API Panda Videos e conferência temática com publicações Embrapa. Sem audição direta das faixas; sem validação literal ou alteração de legendas.",
+  "videos": [
+    {
+      "language": "en",
+      "id": "c0b0e78a-c1a4-46a8-bd43-d653ffe2a8ba",
+      "embed": "https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=dcc0c6f8-55c0-43fa-b677-908d19b2ba5b",
+      "configuredCaptionLanguage": "pt-BR",
+      "status": "unreliable for verbatim English",
+      "examples": [
+        {
+          "interval": "00:15.701–00:43.369",
+          "recognized": "por Fábio Jr Laboratório Fantasma",
+          "issue": "Texto estranho ao contexto, longo intervalo e início incompleto."
+        },
+        {
+          "interval": "00:46.389–00:51.449",
+          "recognized": "A observação da árvore ao lado dela",
+          "issue": "Diverge da legenda portuguesa e da referência histórica sobre gramados; áudio não confirmado."
+        },
+        {
+          "interval": "01:03.029–01:08.099",
+          "recognized": "pão de pão",
+          "issue": "Não utilizável; contexto da soja confirmado por versão portuguesa e Embrapa."
+        }
+      ]
+    },
+    {
+      "language": "pt-BR",
+      "id": "ffde1069-09db-4d6e-b31f-83fbc85446a0",
+      "embed": "https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=98cc7197-a399-4406-b11e-4c72aef6c54a",
+      "configuredCaptionLanguage": "pt-BR",
+      "status": "usable for thematic review only",
+      "notes": "Primeira fala disponível começa em 00:29.931; revisão conceitual distingue soja e gramíneas."
+    }
+  ],
+  "segments": [
+    {
+      "enTime": "00:43–00:52",
+      "ptTime": "00:42–00:53",
+      "type": "original didactic paraphrase"
+    },
+    {
+      "enTime": "00:53–01:02",
+      "ptTime": "00:53–01:02",
+      "type": "original didactic paraphrase"
+    },
+    {
+      "enTime": "01:03–01:10",
+      "ptTime": "01:03–01:10",
+      "type": "original didactic paraphrase"
+    },
+    {
+      "enTime": "01:11–01:20",
+      "ptTime": "01:11–01:22",
+      "type": "original didactic paraphrase"
+    },
+    {
+      "enTime": "01:22–01:39",
+      "ptTime": "01:22–01:39",
+      "type": "original didactic paraphrase"
+    }
+  ],
+  "sources": [
+    "https://www.embrapa.br/memoria-embrapa/personagens/johanna-dobereiner",
+    "https://www.alice.cnptia.embrapa.br/handle/doc/1182903",
+    "https://www.embrapa.br/pt/tema-fixacao-biologica-de-nitrogenio/perguntas-e-respostas",
+    "https://www.embrapa.br/pt/tema-fixacao-biologica-de-nitrogenio/nota-tecnica",
+    "https://www.embrapa.br/en/web/milho-e-sorgo/busca-de-noticias/-/noticia/2467608/bacterias-aumentam-produtividade-do-milho-e-reduzem-adubos-quimicos"
+  ],
+  "changedPandaSettings": false
+}
