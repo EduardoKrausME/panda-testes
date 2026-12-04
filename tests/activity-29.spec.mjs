@@ -51,7 +51,7 @@ test('29 — seven rooms, nine videos, passport, quiz, keyboard and export',asyn
  const download=await downloadPromise;
  expect(download.suggestedFilename()).toBe('passaporte-ciencia.txt');
  const contents=await fs.readFile(await download.path(),'utf8');
- expect(contents).toContain('70/70');expect(contents).toContain('Resposta: Estudo de anfíbios');expect(contents).toContain('Explicação:');
+ expect(contents).toContain('70/70');expect(contents).toContain('Desafios: 7/7');expect(contents).toContain('Resposta: Estudo de anfíbios');expect(contents).toContain('Explicação:');
  for(const width of [320,390,768,1440]){
   await page.setViewportSize({width,height:850});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(2);
@@ -67,4 +67,20 @@ test('29 — seven rooms, nine videos, passport, quiz, keyboard and export',asyn
  await expect(page.locator('#score')).toHaveText('0 / 70');
  await expect(page.locator('#feedback')).toContainText('Revise');
  await expect(page.locator('#feedback')).toContainText('Vetor, parasito e doença humana');
+});
+
+test('29 — draft choices survive room changes but not reset',async({page})=>{
+ await page.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>External isolated</title>'}));
+ await page.goto('/'+activities[28].path);
+ const rooms=page.locator('#rooms button'),choices=page.locator('#options input');
+ await page.locator('#mark').click();await choices.first().check();
+ await rooms.nth(1).click();await page.locator('#mark').click();await choices.nth(1).check();
+ await rooms.first().click();await expect(choices.first()).toBeChecked();await expect(page.locator('#check')).toBeEnabled();
+ await expect(page.locator('#answered')).toHaveText('0 / 7');await expect(page.locator('#score')).toHaveText('0 / 70');
+ await page.locator('#check').click();await expect(page.locator('#score')).toHaveText('10 / 70');
+ await rooms.nth(1).click();await expect(choices.nth(1)).toBeChecked();
+ await expect(page.locator('#answered')).toHaveText('1 / 7');
+ page.once('dialog',d=>d.accept());await page.locator('#reset').click();
+ await page.locator('#mark').click();await expect(page.locator('#options input:checked')).toHaveCount(0);
+ await rooms.nth(1).click();await page.locator('#mark').click();await expect(page.locator('#options input:checked')).toHaveCount(0);
 });
