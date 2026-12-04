@@ -1,0 +1,202 @@
+{
+  "activity": 20,
+  "checked": "2026-12-04",
+  "method": "Revisão textual de quatro arquivos VTT e metadados Panda; áudio não ouvido diretamente. Intervalos temáticos aproximados a partir de cues VTT, não sincronização confirmada.",
+  "audioVerified": false,
+  "verbatimEnglishVerified": false,
+  "gradedListening": false,
+  "changedPandaSettings": false,
+  "topics": [
+    {
+      "name": "Bertha Lutz",
+      "videos": [
+        {
+          "language": "en",
+          "id": "9e93e27e-131c-46ac-805d-9c4d235346da",
+          "durationSeconds": 115.148367,
+          "availableSubtitleLanguages": [
+            "pt-BR"
+          ],
+          "captionUsableForVerbatim": false
+        },
+        {
+          "language": "pt-BR",
+          "id": "73bd7cbd-baef-4a37-b642-c1ed81784461",
+          "durationSeconds": 114.966667,
+          "availableSubtitleLanguages": [
+            "pt-BR"
+          ],
+          "captionUsableForVerbatim": false
+        }
+      ],
+      "segments": [
+        {
+          "theme": "Carreira no Museu Nacional",
+          "englishSeconds": [
+            47,
+            53
+          ],
+          "portugueseSeconds": [
+            42,
+            53
+          ],
+          "englishTime": "00:47–00:53",
+          "portugueseTime": "00:42–00:53",
+          "type": "thematic estimate from automatic VTT cues; not audio verified"
+        },
+        {
+          "theme": "Botânica e anfíbios",
+          "englishSeconds": [
+            53,
+            59
+          ],
+          "portugueseSeconds": [
+            54,
+            58
+          ],
+          "englishTime": "00:53–00:59",
+          "portugueseTime": "00:54–00:58",
+          "type": "thematic estimate from automatic VTT cues; not audio verified"
+        },
+        {
+          "theme": "Espécies e vocalizações",
+          "englishSeconds": [
+            58,
+            68
+          ],
+          "portugueseSeconds": [
+            58,
+            68
+          ],
+          "englishTime": "00:58–01:08",
+          "portugueseTime": "00:58–01:08",
+          "type": "thematic estimate from automatic VTT cues; not audio verified"
+        },
+        {
+          "theme": "Publicação científica",
+          "englishSeconds": [
+            69,
+            76
+          ],
+          "portugueseSeconds": [
+            69,
+            74
+          ],
+          "englishTime": "01:09–01:16",
+          "portugueseTime": "01:09–01:14",
+          "type": "thematic estimate from automatic VTT cues; not audio verified"
+        },
+        {
+          "theme": "Trajetória social",
+          "englishSeconds": [
+            75,
+            90
+          ],
+          "portugueseSeconds": [
+            74,
+            89
+          ],
+          "englishTime": "01:15–01:30",
+          "portugueseTime": "01:14–01:29",
+          "type": "thematic estimate from automatic VTT cues; not audio verified"
+        }
+      ]
+    },
+    {
+      "name": "Johanna Döbereiner",
+      "videos": [
+        {
+          "language": "en",
+          "id": "c0b0e78a-c1a4-46a8-bd43-d653ffe2a8ba",
+          "durationSeconds": 120.153367,
+          "availableSubtitleLanguages": [
+            "pt-BR"
+          ],
+          "captionUsableForVerbatim": false
+        },
+        {
+          "language": "pt-BR",
+          "id": "ffde1069-09db-4d6e-b31f-83fbc85446a0",
+          "durationSeconds": 119.966667,
+          "availableSubtitleLanguages": [
+            "pt-BR"
+          ],
+          "captionUsableForVerbatim": false
+        }
+      ],
+      "segments": [
+        {
+          "theme": "Observação e agricultura",
+          "englishSeconds": [
+            43,
+            52
+          ],
+          "portugueseSeconds": [
+            41,
+            53
+          ],
+          "englishTime": "00:43–00:52",
+          "portugueseTime": "00:41–00:53",
+          "type": "thematic estimate from automatic VTT cues; not audio verified"
+        },
+        {
+          "theme": "Fixação de nitrogênio",
+          "englishSeconds": [
+            53,
+            63
+          ],
+          "portugueseSeconds": [
+            53,
+            63
+          ],
+          "englishTime": "00:53–01:03",
+          "portugueseTime": "00:53–01:03",
+          "type": "thematic estimate from automatic VTT cues; not audio verified"
+        },
+        {
+          "theme": "Soja",
+          "englishSeconds": [
+            63,
+            70
+          ],
+          "portugueseSeconds": [
+            63,
+            71
+          ],
+          "englishTime": "01:03–01:10",
+          "portugueseTime": "01:03–01:11",
+          "type": "thematic estimate from automatic VTT cues; not audio verified"
+        },
+        {
+          "theme": "Cereais",
+          "englishSeconds": [
+            71,
+            81
+          ],
+          "portugueseSeconds": [
+            70,
+            82
+          ],
+          "englishTime": "01:11–01:21",
+          "portugueseTime": "01:10–01:22",
+          "type": "thematic estimate from automatic VTT cues; not audio verified"
+        },
+        {
+          "theme": "Legado científico",
+          "englishSeconds": [
+            82,
+            99
+          ],
+          "portugueseSeconds": [
+            82,
+            100
+          ],
+          "englishTime": "01:22–01:39",
+          "portugueseTime": "01:22–01:40",
+          "type": "thematic estimate from automatic VTT cues; not audio verified"
+        }
+      ]
+    }
+  ],
+  "nextValidation": "Obter legenda inglesa confiável com autorização e conferir o áudio por trecho antes de introduzir ditado ou pontuação auditiva."
+}

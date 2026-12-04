@@ -1,7 +1,7 @@
 {
   "activity": 19,
   "checked": "2026-12-04",
-  "method": "Comparação textual de VTT obtidos pela API Panda Videos e conferência temática com publicações Embrapa. Sem audição direta das faixas; sem validação literal ou alteração de legendas.",
+  "method": "Revisão textual de quatro arquivos VTT e metadados Panda; áudio não ouvido diretamente. Intervalos temáticos aproximados a partir de cues VTT, não sincronização confirmada.",
   "videos": [
     {
       "language": "en",
@@ -70,5 +70,106 @@
     "https://www.embrapa.br/pt/tema-fixacao-biologica-de-nitrogenio/nota-tecnica",
     "https://www.embrapa.br/en/web/milho-e-sorgo/busca-de-noticias/-/noticia/2467608/bacterias-aumentam-produtividade-do-milho-e-reduzem-adubos-quimicos"
   ],
-  "changedPandaSettings": false
+  "changedPandaSettings": false,
+  "audioVerified": false,
+  "verbatimEnglishVerified": false,
+  "gradedListening": false,
+  "topics": [
+    {
+      "name": "Johanna Döbereiner",
+      "videos": [
+        {
+          "language": "en",
+          "id": "c0b0e78a-c1a4-46a8-bd43-d653ffe2a8ba",
+          "durationSeconds": 120.153367,
+          "availableSubtitleLanguages": [
+            "pt-BR"
+          ],
+          "captionUsableForVerbatim": false
+        },
+        {
+          "language": "pt-BR",
+          "id": "ffde1069-09db-4d6e-b31f-83fbc85446a0",
+          "durationSeconds": 119.966667,
+          "availableSubtitleLanguages": [
+            "pt-BR"
+          ],
+          "captionUsableForVerbatim": false
+        }
+      ],
+      "segments": [
+        {
+          "theme": "Observação e agricultura",
+          "englishSeconds": [
+            43,
+            52
+          ],
+          "portugueseSeconds": [
+            41,
+            53
+          ],
+          "englishTime": "00:43–00:52",
+          "portugueseTime": "00:41–00:53",
+          "type": "thematic estimate from automatic VTT cues; not audio verified"
+        },
+        {
+          "theme": "Fixação de nitrogênio",
+          "englishSeconds": [
+            53,
+            63
+          ],
+          "portugueseSeconds": [
+            53,
+            63
+          ],
+          "englishTime": "00:53–01:03",
+          "portugueseTime": "00:53–01:03",
+          "type": "thematic estimate from automatic VTT cues; not audio verified"
+        },
+        {
+          "theme": "Soja",
+          "englishSeconds": [
+            63,
+            70
+          ],
+          "portugueseSeconds": [
+            63,
+            71
+          ],
+          "englishTime": "01:03–01:10",
+          "portugueseTime": "01:03–01:11",
+          "type": "thematic estimate from automatic VTT cues; not audio verified"
+        },
+        {
+          "theme": "Cereais",
+          "englishSeconds": [
+            71,
+            81
+          ],
+          "portugueseSeconds": [
+            70,
+            82
+          ],
+          "englishTime": "01:11–01:21",
+          "portugueseTime": "01:10–01:22",
+          "type": "thematic estimate from automatic VTT cues; not audio verified"
+        },
+        {
+          "theme": "Legado científico",
+          "englishSeconds": [
+            82,
+            99
+          ],
+          "portugueseSeconds": [
+            82,
+            100
+          ],
+          "englishTime": "01:22–01:39",
+          "portugueseTime": "01:22–01:40",
+          "type": "thematic estimate from automatic VTT cues; not audio verified"
+        }
+      ]
+    }
+  ],
+  "nextValidation": "Obter legenda inglesa confiável com autorização e conferir o áudio por trecho antes de introduzir ditado ou pontuação auditiva."
 }
