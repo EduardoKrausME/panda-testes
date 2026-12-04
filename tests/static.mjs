@@ -25,6 +25,19 @@ for(const a of activities){
  if(!fs.existsSync(a.path)){error('Missing file');continue;}
  if(!homeLinks.some(v=>target(v,'index.html')?.rel===a.path))error('Missing index link');
  const {html,nodes,errors,ids}=read(a.path);
+ // Editorial standard for learner-facing text, including inline data and scripts.
+ const typographic=/[\u2013\u2014\u2018\u2019\u201c\u201d]|&(?:mdash|ndash|ldquo|rdquo|lsquo|rsquo);|&#(?:0*821[1267]|0*822[01]|x0*201[3489cd]);/gi;
+ for(const m of html.matchAll(typographic))error('Forbidden typographic punctuation at source offset '+m.index);
+ const plain=n=>n.nodeName==='#text'?(n.value||''):(n.childNodes||[]).map(plain).join('');
+ for(const n of nodes){
+  if(/^(?:h[1-6]|title)$/.test(n.tagName||'')&&plain(n).includes(':'))error('Colon in heading: '+plain(n));
+ }
+ for(const n of nodes.filter(n=>n.tagName==='script')){
+  for(const m of content(n).matchAll(/(?:["']?(?:title|heading|phase|event|q|question|name|prompt)["']?)\s*:\s*(["'])((?:(?!\1)[^\\]|\\.)*?)\1/g)){
+   if(m[2].includes(':'))error('Colon in dynamic title/question: '+m[2]);
+  }
+ }
+
  r.findings.push(...errors.map(m=>'HTML parser: '+m));
  const counts=new Map();
  for(const n of nodes){const id=attr(n).id;if(id)counts.set(id,(counts.get(id)||0)+1);}

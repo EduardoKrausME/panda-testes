@@ -33,7 +33,7 @@
       "type": "documento",
       "title": "Nova tripanozomiaze humana",
       "date": "Agosto de 1909",
-      "credit": "Carlos Chagas, Memórias do Instituto Oswaldo Cruz, 1(2), 159–218",
+      "credit": "Carlos Chagas, Memórias do Instituto Oswaldo Cruz, 1(2), 159 a 218",
       "license": "Domínio público",
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source": "https://commons.wikimedia.org/wiki/File:Nova_tripanozomiaze_humana.pdf",
@@ -44,7 +44,7 @@
     {
       "id": "press",
       "type": "documento",
-      "title": "Moléstia “Carlos Chagas”",
+      "title": "Moléstia \"Carlos Chagas\"",
       "date": "12 de agosto de 1911 (publicação)",
       "credit": "Jornal O Malho",
       "license": "Domínio público",
@@ -57,23 +57,23 @@
   ],
   "references": [
     {
-      "title": "Fiocruz — A descoberta",
+      "title": "Fiocruz, A descoberta",
       "url": "https://chagas.fiocruz.br/historia/a-descoberta/"
     },
     {
-      "title": "IOC — Carlos Chagas",
+      "title": "IOC, Carlos Chagas",
       "url": "https://www.ioc.fiocruz.br/personalidades/carlos-chagas"
     },
     {
-      "title": "IOC — 110 anos da publicação da descoberta",
+      "title": "IOC, 110 anos da publicação da descoberta",
       "url": "https://www.ioc.fiocruz.br/node/3915"
     },
     {
-      "title": "IOC — 115 anos da revista Memórias",
+      "title": "IOC, 115 anos da revista Memórias",
       "url": "https://www.ioc.fiocruz.br/node/8132"
     },
     {
-      "title": "CDC — Como ocorre a transmissão",
+      "title": "CDC, Como ocorre a transmissão",
       "url": "https://www.cdc.gov/chagas/spreads/index.html"
     }
   ],

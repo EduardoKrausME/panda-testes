@@ -40,8 +40,8 @@
             42,
             53
           ],
-          "englishTime": "00:47–00:53",
-          "portugueseTime": "00:42–00:53",
+          "englishTime": "00:47 a 00:53",
+          "portugueseTime": "00:42 a 00:53",
           "type": "thematic estimate from automatic VTT cues; not audio verified"
         },
         {
@@ -54,8 +54,8 @@
             54,
             58
           ],
-          "englishTime": "00:53–00:59",
-          "portugueseTime": "00:54–00:58",
+          "englishTime": "00:53 a 00:59",
+          "portugueseTime": "00:54 a 00:58",
           "type": "thematic estimate from automatic VTT cues; not audio verified"
         },
         {
@@ -68,8 +68,8 @@
             58,
             68
           ],
-          "englishTime": "00:58–01:08",
-          "portugueseTime": "00:58–01:08",
+          "englishTime": "00:58 a 01:08",
+          "portugueseTime": "00:58 a 01:08",
           "type": "thematic estimate from automatic VTT cues; not audio verified"
         },
         {
@@ -82,8 +82,8 @@
             69,
             74
           ],
-          "englishTime": "01:09–01:16",
-          "portugueseTime": "01:09–01:14",
+          "englishTime": "01:09 a 01:16",
+          "portugueseTime": "01:09 a 01:14",
           "type": "thematic estimate from automatic VTT cues; not audio verified"
         },
         {
@@ -96,8 +96,8 @@
             74,
             89
           ],
-          "englishTime": "01:15–01:30",
-          "portugueseTime": "01:14–01:29",
+          "englishTime": "01:15 a 01:30",
+          "portugueseTime": "01:14 a 01:29",
           "type": "thematic estimate from automatic VTT cues; not audio verified"
         }
       ]
@@ -135,8 +135,8 @@
             41,
             53
           ],
-          "englishTime": "00:43–00:52",
-          "portugueseTime": "00:41–00:53",
+          "englishTime": "00:43 a 00:52",
+          "portugueseTime": "00:41 a 00:53",
           "type": "thematic estimate from automatic VTT cues; not audio verified"
         },
         {
@@ -149,8 +149,8 @@
             53,
             63
           ],
-          "englishTime": "00:53–01:03",
-          "portugueseTime": "00:53–01:03",
+          "englishTime": "00:53 a 01:03",
+          "portugueseTime": "00:53 a 01:03",
           "type": "thematic estimate from automatic VTT cues; not audio verified"
         },
         {
@@ -163,8 +163,8 @@
             63,
             71
           ],
-          "englishTime": "01:03–01:10",
-          "portugueseTime": "01:03–01:11",
+          "englishTime": "01:03 a 01:10",
+          "portugueseTime": "01:03 a 01:11",
           "type": "thematic estimate from automatic VTT cues; not audio verified"
         },
         {
@@ -177,8 +177,8 @@
             70,
             82
           ],
-          "englishTime": "01:11–01:21",
-          "portugueseTime": "01:10–01:22",
+          "englishTime": "01:11 a 01:21",
+          "portugueseTime": "01:10 a 01:22",
           "type": "thematic estimate from automatic VTT cues; not audio verified"
         },
         {
@@ -191,8 +191,8 @@
             82,
             100
           ],
-          "englishTime": "01:22–01:39",
-          "portugueseTime": "01:22–01:40",
+          "englishTime": "01:22 a 01:39",
+          "portugueseTime": "01:22 a 01:40",
           "type": "thematic estimate from automatic VTT cues; not audio verified"
         }
       ]

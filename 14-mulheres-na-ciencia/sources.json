@@ -38,19 +38,19 @@
   ],
   "sources": {
     "museum": {
-      "name": "Museu Nacional — Seção de Memória e Arquivo",
+      "name": "Museu Nacional, Seção de Memória e Arquivo",
       "url": "https://www.museunacional.ufrj.br/semear/berthalutz.html"
     },
     "camara": {
-      "name": "Câmara dos Deputados — Biografia",
+      "name": "Câmara dos Deputados, Biografia",
       "url": "https://www.camara.leg.br/deputados/4855/biografia"
     },
     "cnpq": {
-      "name": "CNPq — Pioneiras da Ciência",
+      "name": "CNPq, Pioneiras da Ciência",
       "url": "https://www.gov.br/cnpq/pt-br/acesso-a-informacao/acoes-e-programas/programas/mulher-e-ciencia/pioneiras-da-ciencia-1/pioneiras-1a-edicao"
     },
     "senado": {
-      "name": "Senado — Bertha Lutz e o sufrágio",
+      "name": "Senado, Bertha Lutz e o sufrágio",
       "url": "https://www12.senado.leg.br/noticias/materias/2006/03/09/bertha-lutz-lutou-pelo-direito-de-voto-para-as-mulheres"
     },
     "decreto": {
@@ -58,15 +58,15 @@
       "url": "https://www.planalto.gov.br/ccivil_03/decreto/1930-1949/d21076.htm"
     },
     "onu": {
-      "name": "ONU Genebra — Bertha Lutz",
+      "name": "ONU Genebra, Bertha Lutz",
       "url": "https://sites.ungeneva.org/not-a-womans-job/2021/en/latin-american-and-caribbean-group/bertha-lutz.html"
     },
     "carta": {
-      "name": "ONU Brasil — Carta das Nações Unidas",
+      "name": "ONU Brasil, Carta das Nações Unidas",
       "url": "https://brasil.un.org/pt-br/91220-carta-das-na%C3%A7%C3%B5es-unidas"
     },
     "unesco": {
-      "name": "UNESCO — Feminism, science and politics",
+      "name": "UNESCO, Feminism, science and politics",
       "url": "https://www.unesco.org/en/memory-world/lac/feminism-science-and-politics-bertha-lutzs-legacy?hub=84793"
     }
   }

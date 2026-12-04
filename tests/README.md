@@ -11,3 +11,5 @@ Artefatos JSON, relatório HTML Playwright e traces de falha são publicados pel
 Etapa 03: `npm run test:science` executa regressões numéricas diretamente sobre as funções dos HTMLs, sem DOM. `tests/science-review.md` registra o escopo por atividade. O teste Playwright adicional verifica as curvas e tabela da atividade 23.
 
 Etapa 04: `npm run test:architecture` valida o contrato semântico das 30 páginas e gera `audit-results/architecture.json`. Playwright verifica nomes acessíveis e montagem dos players. Consulte `tests/architecture.md`.
+
+Regra editorial das atividades: não usar travessões, meias-riscas ou aspas tipográficas, nem dois-pontos em títulos e cabeçalhos. Usar aspas retas, intervalos com a e conservar hífens, sinais matemáticos, horários, URLs e sintaxe do código. A validação estática verifica os 30 HTMLs e campos de títulos e perguntas em scripts; não substitui a revisão humana dos textos gerados em execução.
