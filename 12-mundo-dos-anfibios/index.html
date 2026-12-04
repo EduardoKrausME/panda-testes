@@ -55,72 +55,6 @@ iframe[data-panda-player="1"] {
 }
 [data-panda-controls] a, a[data-panda-open] { overflow-wrap: anywhere; }
 [data-panda-controls][hidden] { display: none; }
-</style><style data-collection-design="1">
-/* Shared collection navigation v1 */
-nav[data-collection-nav="1"] {
-  display: block;
-  clear: both;
-  width: 100%;
-  box-sizing: border-box;
-  margin: 18px 0 0;
-  padding: 16px 0 0;
-  border-top: 1px solid var(--pv-line);
-  font: 400 .95rem/1.45 var(--pv-font);
-  color: var(--pv-text);
-}
-[data-collection-nav="1"] .collection-position {
-  display: block;
-  margin: 0 0 12px;
-  font-weight: 700;
-  color: var(--pv-muted);
-}
-[data-collection-nav="1"] .collection-links {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .65fr) minmax(0, 1fr);
-  gap: 10px;
-  align-items: stretch;
-}
-[data-collection-nav="1"] .collection-link {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 4px;
-  min-width: 0;
-  box-sizing: border-box;
-  padding: 12px;
-  border: 1px solid var(--pv-control-line);
-  border-radius: var(--pv-control-radius);
-  background: var(--pv-surface);
-  color: var(--pv-brand-strong);
-  font-weight: 650;
-  text-decoration: none;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-[data-collection-nav="1"] .collection-link small {
-  color: var(--pv-muted);
-  font-size: .8rem;
-  font-weight: 500;
-}
-[data-collection-nav="1"] .collection-link[data-collection-link="next"],
-[data-collection-nav="1"] .collection-link[data-collection-link="finish"] {
-  color: #fff;
-  background: var(--pv-brand);
-  border-color: var(--pv-brand);
-}
-[data-collection-nav="1"] .collection-link[data-collection-link="next"] small { color: #fff; }
-[data-collection-nav="1"] .collection-link:hover { text-decoration: underline; }
-[data-collection-nav="1"] .collection-link:focus-visible { outline: 3px solid var(--pv-focus); outline-offset: 2px; }
-[data-collection-nav="1"] .collection-empty {
-  align-self: center;
-  color: var(--pv-muted);
-  font-size: .85rem;
-}
-[data-collection-nav="1"] .collection-note { margin: 10px 0 0; color: var(--pv-muted); font-size: .85rem; }
-@media (max-width: 620px) {
-  [data-collection-nav="1"] .collection-links { grid-template-columns: minmax(0, 1fr); }
-}
 </style><style data-responsive-design="1">
 /* Responsive reading layer. Keep scientific SVG geometry and local game states. */
 body[data-activity-schema="1"] :is(main,header,footer,section,fieldset,article,figure) { min-width: 0; }
@@ -327,13 +261,13 @@ section[data-activity-region="section"] {
   border-top: 1px solid var(--pv-line);
   padding-top: 14px;
 }
-</style></head><body data-activity-id="12" data-activity-schema="1"><header data-activity-region="header" data-activity-intro="true"><p class="eyebrow">Atividade 12 / 30 · Biodiversidade</p><h1 id="activity-title">Explorando o mundo dos anfíbios</h1><p>Observe os detalhes que distinguem sapos, rãs e pererecas e descubra por que os cientistas precisam de mais de uma evidência para identificar uma espécie.</p></header><main data-activity-region="main" aria-labelledby="activity-title">
+</style></head><body data-activity-id="12" data-activity-schema="1"><header data-activity-region="header" data-activity-intro="true"><p class="eyebrow">Biodiversidade</p><h1 id="activity-title">Explorando o mundo dos anfíbios</h1><p>Observe os detalhes que distinguem sapos, rãs e pererecas e descubra por que os cientistas precisam de mais de uma evidência para identificar uma espécie.</p></header><main data-activity-region="main" aria-labelledby="activity-title">
 <section data-activity-region="section" data-activity-section="01" data-activity-media="true" aria-labelledby="activity-section-01-title"><h2 id="activity-section-01-title">Bertha Lutz · Ciência em Gotas</h2><iframe src="https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=95b13bce-036b-46d7-bc04-7ac615ea9a5f" data-panda-player="1" title="Panda Videos, Bertha Lutz (português)" width="960" height="540" loading="lazy" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p>Entre aproximadamente 54 e 74 segundos, o vídeo apresenta os estudos de Bertha Lutz sobre anfíbios e as diferenças de vocalização entre espécies. <a href="https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=95b13bce-036b-46d7-bc04-7ac615ea9a5f" target="_blank" rel="noopener noreferrer">Abrir vídeo em outra aba</a>.</p></section>
 <section data-activity-region="section" data-activity-section="02" aria-labelledby="activity-section-02-title"><h2 id="activity-section-02-title">Caderno de campo</h2><p>Explore cinco espécies brasileiras registradas em estudos da Mata Atlântica. Os nomes populares variam por região; aqui, sapo, rã e perereca são grupos didáticos, não categorias taxonômicas formais.</p><p class="muted">Os desenhos SVG são esquemas originais e simplificados, não imagens diagnósticas. Os habitats representam ambientes de uso frequente, não limites absolutos.</p><div class="filters"><label>Grupo<select id="group"><option value="all">Todos</option><option value="sapo">Sapo</option><option value="ra">Rã</option><option value="perereca">Perereca</option></select></label><label>Habitat<select id="habitat"><option value="all">Todos</option><option value="solo">Solo</option><option value="vegetacao">Vegetação</option><option value="margem">Margem da água</option></select></label><label>Buscar<input id="search" type="search" placeholder="Nome ou família"></label><button id="clear-filters" class="secondary">Limpar</button></div><p id="count" role="status"></p><p id="seen" class="muted">0 de 5 fichas exploradas</p><div id="cards" class="grid"></div></section>
 <section data-activity-region="section" data-activity-section="03" aria-labelledby="activity-section-03-title"><h2 id="activity-section-03-title">Compare duas espécies</h2><p>Selecione até duas fichas para comparar as características físicas e o comportamento.</p><p id="compare-status" role="status"></p><div class="scroll" id="compare"></div><button id="clear-compare" class="secondary">Limpar comparação</button></section>
 <section data-activity-region="section" data-activity-section="04" aria-labelledby="activity-section-04-title"><h2 id="activity-section-04-title">Desafio do pesquisador</h2><p>Qual das cinco espécies do catálogo combina melhor com cada pista? É uma atividade de reconhecimento didático, não uma chave de identificação para uso em campo.</p><p id="challenge-count" class="muted" aria-live="polite"></p><p id="clue" class="clue" tabindex="-1"></p><div id="options" class="actions"></div><p id="challenge-feedback" class="feedback" role="status"></p><div class="actions"><button id="next" disabled>Próxima pista</button><button class="secondary" id="restart">Recomeçar</button></div></section>
 <section data-activity-region="section" data-activity-section="05" aria-labelledby="activity-section-05-title"><h2 id="activity-section-05-title">O que diferencia os anfíbios?</h2><p>Os anuros adultos não possuem cauda e incluem sapos, rãs e pererecas. Muitos apresentam metamorfose de uma larva aquática, mas existem exceções. Anfíbios também incluem salamandras (Caudata) e cecílias (Gymnophiona).</p><p>Na natureza, aparência, vocalização, localidade e outros dados podem ser necessários para distinguir espécies semelhantes. Observe animais sem tocar, não retire exemplares do ambiente e preserve os locais de reprodução.</p><div id="quiz"></div><p id="quiz-score" aria-live="polite">0 de 4 corretas · 0 respondidas</p><button id="reset-quiz" class="secondary">Refazer questões</button></section>
-<section data-activity-region="section" data-activity-section="06" aria-labelledby="activity-section-06-title"><h2 id="activity-section-06-title">Referências científicas</h2><p>O conteúdo complementa o vídeo de Bertha Lutz e não atribui a ela a descrição de todas as espécies apresentadas.</p><ol><li><a href="https://doi.org/10.1093/iob/obad009" target="_blank" rel="noopener noreferrer">Beyond Janzen's Hypothesis: How Amphibians That Climb Tropical Mountains Respond to Climate Variation</a> (2023), micro-habitats e espécies da Mata Atlântica.</li><li><a href="https://doi.org/10.1590/1676-0611-bn-2020-1082" target="_blank" rel="noopener noreferrer">Anuran fauna of the Parque Estadual Carlos Botelho</a> (2021), ambientes e reprodução.</li><li><a href="https://www.scielo.br/scielo.php?pid=S1676-06032018000400301&amp;script=sci_arttext" target="_blank" rel="noopener noreferrer">Anurans from preserved and disturbed areas of Atlantic Forest</a> (2018), comunidades e habitats.</li></ol></section></main><footer data-activity-region="footer" data-activity-closing="true"><nav aria-label="Navegação da coleção" data-activity-region="navigation" data-collection-nav="1"><p class="collection-position" data-collection-position="12" aria-label="Posição na coleção">Atividade 12 de 30</p><div class="collection-links"><a class="collection-link" data-collection-link="previous" href="../11-ciclo-do-nitrogenio/index.html" target="_self">← Atividade anterior<small>11 · Construa o ciclo do nitrogênio</small></a><a class="collection-link" data-collection-link="catalog" href="../index.html" target="_self">Catálogo de atividades</a><a class="collection-link" data-collection-link="next" href="../13-que-perereca-esta-cantando/index.html" target="_self">Próxima atividade →<small>13 · Que perereca está cantando?</small></a></div><p class="collection-note">A posição indica a ordem na coleção, não o progresso individual.</p></nav></footer><script>"use strict";
+<section data-activity-region="section" data-activity-section="06" aria-labelledby="activity-section-06-title"><h2 id="activity-section-06-title">Referências científicas</h2><p>O conteúdo complementa o vídeo de Bertha Lutz e não atribui a ela a descrição de todas as espécies apresentadas.</p><ol><li><a href="https://doi.org/10.1093/iob/obad009" target="_blank" rel="noopener noreferrer">Beyond Janzen's Hypothesis: How Amphibians That Climb Tropical Mountains Respond to Climate Variation</a> (2023), micro-habitats e espécies da Mata Atlântica.</li><li><a href="https://doi.org/10.1590/1676-0611-bn-2020-1082" target="_blank" rel="noopener noreferrer">Anuran fauna of the Parque Estadual Carlos Botelho</a> (2021), ambientes e reprodução.</li><li><a href="https://www.scielo.br/scielo.php?pid=S1676-06032018000400301&amp;script=sci_arttext" target="_blank" rel="noopener noreferrer">Anurans from preserved and disturbed areas of Atlantic Forest</a> (2018), comunidades e habitats.</li></ol></section></main><script>"use strict";
 const species=[{"id":"icterica","name":"Sapo-cururu","scientific":"Rhinella icterica","family":"Bufonidae","group":"sapo","habitat":"solo","color":"#8a7955","belly":"#d8c69b","size":"Robusto","skin":"Aspecto granular, glândulas parotoides","feet":"Sem discos adesivos típicos das pererecas","behavior":"Usa o solo e procura ambientes aquáticos para reprodução.","clue":"Corpo robusto, pele granular e glândulas atrás dos olhos.","detail":"As glândulas parotoides produzem secreções defensivas. Não manipule o animal.","source":1},{"id":"faber","name":"Perereca-martelo","scientific":"Boana faber","family":"Hylidae","group":"perereca","habitat":"vegetacao","color":"#a68a57","belly":"#ead5a6","size":"Grande para uma perereca","skin":"Aspecto relativamente liso","feet":"Discos adesivos nas pontas dos dedos","behavior":"Machos podem preparar ninhos de barro nas margens de corpos d\'água.","clue":"Discos adesivos e construção de ninhos de barro.","detail":"O comportamento de construir ninhos é uma pista adicional, não uma regra para todas as pererecas.","source":2},{"id":"minutus","name":"Pererequinha","scientific":"Dendropsophus minutus","family":"Hylidae","group":"perereca","habitat":"vegetacao","color":"#c5a343","belly":"#f3df9e","size":"Pequeno","skin":"Aspecto relativamente liso, coloração variável","feet":"Pequenos discos adesivos","behavior":"Ocupa vegetação próxima a locais aquáticos de reprodução.","clue":"Perereca pequena que utiliza vegetação junto à água.","detail":"A identificação definitiva pode exigir vocalização, localidade e outras características. A cor não basta.","source":1},{"id":"latrans","name":"Rã-manteiga","scientific":"Leptodactylus latrans","family":"Leptodactylidae","group":"ra","habitat":"margem","color":"#687a45","belly":"#e2d8ae","size":"Robusto, pernas posteriores desenvolvidas","skin":"Pregas longitudinais no dorso","feet":"Pés adaptados à locomoção e sem discos adesivos típicos de hilídeos","behavior":"Utiliza margens de ambientes aquáticos e o solo.","clue":"Rã robusta de margens aquáticas com pregas longitudinais no dorso.","detail":"Há espécies próximas e semelhantes no grupo de L. latrans; a figura não permite identificação taxonômica segura.","source":1},{"id":"cuvieri","name":"Rã-cachorro","scientific":"Physalaemus cuvieri","family":"Leptodactylidae","group":"ra","habitat":"margem","color":"#9b7655","belly":"#e8d5b0","size":"Pequeno","skin":"Coloração variável, frequentemente com faixas","feet":"Sem discos adesivos típicos de hilídeos","behavior":"Usa ambientes próximos à água e produz ninhos de espuma na reprodução.","clue":"Pequena rã de margens aquáticas associada a ninhos de espuma.","detail":"O ninho de espuma protege os ovos em determinadas condições; não é exclusivo desta espécie.","source":1}],groups={"sapo":"Sapo","ra":"Rã","perereca":"Perereca"},habitats={"solo":"Solo","vegetacao":"Vegetação","margem":"Margem da água"},questions=[{"q":"Qual pista é mais útil para reconhecer uma perereca arborícola?","o":["Discos adesivos nos dedos","Presença de pelos","Ausência de patas"],"a":0,"f":"Muitas pererecas possuem discos adesivos que ajudam na escalada."},{"q":"Sapos, rãs e pererecas pertencem a qual ordem?","o":["Gymnophiona","Anura","Caudata"],"a":1,"f":"São anuros. Cecílias e salamandras pertencem a outras ordens de anfíbios."},{"q":"Por que Bertha Lutz estudava vocalizações?","o":["Toda espécie tem a mesma vocalização","Som é suficiente em todos os casos","Diferenças no canto podem ajudar a distinguir espécies"],"a":2,"f":"A vocalização é uma evidência importante, combinada com morfologia, genética e distribuição."},{"q":"Qual conduta é adequada ao encontrar um anfíbio silvestre?","o":["Observar sem capturar e preservar o habitat","Levar para casa","Aplicar produtos na pele"],"a":0,"f":"Anfíbios têm pele sensível; observe à distância e não manipule."}];
 function filterSpecies(items,group,habitat,query){const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();return items.filter(s=>(group==="all"||s.group===group)&&(habitat==="all"||s.habitat===habitat)&&norm(s.name+" "+s.scientific+" "+s.family).includes(norm(query.trim())));}
 const $=id=>document.getElementById(id);

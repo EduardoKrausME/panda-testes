@@ -16,3 +16,6 @@ Três topologias físicas são aceitas para preservar a renderização: cabeçal
 Migração inicial sobre o commit 5ed82808e686f4fdef8cd4f8b56a21e5a42e993d: `tests/architecture-transform.mjs` contém a transformação conservadora de uso único para esse formato de origem, com verificação reversível do arquivo completo e comparação byte a byte dos blocos script, style, SVG e iframe. Não é um formatador HTML genérico nem deve ser reaplicada sobre as páginas migradas. A estrutura é validada continuamente por parse5 e Playwright; não se congela o conteúdo com hashes, para permitir as próximas melhorias.
 
 Executar `npm run test:architecture` e `npm run test:browser`. O relatório `architecture.json` informa seções, mídia, fechamento e blocos por atividade. Nenhum resultado prova conformidade WCAG completa, identidade visual ou homologação real no Moodle.
+
+
+Atualização: cabeçalhos apenas identificadores e navegação de coleção foram removidos. O título e a introdução continuam obrigatórios; o cabeçalho semântico só existe se contiver a introdução. Rodapé é opcional e contém apenas conteúdo pertinente, como créditos e referências. Consulte tests/navigation.md.

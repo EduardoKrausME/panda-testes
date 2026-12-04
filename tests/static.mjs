@@ -68,8 +68,7 @@ for(const a of activities){
  for(const v of declared){if(!allowed.has(v))error('Unknown Panda video: '+v);if(!present.includes(v))error('Declared video absent: '+v);}
  for(const v of present)if(!declared.includes(v))error('Undeclared Panda video: '+v);
  r.counts.videos=present.length;
- const links=nodes.filter(n=>n.tagName==='a').map(n=>attr(n).href||'').filter(v=>v.startsWith('../')).map(v=>target(v,a.path)?.rel);
- for(const [label,p] of [['catalog','index.html'],['previous',activities[a.id-2]?.path],['next',activities[a.id]?.path]])if(p&&!links.includes(p))finding('Missing '+label+' navigation');
+ if(nodes.some(n=>attr(n)['data-collection-nav']||attr(n)['data-collection-position']||attr(n)['data-collection-link']||attr(n)['data-collection-design']))error('Collection chrome must not appear in standalone activities');
  r.external=[...new Set(r.external)];
 }
 save('static.json',{catalogErrors,homeFindings:home.errors,reports});

@@ -18,6 +18,6 @@ Etapa 05: `npm run design:sync` atualiza as cópias inline de `assets/design-sys
 
 Etapa 06: `npm run test:player` valida o contrato Panda; `npm run player:sync` sincroniza as fontes CSS/JS inline. Consulte `tests/player.md`.
 
-Etapa 07: `npm run navigation:sync` atualiza o CSS inline e os links gerados de `catalog.json`. `npm run test:navigation` valida a coleção e os destinos. Consulte `tests/navigation.md`.
+Etapa 07 (revisada): o catálogo mantém a ordem das 30 atividades. `npm run navigation:sync` remove a navegação de coleção dos HTMLs e `npm run test:navigation` verifica páginas independentes, títulos e links do catálogo. Consulte `tests/navigation.md`.
 
 Etapa 08: `npm run responsive:sync` atualiza a camada responsiva inline; `npm run test:responsive` verifica o contrato. Consulte `tests/responsive.md`.
