@@ -7,3 +7,5 @@ Três jobs independentes. Falhas de estrutura, sintaxe, embeds, links locais, in
 Uma interação explícita por atividade, seis larguras, axe em duas larguras, links e IDs em runtime e carregamento em iframe local. Não equivale a percorrer integralmente todos os jogos, homologar no Moodle ou certificar WCAG. O inventário é uma fotografia dos dez embeds consultados na API; não há credenciais. Os testes locais isolam a rede externa deliberadamente (inclusive players). O job externo verifica HTTP e diferencia erros/restrições de terceiros; não prova reprodução, CORS de áudio nem autorização em um domínio Moodle.
 
 Artefatos JSON, relatório HTML Playwright e traces de falha são publicados pelo Actions. Dependências diretas fixadas; lockfile ainda não gerado. Nenhum conteúdo pedagógico alterado.
+
+Etapa 03: `npm run test:science` executa regressões numéricas diretamente sobre as funções dos HTMLs, sem DOM. `tests/science-review.md` registra o escopo por atividade. O teste Playwright adicional verifica as curvas e tabela da atividade 23.
