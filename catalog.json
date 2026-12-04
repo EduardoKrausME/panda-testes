@@ -10,6 +10,13 @@
       "next": 2
     },
     {
+      "id": 2,
+      "title": "Uma viagem por dentro da célula",
+      "path": "02-viagem-pela-celula/index.html",
+      "video": "https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=864a3c37-7759-4e96-bb0b-1b552f802025",
+      "next": 3
+    },
+    {
       "id": 11,
       "title": "Construa o ciclo do nitrogênio",
       "path": "11-ciclo-do-nitrogenio/index.html",
