@@ -19,7 +19,7 @@ async function inspect(scope,a){
   await expect(f).toHaveAttribute('loading','lazy');
   await expect(f).toHaveAttribute('referrerpolicy','strict-origin-when-cross-origin');
   await expect(f).toHaveAttribute('width','960');await expect(f).toHaveAttribute('height','540');
-  const box=await f.boundingBox();expect(box).not.toBeNull();expect(box.width).toBeGreaterThan(0);expect(Math.abs(box.width*9/16-box.height)).toBeLessThan(2);expect(box.width).toBeLessThanOrEqual(961);
+  const box=await f.boundingBox();expect(box).not.toBeNull();expect(box.width).toBeGreaterThan(0);expect(Math.abs(box.width*9/16-box.height)).toBeLessThan(2);expect(box.width).toBeLessThanOrEqual(1281);
 
  }
  return urls;
@@ -72,4 +72,20 @@ test('30 all missions, end and restart cover ten URLs',async({page})=>{
  }
  expect([...seen].sort()).toEqual([...a.videos].sort());await expect(page.locator('#report')).toBeVisible();await expect(page.locator('#player')).not.toHaveAttribute('src',/.+/);await expect(page.locator('[data-panda-controls],[data-panda-status],[data-panda-retry],[data-panda-open],a[href*="tv.pandavideo.com.br/embed/"]')).toHaveCount(0);
  await page.locator('#restart').click();await inspect(page,a);
+});
+
+test('Panda player fills available width up to 1280px and centers beyond it',async({page})=>{
+ const css=fs.readFileSync('assets/panda-player.css','utf8');
+ await page.setViewportSize({width:1800,height:1000});
+ await page.setContent('<style>body{margin:0}.fixture{width:1600px}'+css+'</style><div class="fixture"><iframe data-panda-player="1" title="Direct player"></iframe><div data-panda-shell="1"><iframe data-panda-player="1" title="Wrapped player"></iframe></div></div>');
+ const fixture=page.locator('.fixture'),direct=page.locator('iframe').first(),shell=page.locator('[data-panda-shell]'),wrapped=shell.locator('iframe');
+ for(const [width,expected] of [[1600,1280],[1100,1100],[390,390]]){
+  await fixture.evaluate((el,w)=>el.style.width=w+'px',width);
+  const parent=await fixture.boundingBox();
+  for(const element of [direct,shell,wrapped]){
+   const box=await element.boundingBox();expect(Math.abs(box.width-expected)).toBeLessThan(1);
+   expect(Math.abs(box.x-parent.x-(width-expected)/2)).toBeLessThan(1);
+   expect(Math.abs(box.width*9/16-box.height)).toBeLessThan(2);
+  }
+ }
 });
