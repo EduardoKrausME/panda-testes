@@ -9,3 +9,5 @@ Uma interação explícita por atividade, seis larguras, axe em duas larguras, l
 Artefatos JSON, relatório HTML Playwright e traces de falha são publicados pelo Actions. Dependências diretas fixadas; lockfile ainda não gerado. Nenhum conteúdo pedagógico alterado.
 
 Etapa 03: `npm run test:science` executa regressões numéricas diretamente sobre as funções dos HTMLs, sem DOM. `tests/science-review.md` registra o escopo por atividade. O teste Playwright adicional verifica as curvas e tabela da atividade 23.
+
+Etapa 04: `npm run test:architecture` valida o contrato semântico das 30 páginas e gera `audit-results/architecture.json`. Playwright verifica nomes acessíveis e montagem dos players. Consulte `tests/architecture.md`.

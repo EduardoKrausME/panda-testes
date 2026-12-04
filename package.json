@@ -6,12 +6,13 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "npm run test:static && npm run test:science && npm run test:browser",
+    "test": "npm run test:static && npm run test:architecture && npm run test:science && npm run test:browser",
     "test:static": "node tests/static.mjs",
     "test:browser": "playwright test",
     "test:external": "node tests/external.mjs",
     "serve:test": "node tests/server.mjs",
-    "test:science": "node --test tests/science-models.test.mjs"
+    "test:science": "node --test tests/science-models.test.mjs",
+    "test:architecture": "node --test tests/architecture.test.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.51.1",
