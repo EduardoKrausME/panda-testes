@@ -1,6 +1,60 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Expedição científica pelo Brasil</title><style>
 :root{color-scheme:light;--ink:#253d37;--muted:#50665d;--green:#21644e;--paper:#f3f4e9;--line:#d3ded1;--gold:#ac762b}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}main{max-width:1150px;margin:auto;padding:clamp(14px,4vw,36px)}header{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);font-size:.76rem;font-weight:750;letter-spacing:.08em;padding:12px 0}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(2.1rem,5vw,3.7rem);line-height:1.1;letter-spacing:-.04em}h2{font-size:1.45rem}h3{font-size:1.12rem}.hero{padding:30px 0 22px;max-width:850px}.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--green)}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,24px);margin-bottom:20px}.video{max-width:820px;aspect-ratio:16/9;background:#253d37;border-radius:10px;overflow:hidden}.video iframe{width:100%;height:100%;border:0;display:block}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:22px;align-items:start}.map{width:100%;height:auto;display:block;background:#e2eeec;border-radius:10px}.map text{font:700 14px system-ui;fill:#253d37;paint-order:stroke;stroke:#f4f7ee;stroke-width:3px;stroke-linejoin:round}.pin{cursor:pointer}.pin circle.dot{fill:#fff;stroke:#21644e;stroke-width:3}.pin.active circle.dot{fill:#f4c975;stroke:#986023;stroke-width:4}.pin.complete circle.dot{fill:#21644e}.pin:focus-visible circle.dot{stroke:#a05d12;stroke-width:5}.tabs,.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button{font:inherit;color:inherit;background:white;border:1px solid #b7cbbd;border-radius:8px;padding:9px 12px;min-height:44px;cursor:pointer}button[aria-pressed=true],button.primary{background:var(--green);color:white;border-color:var(--green)}button:disabled{opacity:.65;cursor:default}button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.stat{border:1px solid var(--line);border-radius:9px;padding:10px}.stat strong{display:block;font-size:1.45rem;line-height:1.2;font-variant-numeric:tabular-nums}.stat small{color:var(--muted)}.muted,small{color:var(--muted)}.note,.feedback{padding:12px;border-left:4px solid var(--green);background:#edf5ec;border-radius:7px;margin:12px 0}.note{background:#faf4e6;border-color:var(--gold)}.question{border-top:1px solid var(--line);padding:12px 0}.options{display:grid;gap:7px}.options button{text-align:left}.options button[data-result=right]{background:#e1efe2;color:#24543d;border-color:#4a8664;opacity:1}.options button[data-result=wrong]{background:#f7e5df;color:#843e2b;border-color:#aa6b54;opacity:1}.facts{display:grid;gap:8px}.facts div{border:1px solid var(--line);border-radius:7px;padding:10px}.facts strong{display:block}.diary{display:grid;gap:10px}.diary article{border:1px solid var(--line);padding:14px;border-radius:10px}textarea{width:100%;min-height:88px;font:inherit;border:1px solid #b7cbbd;border-radius:8px;padding:10px;resize:vertical;color:inherit}textarea:focus-visible{outline:3px solid var(--gold)}a{color:var(--green);overflow-wrap:anywhere}footer{border-top:1px solid var(--line);padding-top:12px;font-size:.85rem}[hidden]{display:none!important}@media(max-width:790px){.layout{grid-template-columns:1fr}.map{max-width:570px}}@media(max-width:370px){.stats{grid-template-columns:1fr 1fr}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
-</style><meta name="description" content="Inspirado nas pesquisas de Maria Deane, percorra quatro estações de investigação, diferencie agentes etiológicos, hospedeiros, reservatórios e vetores e registre suas conclusões em um diário de campo."><style data-activity-design="1">
+</style><meta name="description" content="Inspirado nas pesquisas de Maria Deane, percorra quatro estações de investigação, diferencie agentes etiológicos, hospedeiros, reservatórios e vetores e registre suas conclusões em um diário de campo."><style data-panda-design="1">
+/* Shared Panda player presentation v1 */
+iframe[data-panda-player="1"] {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--pv-radius, 12px);
+  background: #182a35;
+}
+[data-panda-shell="1"] {
+  width: 100%;
+  max-width: 960px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--pv-radius, 12px);
+  background: #182a35;
+}
+[data-panda-shell="1"] > iframe[data-panda-player="1"] {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+[data-panda-controls] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 8px 0 12px;
+  font-size: .875rem;
+  color: var(--pv-muted, #4f6571);
+}
+[data-panda-controls] [data-panda-status] {
+  flex: 1 1 100%;
+  overflow-wrap: anywhere;
+}
+[data-panda-controls][data-panda-state="error"] [data-panda-status],
+[data-panda-controls][data-panda-state="unconfirmed"] [data-panda-status] {
+  color: var(--pv-error, #9d392c);
+}
+[data-panda-controls] button[data-panda-retry] {
+  font: 650 .875rem/1.4 var(--pv-font, system-ui, sans-serif);
+  color: var(--pv-brand-strong, #104d45);
+  background: var(--pv-surface, #fff);
+  border: 1px solid var(--pv-control-line, #829ba4);
+  border-radius: var(--pv-control-radius, 8px);
+  padding: 7px 12px;
+  cursor: pointer;
+}
+[data-panda-controls] a, a[data-panda-open] { overflow-wrap: anywhere; }
+[data-panda-controls][hidden] { display: none; }
+</style><style data-activity-design="1">
 /* Shared visual system v1 - generated inline in every activity.
    Generic rules follow local CSS; specialized selectors keep their specificity.
    The --pv-* namespace never changes the legacy diagram/simulation tokens. */
@@ -172,7 +226,7 @@ section[data-activity-region="section"] {
   border-top: 1px solid var(--pv-line);
   padding-top: 14px;
 }
-</style></head><body data-activity-id="28" data-activity-schema="1"><main data-activity-region="main" aria-labelledby="activity-title"><header data-activity-region="header"><span>CIÊNCIA EM GOTAS · ATIVIDADE 28</span><span>Caderno de campo</span></header><section class="hero" data-activity-region="intro" data-activity-intro="true" aria-labelledby="activity-title"><p class="eyebrow">Parasitologia e saúde pública</p><h1 id="activity-title">Expedição científica pelo Brasil</h1><p>Inspirado nas pesquisas de Maria Deane, percorra quatro estações de investigação, diferencie agentes etiológicos, hospedeiros, reservatórios e vetores e registre suas conclusões em um diário de campo.</p></section><section class="panel" data-activity-region="section" data-activity-section="01" data-activity-media="true" aria-labelledby="activity-section-01-title"><h2 id="activity-section-01-title">Uma cientista em movimento</h2><p>Assista ao vídeo, especialmente ao trecho de 1min07s a 1min31s sobre missões científicas. A Fiocruz documenta o trabalho pioneiro de Maria e Leônidas Deane no interior do Pará e outras investigações em saúde pública.</p><div class="video"><iframe src="https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=ce65fa8f-d9ed-4c24-aeab-f7e5337789b1" title="Ciência em Gotas com Maria Deane" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div></section>
+</style></head><body data-activity-id="28" data-activity-schema="1"><main data-activity-region="main" aria-labelledby="activity-title"><header data-activity-region="header"><span>CIÊNCIA EM GOTAS · ATIVIDADE 28</span><span>Caderno de campo</span></header><section class="hero" data-activity-region="intro" data-activity-intro="true" aria-labelledby="activity-title"><p class="eyebrow">Parasitologia e saúde pública</p><h1 id="activity-title">Expedição científica pelo Brasil</h1><p>Inspirado nas pesquisas de Maria Deane, percorra quatro estações de investigação, diferencie agentes etiológicos, hospedeiros, reservatórios e vetores e registre suas conclusões em um diário de campo.</p></section><section class="panel" data-activity-region="section" data-activity-section="01" data-activity-media="true" aria-labelledby="activity-section-01-title"><h2 id="activity-section-01-title">Uma cientista em movimento</h2><p>Assista ao vídeo, especialmente ao trecho de 1min07s a 1min31s sobre missões científicas. A Fiocruz documenta o trabalho pioneiro de Maria e Leônidas Deane no interior do Pará e outras investigações em saúde pública.</p><div class="video" data-panda-shell="1"><iframe src="https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=ce65fa8f-d9ed-4c24-aeab-f7e5337789b1" data-panda-player="1" title="Panda Videos, Maria Deane" width="960" height="540" loading="lazy" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></section>
 <section class="panel" data-activity-region="section" data-activity-section="02" aria-labelledby="activity-section-02-title"><p class="eyebrow">Expedição virtual</p><h2 id="activity-section-02-title">Escolha sua próxima estação</h2><p>As quatro cidades são referências geográficas para cenários fictícios. O mapa não reconstrói um itinerário histórico nem representa incidência ou risco atual de doenças. As estações podem ser visitadas em qualquer ordem.</p><div class="stats"><div class="stat"><strong id="visited">0/4</strong><small>Estações visitadas</small></div><div class="stat"><strong id="completed">0/12</strong><small>Respostas registradas</small></div><div class="stat"><strong id="score">0/120</strong><small>Pontos</small></div></div><div class="layout"><aside><svg id="map" class="map" viewBox="0 0 540 475" role="group" aria-labelledby="map-title"><title id="map-title">Mapa esquemático do Brasil com quatro estações selecionáveis</title><g id="grid" aria-hidden="true"></g><path id="outline" fill="#c5d9b9" stroke="#779675" stroke-width="2.2"/><text x="255" y="235" text-anchor="middle" style="font-size:22px;opacity:.6">BRASIL</text><text x="435" y="340" text-anchor="middle" style="font-size:12px;opacity:.65">Atlântico</text><g id="pins"></g></svg><div id="tabs" class="tabs" aria-label="Estações da expedição"></div><p class="muted"><small>Contorno simplificado, coordenadas aproximadas das cidades, sem escala cartográfica de navegação.</small></p></aside><div><p class="eyebrow" id="city"></p><h3 id="station-title"></h3><p id="scene"></p><p id="history" class="note"></p><button type="button" id="investigate" class="primary">Abrir dossiê da estação</button><div id="station-content" hidden><div class="facts" id="facts"></div><p class="muted"><a id="station-source" target="_blank" rel="noopener noreferrer">Consultar Ministério da Saúde</a></p><div id="questions"></div><label for="notes"><strong>Minhas observações de campo</strong></label><textarea id="notes" maxlength="1200" placeholder="O que diferencia agente, vetor e reservatório nesta estação?"></textarea><small>As anotações ficam apenas nesta sessão, sem envio a servidores.</small></div></div></div></section>
 <section class="panel" data-activity-region="section" data-activity-section="03" aria-labelledby="activity-section-03-title"><h2 id="activity-section-03-title">Diário de campo</h2><p id="diary-status" role="status"></p><div id="diary" class="diary"></div><div class="actions"><button type="button" id="export">Baixar diário em texto</button><button type="button" id="reset">Reiniciar expedição</button></div><div id="finish" class="note" hidden>Expedição concluída. Compare as quatro estações e observe que a leptospirose é bacteriana e não depende de vetor artrópode. Nem todo hospedeiro é um reservatório e nem toda doença tropical é transmitida por insetos.</div></section><section class="panel" data-activity-region="section" data-activity-section="04" aria-labelledby="activity-section-04-title"><h2 id="activity-section-04-title">Conceitos de campo</h2><p><strong>Agente etiológico:</strong> organismo que causa a doença. <strong>Hospedeiro:</strong> organismo que abriga o agente. <strong>Reservatório:</strong> população ou ambiente que contribui para manter o agente na natureza. <strong>Vetor:</strong> organismo que participa de sua transmissão; pode também ser hospedeiro, como no ciclo da malária.</p><p>As missões são simulações de leitura e interpretação de documentos. Não orientam coleta de animais, cultivo de agentes infecciosos, exposição a vetores ou diagnóstico. Em situações reais, a investigação deve ser realizada por profissionais e serviços habilitados.</p><h3>Referências</h3><ul><li><a href="https://www.ioc.fiocruz.br/node/540" target="_blank" rel="noopener noreferrer">Instituto Oswaldo Cruz, Conhecimento sobre malária, leishmaniose e doença de Chagas</a></li><li><a href="https://www.educare.fiocruz.br/resource/show?id=NXaHhp9F" target="_blank" rel="noopener noreferrer">Fiocruz Educare, Maria Deane, Ciência em Gotas</a></li><li><a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/l/leishmaniose-visceral/" target="_blank" rel="noopener noreferrer">Ministério da Saúde, Leishmaniose visceral</a></li><li><a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/m/malaria" target="_blank" rel="noopener noreferrer">Ministério da Saúde, Malária</a></li><li><a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/doenca-de-chagas/doenca-de-chagas" target="_blank" rel="noopener noreferrer">Ministério da Saúde, Doença de Chagas</a></li><li><a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/l/leptospirose/leptospirose/" target="_blank" rel="noopener noreferrer">Ministério da Saúde, Leptospirose</a></li></ul></section><footer data-activity-region="footer" data-activity-closing="true">Atividade independente. Vídeo Ciência em Gotas com Maria Deane, incorporado pelo Panda Videos. <a href="../index.html">Catálogo de atividades</a> <a href="../29-museu-virtual-ciencia-brasileira/index.html">Próxima atividade: 29 · Museu virtual da ciência brasileira</a>.</footer></main><script>
 'use strict';
@@ -193,4 +247,83 @@ function update(){let count=0;state.answers.forEach(a=>count+=a.filter(x=>x!==nu
 el('investigate').addEventListener('click',()=>{if(!state.visited.includes(selected))state={...state,visited:[...state.visited,selected]};select(selected);el('questions').querySelector('button')?.focus()});el('notes').addEventListener('input',()=>{notes[selected]=el('notes').value;update()});
 el('export').addEventListener('click',()=>{const lines=['EXPEDIÇÃO CIENTÍFICA PELO BRASIL','Pontuação: '+score(state,stations)+'/120'];state.visited.forEach(i=>{const s=stations[i];lines.push('',s.city+', '+s.title,s.agent,s.vector,s.host);state.answers[i].forEach((v,j)=>{if(v!==null)lines.push(s.questions[j][0],'Resposta: '+s.questions[j][1][v],s.questions[j][3])});lines.push('Anotações: '+notes[i],'Fonte: '+s.source)});const url=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='diario-expedicao.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 el('reset').addEventListener('click',()=>{if(!confirm('Reiniciar e apagar as respostas e anotações desta sessão?'))return;state=initial();notes=Array(4).fill('');select(0);el('tabs').querySelector('button').focus()});select(0);
+</script><script data-panda-runtime="1">
+/* Shared Panda player lifecycle v1. No remote script required. */
+(()=>{
+'use strict';
+const videos={"https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=ce65fa8f-d9ed-4c24-aeab-f7e5337789b1":{"title":"Panda Videos, Maria Deane","id":"bdd77817-9ea3-484b-b055-a9219c1ae7e7","external":"ce65fa8f-d9ed-4c24-aeab-f7e5337789b1"}};
+const permissions='accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen';
+const states=new Map();let sequence=0;
+const texts={
+ idle:'O vídeo será carregado quando estiver próximo da área visível.',
+ loading:'Aguardando a confirmação do player.',
+ ready:'Player pronto. Use os controles do vídeo para iniciar a reprodução.',
+ playable:'O player informou que o vídeo pode ser reproduzido.',
+ error:'O player informou uma falha. Tente novamente ou abra o vídeo separadamente, se autorizado.',
+ unconfirmed:'Ainda não foi possível confirmar o player. Verifique sua conexão e as permissões do domínio; tente novamente se necessário.'
+};
+function setState(s,name){
+ clearTimeout(s.timer);s.timer=null;s.controls.dataset.pandaState=name;s.status.textContent=texts[name];
+}
+function wait(s){
+ if(!s.url||!s.frame.isConnected||s.controls.dataset.pandaState!=='idle')return;
+ setState(s,'loading');s.timer=setTimeout(()=>{if(s.controls.dataset.pandaState==='loading')setState(s,'unconfirmed');},18000);
+}
+const observer=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+ for(const e of entries){const s=states.get(e.target);if(e.isIntersecting&&s)wait(s);}
+},{rootMargin:'200px',threshold:0}):null;
+function configure(f,video){
+ f.dataset.pandaPlayer='1';f.title=video.title;f.width='960';f.height='540';f.loading='lazy';
+ f.allow=permissions;f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+}
+function findLink(anchor,url){
+ const next=anchor.nextElementSibling;if(!next)return null;
+ const links=next.matches('a[href]')?[next]:next.matches('p')?[...next.querySelectorAll('a[href]')]:[];
+ return links.find(a=>a.getAttribute('href')===url&&!a.dataset.pandaOpen)||null;
+}
+function mount(f){
+ const url=f.getAttribute('src')||'',video=videos[url],existing=states.get(f);
+ if(!video){if(existing){clearTimeout(existing.timer);existing.timer=null;existing.url='';existing.controls.hidden=true;}return;}
+ if(existing&&existing.url===url)return;
+ configure(f,video);
+ const anchor=f.parentElement.matches('[data-panda-shell="1"]')?f.parentElement:f;
+ let s=existing;
+ if(!s){
+  const key=String(++sequence),controls=document.createElement('div'),status=document.createElement('span'),retry=document.createElement('button');
+  controls.dataset.pandaControls=key;status.dataset.pandaStatus='';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+  retry.type='button';retry.dataset.pandaRetry='';retry.textContent='Recarregar vídeo';controls.append(status,retry);
+  const oldLink=findLink(anchor,url);
+  const link=oldLink||document.createElement('a');link.dataset.pandaOpen=key;link.target='_blank';link.rel='noopener noreferrer';
+  if(!oldLink){link.textContent='Abrir vídeo separadamente';controls.append(link);}
+  anchor.after(controls);
+  s={frame:f,controls,status,retry,link,oldLink,anchor,timer:null,url:''};states.set(f,s);
+  retry.addEventListener('click',()=>{if(!s.url)return;setState(s,'idle');f.setAttribute('src',s.url);wait(s);});
+  f.addEventListener('error',()=>{if(s.url)setState(s,'error');});
+ }
+ s.url=url;s.controls.hidden=false;s.link.href=url;s.link.setAttribute('aria-label','Abrir '+video.title+' separadamente (nova aba)');
+ setState(s,'idle');
+ if(observer){observer.unobserve(f);observer.observe(f);}else wait(s);
+}
+function scan(){
+ for(const [f,s] of states)if(!f.isConnected){clearTimeout(s.timer);observer?.unobserve(f);s.controls.remove();if(s.oldLink)delete s.oldLink.dataset.pandaOpen;states.delete(f);}
+ document.querySelectorAll('iframe[data-panda-player="1"]').forEach(mount);
+}
+window.addEventListener('message',event=>{
+ if(!event.data||typeof event.data!=='object')return;
+ for(const s of states.values()){
+  if(!s.url||!s.frame.isConnected||event.source!==s.frame.contentWindow||event.origin!==new URL(s.url).origin)continue;
+  const video=videos[s.url],id=event.data.video;
+  if(typeof id==='string'&&id!==video.id&&id!==video.external)return;
+  if(event.data.message==='panda_error')setState(s,'error');
+  else if(event.data.message==='panda_canplay'||event.data.message==='panda_play')setState(s,'playable');
+  else if(event.data.message==='panda_ready'&&s.controls.dataset.pandaState!=='playable')setState(s,'ready');
+  return;
+ }
+});
+function relevant(n){return n.nodeType===1&&(n.matches('iframe[data-panda-player="1"]')||n.querySelector('iframe[data-panda-player="1"]'));}
+new MutationObserver(records=>{
+ if(records.some(r=>r.type==='attributes'?r.target.matches('iframe[data-panda-player="1"]'):[...r.addedNodes,...r.removedNodes].some(relevant)))scan();
+}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
+scan();
+})();
 </script></body></html>

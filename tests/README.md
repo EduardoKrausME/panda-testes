@@ -15,3 +15,5 @@ Etapa 04: `npm run test:architecture` valida o contrato semântico das 30 págin
 Regra editorial das atividades: não usar travessões, meias-riscas ou aspas tipográficas, nem dois-pontos em títulos e cabeçalhos. Usar aspas retas, intervalos com a e conservar hífens, sinais matemáticos, horários, URLs e sintaxe do código. A validação estática verifica os 30 HTMLs e campos de títulos e perguntas em scripts; não substitui a revisão humana dos textos gerados em execução.
 
 Etapa 05: `npm run design:sync` atualiza as cópias inline de `assets/design-system.css`; `npm run test:design` valida sincronização e contrato. Playwright gera 60 screenshots e relatórios computados. Consulte `tests/design-system.md`.
+
+Etapa 06: `npm run test:player` valida o contrato Panda; `npm run player:sync` sincroniza as fontes CSS/JS inline. Consulte `tests/player.md`.

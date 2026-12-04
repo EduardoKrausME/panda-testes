@@ -1,7 +1,61 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Construa o ciclo do nitrogênio</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f4f7f2;color:#203b32;font:16px/1.6 system-ui,sans-serif}main,header,footer{max-width:1080px;margin:auto;padding:clamp(16px,3vw,30px)}header{padding-bottom:0}h1,h2,h3{line-height:1.18}h1{font-size:clamp(2rem,5vw,3rem);margin:8px 0}h2{margin-top:0}p{margin:8px 0 16px}.eyebrow{color:#21684c;font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;font-weight:750}section{background:white;border:1px solid #d6e1d6;border-radius:16px;padding:clamp(15px,3vw,28px);margin-bottom:20px}iframe{width:100%;aspect-ratio:16/9;display:block;border:0;background:#182b25;border-radius:12px}a{color:#155a42}button{font:inherit;font-weight:650;cursor:pointer;border:1px solid #2b7055;border-radius:9px;background:#22664b;color:white;padding:9px 14px}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #b65d10;outline-offset:3px}.choice,.secondary{background:white;color:#215740}.choice[aria-pressed=true]{background:#22664b;color:white}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.board{background:linear-gradient(#e6f0f9 0 25%,#f3e9d5 25% 55%,#e9f1e0 55%);border:1px solid #b9cfc0;border-radius:14px;padding:8px;overflow:hidden}.board svg{width:100%;height:auto;display:block}.board text{fill:#18372e;font-family:system-ui,sans-serif}.node{cursor:pointer}.node.selected rect{stroke:#164d35;stroke-width:4}.node:hover rect{stroke:#164d35;stroke-width:3}.edge{stroke-dasharray:600;animation:draw .65s ease both}@keyframes draw{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}.edge-label{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.55fr);gap:18px;align-items:start}progress{width:100%;accent-color:#22664b}.feedback{background:#e7f2e7;padding:14px;border-radius:10px;min-height:64px}.muted{color:#52685b}fieldset{min-width:0;border:1px solid #d6e1d6;border-radius:9px;margin:12px 0;padding:12px}legend{font-weight:700}label{display:flex;gap:8px;align-items:baseline;padding:4px 0}fieldset p{color:#21684c;margin-bottom:0}li{margin:8px 0}footer{padding-top:0}[hidden]{display:none!important}@media(max-width:760px){.layout{grid-template-columns:1fr}.board svg{min-height:220px}.choice{flex:1 1 135px}}@media(prefers-reduced-motion:reduce){.edge{animation:none}}
-</style><meta name="description" content="Reconstrua o caminho do nitrogênio pela atmosfera, pelo solo e pelos seres vivos, uma conexão de cada vez."><style data-activity-design="1">
+</style><meta name="description" content="Reconstrua o caminho do nitrogênio pela atmosfera, pelo solo e pelos seres vivos, uma conexão de cada vez."><style data-panda-design="1">
+/* Shared Panda player presentation v1 */
+iframe[data-panda-player="1"] {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--pv-radius, 12px);
+  background: #182a35;
+}
+[data-panda-shell="1"] {
+  width: 100%;
+  max-width: 960px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--pv-radius, 12px);
+  background: #182a35;
+}
+[data-panda-shell="1"] > iframe[data-panda-player="1"] {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+[data-panda-controls] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 8px 0 12px;
+  font-size: .875rem;
+  color: var(--pv-muted, #4f6571);
+}
+[data-panda-controls] [data-panda-status] {
+  flex: 1 1 100%;
+  overflow-wrap: anywhere;
+}
+[data-panda-controls][data-panda-state="error"] [data-panda-status],
+[data-panda-controls][data-panda-state="unconfirmed"] [data-panda-status] {
+  color: var(--pv-error, #9d392c);
+}
+[data-panda-controls] button[data-panda-retry] {
+  font: 650 .875rem/1.4 var(--pv-font, system-ui, sans-serif);
+  color: var(--pv-brand-strong, #104d45);
+  background: var(--pv-surface, #fff);
+  border: 1px solid var(--pv-control-line, #829ba4);
+  border-radius: var(--pv-control-radius, 8px);
+  padding: 7px 12px;
+  cursor: pointer;
+}
+[data-panda-controls] a, a[data-panda-open] { overflow-wrap: anywhere; }
+[data-panda-controls][hidden] { display: none; }
+</style><style data-activity-design="1">
 /* Shared visual system v1 - generated inline in every activity.
    Generic rules follow local CSS; specialized selectors keep their specificity.
    The --pv-* namespace never changes the legacy diagram/simulation tokens. */
@@ -174,7 +228,7 @@ section[data-activity-region="section"] {
   padding-top: 14px;
 }
 </style></head><body data-activity-id="11" data-activity-schema="1"><header data-activity-region="header" data-activity-intro="true"><p class="eyebrow">Atividade 11 / 30 · Ecologia e agricultura</p><h1 id="activity-title">Construa o ciclo do nitrogênio</h1><p>Reconstrua o caminho do nitrogênio pela atmosfera, pelo solo e pelos seres vivos, uma conexão de cada vez.</p></header><main data-activity-region="main" aria-labelledby="activity-title">
-<section data-activity-region="section" data-activity-section="01" data-activity-media="true" aria-labelledby="activity-section-01-title"><h2 id="activity-section-01-title">Johanna Döbereiner · Ciência em Gotas</h2><iframe src="https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=98cc7197-a399-4406-b11e-4c72aef6c54a" title="Johanna Döbereiner, Ciência em Gotas, Panda Videos" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><p>Observe como os microrganismos podem contribuir para a nutrição nitrogenada das plantas. Depois, explore como esse processo se encaixa no ciclo do nitrogênio. <a href="https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=98cc7197-a399-4406-b11e-4c72aef6c54a" target="_blank" rel="noopener noreferrer">Abrir vídeo em outra aba</a>.</p></section>
+<section data-activity-region="section" data-activity-section="01" data-activity-media="true" aria-labelledby="activity-section-01-title"><h2 id="activity-section-01-title">Johanna Döbereiner · Ciência em Gotas</h2><iframe src="https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=98cc7197-a399-4406-b11e-4c72aef6c54a" data-panda-player="1" title="Panda Videos, Johanna Döbereiner (português)" width="960" height="540" loading="lazy" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p>Observe como os microrganismos podem contribuir para a nutrição nitrogenada das plantas. Depois, explore como esse processo se encaixa no ciclo do nitrogênio. <a href="https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=98cc7197-a399-4406-b11e-4c72aef6c54a" target="_blank" rel="noopener noreferrer">Abrir vídeo em outra aba</a>.</p></section>
 <section data-activity-region="section" data-activity-section="02" aria-labelledby="activity-section-02-title"><h2 id="activity-section-02-title">Monte o mapa conceitual</h2><p>Selecione primeiro a origem e depois o destino de cada processo. Você pode usar o diagrama ou os botões, inclusive pelo teclado.</p><div class="layout"><div class="board"><svg viewBox="0 0 680 550" aria-hidden="true"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#17685f"/></marker></defs><text x="18" y="24" font-size="12">ATMOSFERA</text><text x="18" y="157" font-size="12">SOLO · NITROGÊNIO INORGÂNICO</text><text x="18" y="319" font-size="12">BIOSFERA</text><g id="edges"></g><g id="nodes"></g></svg></div><div><p id="count" class="muted"></p><progress id="progress" value="0" max="8" aria-label="Conexões concluídas"></progress><h3 id="process"></h3><p id="task"></p><p>Origem: <strong id="origin"></strong></p><div class="actions" id="choices" aria-label="Reservatórios de nitrogênio"></div><div class="actions"><button class="secondary" id="hint">Dica</button><button class="secondary" id="clear">Limpar seleção</button><button class="secondary" id="reset">Recomeçar</button></div><p class="feedback" id="feedback" role="status">Escolha a origem e o destino da primeira conexão.</p></div></div><h3>Conexões descobertas</h3><ol id="log"></ol><p id="summary" hidden><strong>Mapa concluído.</strong> O nitrogênio circula entre diferentes reservatórios por processos biológicos e químicos. Não existe uma única rota obrigatória para todos os átomos de nitrogênio.</p></section>
 <section data-activity-region="section" data-activity-section="03" aria-labelledby="activity-section-03-title"><h2 id="activity-section-03-title">O que isso muda na agricultura?</h2><p>A fixação biológica pode disponibilizar nitrogênio para plantas por meio de associações com bactérias. Em leguminosas, por exemplo, rizóbios compatíveis podem formar nódulos nas raízes. A pesquisa de Johanna Döbereiner também ajudou a ampliar o conhecimento sobre bactérias associadas a gramíneas e outras plantas.</p><p>Esse conhecimento permite reduzir a dependência de fertilizantes nitrogenados em sistemas adequados, mas a eficiência varia conforme a cultura, as estirpes de microrganismos, o solo e o manejo.</p></section>
 <section data-activity-region="section" data-activity-section="04" aria-labelledby="activity-section-04-title"><h2 id="activity-section-04-title">Teste suas conexões</h2><div id="quiz"></div><p id="score" aria-live="polite">0 de 4 corretas; 0 respondidas.</p><button id="reset-quiz" class="secondary">Refazer questões</button></section>
@@ -220,4 +274,83 @@ $("reset").addEventListener("click",()=>{current=0;source=null;errors=0;$("edges
 const responses=new Map();
 for(const [i,q] of questions.entries()){const fs=document.createElement("fieldset"),l=document.createElement("legend"),p=document.createElement("p");l.textContent=(i+1)+". "+q.q;fs.append(l);p.setAttribute("aria-live","polite");q.o.forEach((o,j)=>{const label=document.createElement("label"),r=document.createElement("input");r.type="radio";r.name="q"+i;r.value=j;label.append(r,document.createTextNode(o));fs.append(label);r.addEventListener("change",()=>{responses.set(i,j);p.textContent=(j===q.a?"Correto. ":"Revise. ")+q.f;$("score").textContent=[...responses].filter(([k,v])=>questions[k].a===v).length+" de 4 corretas; "+responses.size+" respondidas.";});});fs.append(p);$("quiz").append(fs);}
 $("reset-quiz").addEventListener("click",()=>{responses.clear();for(const r of $("quiz").querySelectorAll("input"))r.checked=false;for(const p of $("quiz").querySelectorAll("fieldset p"))p.textContent="";$("score").textContent="0 de 4 corretas; 0 respondidas.";});
-render();</script></body></html>
+render();</script><script data-panda-runtime="1">
+/* Shared Panda player lifecycle v1. No remote script required. */
+(()=>{
+'use strict';
+const videos={"https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=98cc7197-a399-4406-b11e-4c72aef6c54a":{"title":"Panda Videos, Johanna Döbereiner (português)","id":"ffde1069-09db-4d6e-b31f-83fbc85446a0","external":"98cc7197-a399-4406-b11e-4c72aef6c54a"}};
+const permissions='accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen';
+const states=new Map();let sequence=0;
+const texts={
+ idle:'O vídeo será carregado quando estiver próximo da área visível.',
+ loading:'Aguardando a confirmação do player.',
+ ready:'Player pronto. Use os controles do vídeo para iniciar a reprodução.',
+ playable:'O player informou que o vídeo pode ser reproduzido.',
+ error:'O player informou uma falha. Tente novamente ou abra o vídeo separadamente, se autorizado.',
+ unconfirmed:'Ainda não foi possível confirmar o player. Verifique sua conexão e as permissões do domínio; tente novamente se necessário.'
+};
+function setState(s,name){
+ clearTimeout(s.timer);s.timer=null;s.controls.dataset.pandaState=name;s.status.textContent=texts[name];
+}
+function wait(s){
+ if(!s.url||!s.frame.isConnected||s.controls.dataset.pandaState!=='idle')return;
+ setState(s,'loading');s.timer=setTimeout(()=>{if(s.controls.dataset.pandaState==='loading')setState(s,'unconfirmed');},18000);
+}
+const observer=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+ for(const e of entries){const s=states.get(e.target);if(e.isIntersecting&&s)wait(s);}
+},{rootMargin:'200px',threshold:0}):null;
+function configure(f,video){
+ f.dataset.pandaPlayer='1';f.title=video.title;f.width='960';f.height='540';f.loading='lazy';
+ f.allow=permissions;f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+}
+function findLink(anchor,url){
+ const next=anchor.nextElementSibling;if(!next)return null;
+ const links=next.matches('a[href]')?[next]:next.matches('p')?[...next.querySelectorAll('a[href]')]:[];
+ return links.find(a=>a.getAttribute('href')===url&&!a.dataset.pandaOpen)||null;
+}
+function mount(f){
+ const url=f.getAttribute('src')||'',video=videos[url],existing=states.get(f);
+ if(!video){if(existing){clearTimeout(existing.timer);existing.timer=null;existing.url='';existing.controls.hidden=true;}return;}
+ if(existing&&existing.url===url)return;
+ configure(f,video);
+ const anchor=f.parentElement.matches('[data-panda-shell="1"]')?f.parentElement:f;
+ let s=existing;
+ if(!s){
+  const key=String(++sequence),controls=document.createElement('div'),status=document.createElement('span'),retry=document.createElement('button');
+  controls.dataset.pandaControls=key;status.dataset.pandaStatus='';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+  retry.type='button';retry.dataset.pandaRetry='';retry.textContent='Recarregar vídeo';controls.append(status,retry);
+  const oldLink=findLink(anchor,url);
+  const link=oldLink||document.createElement('a');link.dataset.pandaOpen=key;link.target='_blank';link.rel='noopener noreferrer';
+  if(!oldLink){link.textContent='Abrir vídeo separadamente';controls.append(link);}
+  anchor.after(controls);
+  s={frame:f,controls,status,retry,link,oldLink,anchor,timer:null,url:''};states.set(f,s);
+  retry.addEventListener('click',()=>{if(!s.url)return;setState(s,'idle');f.setAttribute('src',s.url);wait(s);});
+  f.addEventListener('error',()=>{if(s.url)setState(s,'error');});
+ }
+ s.url=url;s.controls.hidden=false;s.link.href=url;s.link.setAttribute('aria-label','Abrir '+video.title+' separadamente (nova aba)');
+ setState(s,'idle');
+ if(observer){observer.unobserve(f);observer.observe(f);}else wait(s);
+}
+function scan(){
+ for(const [f,s] of states)if(!f.isConnected){clearTimeout(s.timer);observer?.unobserve(f);s.controls.remove();if(s.oldLink)delete s.oldLink.dataset.pandaOpen;states.delete(f);}
+ document.querySelectorAll('iframe[data-panda-player="1"]').forEach(mount);
+}
+window.addEventListener('message',event=>{
+ if(!event.data||typeof event.data!=='object')return;
+ for(const s of states.values()){
+  if(!s.url||!s.frame.isConnected||event.source!==s.frame.contentWindow||event.origin!==new URL(s.url).origin)continue;
+  const video=videos[s.url],id=event.data.video;
+  if(typeof id==='string'&&id!==video.id&&id!==video.external)return;
+  if(event.data.message==='panda_error')setState(s,'error');
+  else if(event.data.message==='panda_canplay'||event.data.message==='panda_play')setState(s,'playable');
+  else if(event.data.message==='panda_ready'&&s.controls.dataset.pandaState!=='playable')setState(s,'ready');
+  return;
+ }
+});
+function relevant(n){return n.nodeType===1&&(n.matches('iframe[data-panda-player="1"]')||n.querySelector('iframe[data-panda-player="1"]'));}
+new MutationObserver(records=>{
+ if(records.some(r=>r.type==='attributes'?r.target.matches('iframe[data-panda-player="1"]'):[...r.addedNodes,...r.removedNodes].some(relevant)))scan();
+}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
+scan();
+})();
+</script></body></html>

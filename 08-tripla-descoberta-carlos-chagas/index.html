@@ -1,6 +1,60 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A tripla descoberta de Carlos Chagas</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f1e8;color:#362f25;font:16px/1.6 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:clamp(16px,4vw,40px)}header{border-bottom:1px solid #d6cbb4;padding-bottom:16px}h1{font:700 clamp(29px,5vw,48px)/1.12 Georgia,serif;margin:8px 0}h2,h3{line-height:1.25}.eyebrow{font-size:13px;letter-spacing:1.5px;color:#80542c;font-weight:750}.panel{background:#fffdf8;border:1px solid #ded4be;border-radius:15px;padding:clamp(14px,3vw,27px);margin:20px 0}.video{display:block;width:100%;aspect-ratio:16/9;border:0;background:#2d3029;border-radius:10px}.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}button{font:inherit;font-weight:650;padding:9px 13px;border:1px solid #79552f;border-radius:8px;background:#79552f;color:white;cursor:pointer}button.secondary{background:#f5eddb;color:#654727;border-color:#d4c3a1}button[aria-pressed=true]{background:#456850;color:white;border-color:#456850}button:disabled{opacity:.48;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,svg g[role=button]:focus-visible{outline:3px solid #276b85;outline-offset:3px}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.timeline{background:#efe6d3;padding:10px;border-radius:12px}.timeline svg{width:100%;height:auto;display:block}.timeline text{font:600 14px system-ui,sans-serif;fill:#594c38;pointer-events:none}.timeline g[role=button]{cursor:pointer}.timeline .marker{fill:#fdf9ed;stroke:#947044;stroke-width:2}.timeline .active .marker{fill:#456850;stroke:#456850}.timeline .active text{font-weight:800;fill:#31543d}.timeline .active .num{fill:white}.timeline .seen:not(.active) .marker{fill:#dce9d7}.stepbuttons{display:flex;gap:6px;flex-wrap:wrap}.stepbuttons button{font-size:14px}.muted{color:#675d4e}.tag{font-size:13px;font-weight:750;color:#80542c;letter-spacing:.5px}.note{background:#f4ecdb;border-left:4px solid #a47b47;padding:12px;border-radius:8px}.feedback{background:#edf3e8;border-left:4px solid #4b7d56;border-radius:8px;padding:12px}.feedback.error{background:#fff0e5;border-color:#a95e39}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}figure{margin:0;background:#fff;border:1px solid #dbd0ba;border-radius:10px;padding:12px}figure img{width:100%;height:220px;object-fit:contain;display:block;background:#f0ece2}figcaption{font-size:14px;margin-top:8px}.doc{display:flex;align-items:center;justify-content:center;min-height:150px;background:#efe6d3;text-align:center;padding:16px;border:1px solid #d4c3a1;border-radius:6px}.doc strong{font:700 22px Georgia,serif}progress{width:100%;accent-color:#456850}.stats{display:flex;gap:24px;flex-wrap:wrap}.stats strong{display:block;font-size:24px}.option{display:flex;gap:10px;align-items:baseline;margin:10px 0}fieldset{padding:0;border:0}legend{font-weight:650}nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}a{color:#694821}[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:780px){.layout{grid-template-columns:1fr}}@media(max-width:530px){.gallery{grid-template-columns:1fr}}@media(prefers-reduced-motion:no-preference){.marker{transition:fill .2s}}
-</style><meta name="description" content="Entre o trabalho de campo e o laboratório, acompanhe como a identificação de um vetor, de um parasito e de uma nova doença humana se tornou um marco da ciência brasileira."><style data-activity-design="1">
+</style><meta name="description" content="Entre o trabalho de campo e o laboratório, acompanhe como a identificação de um vetor, de um parasito e de uma nova doença humana se tornou um marco da ciência brasileira."><style data-panda-design="1">
+/* Shared Panda player presentation v1 */
+iframe[data-panda-player="1"] {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--pv-radius, 12px);
+  background: #182a35;
+}
+[data-panda-shell="1"] {
+  width: 100%;
+  max-width: 960px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--pv-radius, 12px);
+  background: #182a35;
+}
+[data-panda-shell="1"] > iframe[data-panda-player="1"] {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+[data-panda-controls] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 8px 0 12px;
+  font-size: .875rem;
+  color: var(--pv-muted, #4f6571);
+}
+[data-panda-controls] [data-panda-status] {
+  flex: 1 1 100%;
+  overflow-wrap: anywhere;
+}
+[data-panda-controls][data-panda-state="error"] [data-panda-status],
+[data-panda-controls][data-panda-state="unconfirmed"] [data-panda-status] {
+  color: var(--pv-error, #9d392c);
+}
+[data-panda-controls] button[data-panda-retry] {
+  font: 650 .875rem/1.4 var(--pv-font, system-ui, sans-serif);
+  color: var(--pv-brand-strong, #104d45);
+  background: var(--pv-surface, #fff);
+  border: 1px solid var(--pv-control-line, #829ba4);
+  border-radius: var(--pv-control-radius, 8px);
+  padding: 7px 12px;
+  cursor: pointer;
+}
+[data-panda-controls] a, a[data-panda-open] { overflow-wrap: anywhere; }
+[data-panda-controls][hidden] { display: none; }
+</style><style data-activity-design="1">
 /* Shared visual system v1 - generated inline in every activity.
    Generic rules follow local CSS; specialized selectors keep their specificity.
    The --pv-* namespace never changes the legacy diagram/simulation tokens. */
@@ -172,7 +226,7 @@ section[data-activity-region="section"] {
   border-top: 1px solid var(--pv-line);
   padding-top: 14px;
 }
-</style></head><body data-activity-id="8" data-activity-schema="1"><main data-activity-region="main" aria-labelledby="activity-title"><header data-activity-region="header" data-activity-intro="true"><div class="eyebrow">HISTÓRIA DA CIÊNCIA · ATIVIDADE 08</div><h1 id="activity-title">A tripla descoberta de Carlos Chagas</h1><p>Entre o trabalho de campo e o laboratório, acompanhe como a identificação de um vetor, de um parasito e de uma nova doença humana se tornou um marco da ciência brasileira.</p></header><section class="panel" data-activity-region="section" data-activity-section="01" data-activity-media="true" aria-labelledby="activity-section-01-title"><h2 id="activity-section-01-title">Ciência em Gotas com Carlos Chagas</h2><iframe class="video" title="Panda Videos, Carlos Chagas" src="https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=fde6bb23-3e2f-42a4-97a9-0abe9593a879" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe><p class="muted"><a href="https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=fde6bb23-3e2f-42a4-97a9-0abe9593a879" target="_blank" rel="noopener noreferrer">Abrir vídeo separadamente</a>.</p></section>
+</style></head><body data-activity-id="8" data-activity-schema="1"><main data-activity-region="main" aria-labelledby="activity-title"><header data-activity-region="header" data-activity-intro="true"><div class="eyebrow">HISTÓRIA DA CIÊNCIA · ATIVIDADE 08</div><h1 id="activity-title">A tripla descoberta de Carlos Chagas</h1><p>Entre o trabalho de campo e o laboratório, acompanhe como a identificação de um vetor, de um parasito e de uma nova doença humana se tornou um marco da ciência brasileira.</p></header><section class="panel" data-activity-region="section" data-activity-section="01" data-activity-media="true" aria-labelledby="activity-section-01-title"><h2 id="activity-section-01-title">Ciência em Gotas com Carlos Chagas</h2><iframe class="video" src="https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=fde6bb23-3e2f-42a4-97a9-0abe9593a879" data-panda-player="1" title="Panda Videos, Carlos Chagas" width="960" height="540" loading="lazy" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="muted"><a href="https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=fde6bb23-3e2f-42a4-97a9-0abe9593a879" target="_blank" rel="noopener noreferrer">Abrir vídeo separadamente</a>.</p></section>
 <section class="panel" data-activity-region="section" data-activity-section="02" aria-labelledby="activity-section-02-title"><h2 id="activity-section-02-title">Linha do tempo de 1907 a 1911</h2><p>Selecione os marcos no desenho ou nos botões, compare as evidências e observe o que cada descoberta acrescentou ao conhecimento.</p><div class="layout"><div><div class="timeline"><svg id="timeline" viewBox="0 0 400 410" role="group" aria-labelledby="tt td"><title id="tt">Sete marcos históricos</title><desc id="td">Linha do tempo vertical com eventos de 1907 a 1911. Cada marco pode ser selecionado.</desc><path d="M42 31V376" stroke="#a98a58" stroke-width="4" stroke-linecap="round"/><g id="nodes"></g></svg></div><div id="stepbuttons" class="stepbuttons controls" aria-label="Selecionar marco"></div><label for="visited">Marcos explorados <span id="visitedCount"></span></label><progress id="visited" max="7" value="1"></progress></div><div><p id="date" class="tag"></p><h3 id="title" tabindex="-1"></h3><p id="description"></p><p class="note" id="insight"></p><p id="reference" class="muted"></p><div id="eventAssets" class="gallery"></div><div class="controls"><button type="button" id="prev" class="secondary">Anterior</button><button type="button" id="next">Próximo marco</button></div><p id="announce" class="sr" role="status" aria-live="polite"></p></div></div></section>
 <section class="panel" data-activity-region="section" data-activity-section="03" aria-labelledby="activity-section-03-title"><h2 id="activity-section-03-title">Três elementos, uma descoberta</h2><svg viewBox="0 0 600 205" role="img" aria-labelledby="triTitle triDesc" style="display:block;width:100%;height:auto;max-width:740px;margin:auto"><title id="triTitle">Relação entre vetor, parasito e doença</title><desc id="triDesc">Três círculos representam o barbeiro, o Trypanosoma cruzi e a enfermidade humana, ligados por setas conceituais.</desc><g fill="none" stroke="#a17c48" stroke-width="3"><path d="M185 87H235m-10-7 10 7-10 7M365 87H415m-10-7 10 7-10 7"/></g><g fill="#e9e0cb" stroke="#98794e" stroke-width="2"><circle cx="120" cy="87" r="65"/><circle cx="300" cy="87" r="65"/><circle cx="480" cy="87" r="65"/></g><g fill="none" stroke="#6b4d36" stroke-width="3"><path d="M108 59L84 45m48 14 24-14m-50 33-26-4m54 4 26-4m-54 20-26 15m54-15 26 15"/></g><ellipse cx="120" cy="83" rx="19" ry="34" fill="#85573b"/><path d="M106 59L120 110 134 59Z" fill="#493c33"/><ellipse cx="120" cy="47" rx="7" ry="10" fill="#65452f"/><path d="M270 113Q245 69 295 53Q340 46 329 90Q321 114 302 104" stroke="#7562a4" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M270 113Q245 65 295 50Q345 45 333 90Q325 114 302 104t-7-15" stroke="#45346f" stroke-width="2" fill="none"/><circle cx="270" cy="109" r="4" fill="#d4a052"/><ellipse cx="315" cy="65" rx="6" ry="4" fill="#eee1fb"/><circle cx="480" cy="55" r="15" fill="#557b64"/><path d="M480 73v45m-32-23 32-13 32 13m-32 23-22 22m22-22 22 22" stroke="#557b64" stroke-width="10" stroke-linecap="round" fill="none"/><g font-family="system-ui" text-anchor="middle" font-size="15" font-weight="bold" fill="#473b2d"><text x="120" y="173">Vetor</text><text x="300" y="173">Agente etiológico</text><text x="480" y="173">Doença humana</text></g><g font-family="system-ui" text-anchor="middle" font-size="12" fill="#665b48"><text x="120" y="191">Barbeiro</text><text x="300" y="191">T. cruzi</text><text x="480" y="191">Tripanossomíase</text></g></svg><p>O barbeiro é um vetor, o <i>T. cruzi</i> é o agente causador e a doença de Chagas é a enfermidade. Na transmissão vetorial clássica, o parasito pode entrar por mucosas ou pele lesionada contaminadas pelas excretas de um inseto infectado. Outras vias de transmissão também existem. O SVG é conceitual, sem escala.</p></section>
 <section class="panel" data-activity-region="section" data-activity-section="04" aria-labelledby="activity-section-04-title"><h2 id="activity-section-04-title">Galeria documental</h2><p>As datas de produção, publicação e digitalização não são necessariamente iguais. Consulte a proveniência de cada item. Não reproduzimos fotografias clínicas de Berenice nesta exposição.</p><div id="gallery" class="gallery"></div><p class="muted">As imagens são carregadas do acervo Wikimedia Commons; se a rede impedir a exibição, os links para a fonte continuam disponíveis. Créditos e direitos também constam em <a href="sources.json">sources.json</a>.</p></section>
@@ -193,4 +247,83 @@ let q=0,score=0,attempted=false,passed=false;
 function feedback(s,error=false){$('feedback').textContent=s;$('feedback').classList.toggle('error',error)}
 function renderQuiz(focus=false){attempted=false;passed=false;$('score').textContent=score+' / 80';$('qcount').textContent=Math.min(q+1,8)+' / 8';$('progress').value=q;$('advance').disabled=true;$('check').disabled=q===questions.length;$('answers').hidden=q===questions.length;$('options').replaceChildren();if(q===questions.length){$('question').textContent='Desafios concluídos';feedback('Resultado final: '+score+' de 80 pontos. Reveja os marcos ou reinicie.')}else{const item=questions[q];$('question').textContent=item[0];item[1].forEach((answer,i)=>{const label=document.createElement('label');label.className='option';const input=document.createElement('input');input.type='radio';input.name='choice';input.value=i;label.append(input,document.createTextNode(answer));$('options').append(label)});$('advance').textContent=q===7?'Concluir':'Próxima questão';feedback('Escolha uma resposta e confira.')}if(focus)$('question').focus()}
 $('check').onclick=()=>{if(passed||q>=questions.length)return;const selected=document.querySelector('input[name=choice]:checked');if(!selected){feedback('Selecione uma resposta.',true);return}const item=questions[q],r=assess(Number(selected.value),item[2],attempted);attempted=true;if(!r.ok){feedback('Ainda não. '+item[3]+' Tente novamente.',true);return}passed=true;score+=r.gain;$('score').textContent=score+' / 80';$('progress').value=q+1;$('check').disabled=true;$('advance').disabled=false;$('options').querySelectorAll('input').forEach(e=>e.disabled=true);feedback('Correto! '+item[3]+(r.gain?' +10 pontos.':''));$('advance').focus()};$('advance').onclick=()=>{if(passed){q++;renderQuiz(true)}};$('restart').onclick=()=>{q=0;score=0;renderQuiz(true)};renderQuiz();
+</script><script data-panda-runtime="1">
+/* Shared Panda player lifecycle v1. No remote script required. */
+(()=>{
+'use strict';
+const videos={"https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=fde6bb23-3e2f-42a4-97a9-0abe9593a879":{"title":"Panda Videos, Carlos Chagas","id":"4f77e017-3920-4203-ace9-4d8cda48ef31","external":"fde6bb23-3e2f-42a4-97a9-0abe9593a879"}};
+const permissions='accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen';
+const states=new Map();let sequence=0;
+const texts={
+ idle:'O vídeo será carregado quando estiver próximo da área visível.',
+ loading:'Aguardando a confirmação do player.',
+ ready:'Player pronto. Use os controles do vídeo para iniciar a reprodução.',
+ playable:'O player informou que o vídeo pode ser reproduzido.',
+ error:'O player informou uma falha. Tente novamente ou abra o vídeo separadamente, se autorizado.',
+ unconfirmed:'Ainda não foi possível confirmar o player. Verifique sua conexão e as permissões do domínio; tente novamente se necessário.'
+};
+function setState(s,name){
+ clearTimeout(s.timer);s.timer=null;s.controls.dataset.pandaState=name;s.status.textContent=texts[name];
+}
+function wait(s){
+ if(!s.url||!s.frame.isConnected||s.controls.dataset.pandaState!=='idle')return;
+ setState(s,'loading');s.timer=setTimeout(()=>{if(s.controls.dataset.pandaState==='loading')setState(s,'unconfirmed');},18000);
+}
+const observer=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+ for(const e of entries){const s=states.get(e.target);if(e.isIntersecting&&s)wait(s);}
+},{rootMargin:'200px',threshold:0}):null;
+function configure(f,video){
+ f.dataset.pandaPlayer='1';f.title=video.title;f.width='960';f.height='540';f.loading='lazy';
+ f.allow=permissions;f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+}
+function findLink(anchor,url){
+ const next=anchor.nextElementSibling;if(!next)return null;
+ const links=next.matches('a[href]')?[next]:next.matches('p')?[...next.querySelectorAll('a[href]')]:[];
+ return links.find(a=>a.getAttribute('href')===url&&!a.dataset.pandaOpen)||null;
+}
+function mount(f){
+ const url=f.getAttribute('src')||'',video=videos[url],existing=states.get(f);
+ if(!video){if(existing){clearTimeout(existing.timer);existing.timer=null;existing.url='';existing.controls.hidden=true;}return;}
+ if(existing&&existing.url===url)return;
+ configure(f,video);
+ const anchor=f.parentElement.matches('[data-panda-shell="1"]')?f.parentElement:f;
+ let s=existing;
+ if(!s){
+  const key=String(++sequence),controls=document.createElement('div'),status=document.createElement('span'),retry=document.createElement('button');
+  controls.dataset.pandaControls=key;status.dataset.pandaStatus='';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+  retry.type='button';retry.dataset.pandaRetry='';retry.textContent='Recarregar vídeo';controls.append(status,retry);
+  const oldLink=findLink(anchor,url);
+  const link=oldLink||document.createElement('a');link.dataset.pandaOpen=key;link.target='_blank';link.rel='noopener noreferrer';
+  if(!oldLink){link.textContent='Abrir vídeo separadamente';controls.append(link);}
+  anchor.after(controls);
+  s={frame:f,controls,status,retry,link,oldLink,anchor,timer:null,url:''};states.set(f,s);
+  retry.addEventListener('click',()=>{if(!s.url)return;setState(s,'idle');f.setAttribute('src',s.url);wait(s);});
+  f.addEventListener('error',()=>{if(s.url)setState(s,'error');});
+ }
+ s.url=url;s.controls.hidden=false;s.link.href=url;s.link.setAttribute('aria-label','Abrir '+video.title+' separadamente (nova aba)');
+ setState(s,'idle');
+ if(observer){observer.unobserve(f);observer.observe(f);}else wait(s);
+}
+function scan(){
+ for(const [f,s] of states)if(!f.isConnected){clearTimeout(s.timer);observer?.unobserve(f);s.controls.remove();if(s.oldLink)delete s.oldLink.dataset.pandaOpen;states.delete(f);}
+ document.querySelectorAll('iframe[data-panda-player="1"]').forEach(mount);
+}
+window.addEventListener('message',event=>{
+ if(!event.data||typeof event.data!=='object')return;
+ for(const s of states.values()){
+  if(!s.url||!s.frame.isConnected||event.source!==s.frame.contentWindow||event.origin!==new URL(s.url).origin)continue;
+  const video=videos[s.url],id=event.data.video;
+  if(typeof id==='string'&&id!==video.id&&id!==video.external)return;
+  if(event.data.message==='panda_error')setState(s,'error');
+  else if(event.data.message==='panda_canplay'||event.data.message==='panda_play')setState(s,'playable');
+  else if(event.data.message==='panda_ready'&&s.controls.dataset.pandaState!=='playable')setState(s,'ready');
+  return;
+ }
+});
+function relevant(n){return n.nodeType===1&&(n.matches('iframe[data-panda-player="1"]')||n.querySelector('iframe[data-panda-player="1"]'));}
+new MutationObserver(records=>{
+ if(records.some(r=>r.type==='attributes'?r.target.matches('iframe[data-panda-player="1"]'):[...r.addedNodes,...r.removedNodes].some(relevant)))scan();
+}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
+scan();
+})();
 </script></body></html>

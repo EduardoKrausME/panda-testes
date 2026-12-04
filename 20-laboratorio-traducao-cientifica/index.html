@@ -1,6 +1,60 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laboratório de tradução científica</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#26374b;font:16px/1.6 system-ui,sans-serif}main{max-width:1150px;margin:auto;padding:clamp(14px,4vw,40px)}header{border-bottom:1px solid #d1dce6;padding-bottom:18px}h1{font-size:clamp(29px,5vw,47px);line-height:1.13;margin:8px 0}h2,h3{line-height:1.3}.tag{font-size:13px;letter-spacing:1px;font-weight:750;color:#486d80}.panel{background:white;border:1px solid #d7e2e9;border-radius:16px;padding:clamp(14px,3vw,26px);margin:20px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.video{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#223a4a;display:block}button{font:inherit;font-weight:650;padding:9px 13px;background:#365f75;color:white;border:1px solid #365f75;border-radius:8px;cursor:pointer}button.secondary{background:#edf3f6;color:#32586c;border-color:#b6ccd7}button[aria-pressed=true]{background:#365f75;color:white}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #b57a28;outline-offset:3px}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.muted{color:#536a7b}.notice{background:#edf5f1;border-left:4px solid #40876f;padding:12px;border-radius:8px}.notice.error{background:#fff1e6;border-color:#ad653e}.stats{display:flex;flex-wrap:wrap;gap:24px}.stats strong{display:block;font-size:25px}progress{width:100%;accent-color:#365f75}.option{display:flex;gap:9px;align-items:baseline;margin:10px 0}.parts{display:flex;flex-wrap:wrap;gap:8px;min-height:50px}.assembled{min-height:66px;background:#edf3f6;border:1px dashed #91b0bf;border-radius:9px;padding:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.assembled button{background:#46766b;border-color:#46766b}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid #dde6ec}nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}a{color:#365f75}svg{display:block;width:100%;height:auto;max-width:540px;margin:auto}[hidden]{display:none!important}fieldset{border:0;padding:0}@media(max-width:700px){.grid{grid-template-columns:1fr}}
-</style><meta name="description" content="Compare versões em português e inglês de dois vídeos de ciência. Pratique traduções que preservam conceitos, contexto, tempo verbal e grau de certeza. Nível sugerido A2 a B1."><style data-activity-design="1">
+</style><meta name="description" content="Compare versões em português e inglês de dois vídeos de ciência. Pratique traduções que preservam conceitos, contexto, tempo verbal e grau de certeza. Nível sugerido A2 a B1."><style data-panda-design="1">
+/* Shared Panda player presentation v1 */
+iframe[data-panda-player="1"] {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--pv-radius, 12px);
+  background: #182a35;
+}
+[data-panda-shell="1"] {
+  width: 100%;
+  max-width: 960px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--pv-radius, 12px);
+  background: #182a35;
+}
+[data-panda-shell="1"] > iframe[data-panda-player="1"] {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+[data-panda-controls] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 8px 0 12px;
+  font-size: .875rem;
+  color: var(--pv-muted, #4f6571);
+}
+[data-panda-controls] [data-panda-status] {
+  flex: 1 1 100%;
+  overflow-wrap: anywhere;
+}
+[data-panda-controls][data-panda-state="error"] [data-panda-status],
+[data-panda-controls][data-panda-state="unconfirmed"] [data-panda-status] {
+  color: var(--pv-error, #9d392c);
+}
+[data-panda-controls] button[data-panda-retry] {
+  font: 650 .875rem/1.4 var(--pv-font, system-ui, sans-serif);
+  color: var(--pv-brand-strong, #104d45);
+  background: var(--pv-surface, #fff);
+  border: 1px solid var(--pv-control-line, #829ba4);
+  border-radius: var(--pv-control-radius, 8px);
+  padding: 7px 12px;
+  cursor: pointer;
+}
+[data-panda-controls] a, a[data-panda-open] { overflow-wrap: anywhere; }
+[data-panda-controls][hidden] { display: none; }
+</style><style data-activity-design="1">
 /* Shared visual system v1 - generated inline in every activity.
    Generic rules follow local CSS; specialized selectors keep their specificity.
    The --pv-* namespace never changes the legacy diagram/simulation tokens. */
@@ -180,7 +234,7 @@ section[data-activity-region="section"] {
 const videos=[["Bertha Lutz","https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=95b13bce-036b-46d7-bc04-7ac615ea9a5f","https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=3a486aac-9b38-46c4-924e-8c5914622e2f"],["Johanna Döbereiner","https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=98cc7197-a399-4406-b11e-4c72aef6c54a","https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=dcc0c6f8-55c0-43fa-b677-908d19b2ba5b"]],tasks=[{"type":"choice","topic":0,"source":"Bertha Lutz studied amphibians.","options":["Bertha Lutz estudou anfíbios.","Bertha Lutz estudou somente répteis.","Bertha Lutz descobriu todos os anfíbios."],"answer":0,"why":"Studied significa estudou; a frase não afirma exclusividade nem descoberta de todas as espécies."},{"type":"choice","topic":0,"source":"Ela trabalhou no Museu Nacional.","options":["She founded the National Museum.","She worked at the National Museum.","She worked alone at every museum."],"answer":1,"why":"Worked at indica local de trabalho; founded significa fundou."},{"type":"order","topic":0,"source":"Ela defendeu os direitos das mulheres.","parts":["She","advocated for","women's rights."],"shuffle":[2,0,1],"why":"Advocate for corresponde a defender uma causa. A ordem sujeito + verbo + complemento preserva o sentido."},{"type":"choice","topic":0,"source":"Species can differ in their calls.","options":["Espécies nunca vocalizam.","Toda espécie tem a mesma vocalização.","Espécies podem diferir em suas vocalizações."],"answer":2,"why":"Can indica possibilidade. Calls são vocalizações neste contexto zoológico."},{"type":"order","topic":0,"source":"Sua pesquisa incluiu o estudo de anfíbios.","parts":["Her research","included","the study of amphibians."],"shuffle":[1,2,0],"why":"Her research é o sujeito; included está no passado simples."},{"type":"choice","topic":0,"source":"Bertha contributed to the advancement of women's rights.","options":["Bertha contribuiu para o avanço dos direitos das mulheres.","Bertha garantiu sozinha todos os direitos das mulheres.","Bertha se opôs aos direitos das mulheres."],"answer":0,"why":"Contributed to indica contribuição, não autoria exclusiva nem garantia de todos os resultados."},{"type":"choice","topic":1,"source":"Nitrogen-fixing bacteria can contribute to plant nutrition.","options":["Bactérias substituem toda adubação em qualquer planta.","Bactérias fixadoras de nitrogênio podem contribuir para a nutrição vegetal.","As plantas produzem bactérias a partir de nitrogênio."],"answer":1,"why":"Can contribute expressa possibilidade e contribuição, não substituição universal."},{"type":"order","topic":1,"source":"Rizóbios compatíveis formam nódulos nas raízes da soja.","parts":["Compatible rhizobia","form nodules","on soybean roots."],"shuffle":[2,1,0],"why":"Compatible preserva a condição de compatibilidade; a construção on soybean roots indica localização."},{"type":"choice","topic":1,"source":"Her research helped advance Brazilian agriculture.","options":["A pesquisa dela encerrou a agricultura brasileira.","A pesquisa dela não teve efeito na agricultura.","Sua pesquisa ajudou a desenvolver a agricultura brasileira."],"answer":2,"why":"Helped advance significa ajudou a promover avanços, sem atribuir todo o progresso a uma única pessoa."},{"type":"order","topic":1,"source":"Algumas bactérias estão associadas às raízes de cereais.","parts":["Some bacteria","are associated with","the roots of cereal crops."],"shuffle":[1,0,2],"why":"Some = algumas; are associated with = estão associadas a. Não significa necessariamente simbiose nodular."},{"type":"choice","topic":1,"source":"Maize may benefit from bacterial inoculation.","options":["O milho sempre dispensa fertilizantes.","O milho pode se beneficiar da inoculação bacteriana.","O milho nunca se beneficia de bactérias."],"answer":1,"why":"May é um modal de possibilidade. Não garante produtividade ou substituição total do fertilizante."},{"type":"order","topic":1,"source":"A necessidade de fertilizante depende da cultura.","parts":["Fertilizer needs","depend on","the crop."],"shuffle":[2,0,1],"why":"Depend on é depender de; needs está no plural. A formulação não prescreve doses."}];
 function evaluate(t,answer,attempted){const ok=t.type==="choice"?answer===t.answer:Array.isArray(answer)&&answer.length===t.parts.length&&answer.every((v,i)=>v===i);return {ok,points:ok&&!attempted?10:0}}
 const $=id=>document.getElementById(id);let video=0,q=0,score=0,attempted=false,passed=false,selected=[];
-function showVideo(i){if(i===video&&$('players').children.length)return;video=i;$('players').replaceChildren();const v=videos[i];for(const [label,url,lang] of [['Português',v[1],'pt-BR'],['English',v[2],'en']]){const box=document.createElement('div'),h=document.createElement('h3'),f=document.createElement('iframe'),a=document.createElement('a');h.textContent=label;h.lang=lang;f.className='video';f.title=v[0]+', '+label;f.src=url;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.loading='lazy';a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Abrir vídeo separadamente';box.append(h,f,a);$('players').append(box)}Array.from($('tabs').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}
+function showVideo(i){if(i===video&&$('players').children.length)return;video=i;$('players').replaceChildren();const v=videos[i];for(const [label,url,lang] of [['Português',v[1],'pt-BR'],['English',v[2],'en']]){const box=document.createElement('div'),h=document.createElement('h3'),f=document.createElement('iframe'),a=document.createElement('a');h.textContent=label;h.lang=lang;f.className='video';f.title=v[0]+', '+label;f.dataset.pandaPlayer='1';f.width='960';f.height='540';f.allow='accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.loading='lazy';f.referrerPolicy='strict-origin-when-cross-origin';f.src=url;a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Abrir vídeo separadamente';box.append(h,f,a);$('players').append(box)}Array.from($('tabs').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}
 videos.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=v[0];b.onclick=()=>showVideo(i);$('tabs').append(b)});showVideo(0);
 function feedback(s,error=false){$('feedback').textContent=s;$('feedback').classList.toggle('error',error)}
 function renderParts(focusId){const t=tasks[q];$('bank').replaceChildren();$('assembled').replaceChildren();for(const i of t.shuffle){const b=document.createElement('button');b.className='secondary';b.type='button';b.lang='en';b.textContent=t.parts[i];b.id='bank'+i;b.disabled=passed||selected.includes(i);b.onclick=()=>{selected.push(i);renderParts('used'+i)};$('bank').append(b)}for(const i of selected){const b=document.createElement('button');b.type='button';b.lang='en';b.textContent=t.parts[i];b.id='used'+i;b.disabled=passed;b.setAttribute('aria-label','Remover '+t.parts[i]);b.onclick=()=>{selected=selected.filter(x=>x!==i);renderParts('bank'+i)};$('assembled').append(b)}if(!selected.length)$('assembled').textContent='Selecione os fragmentos.';if(focusId)$(focusId)?.focus()}
@@ -190,4 +244,83 @@ $('check').onclick=()=>{const t=tasks[q];if(!t||passed)return;let answer;if(t.ty
 $('next').onclick=()=>{if(passed){q++;render(true)}};$('restart').onclick=()=>{q=0;score=0;render(true)};render();
 
 (()=>{const root=document.getElementById('guided-listening'),checks=[...root.querySelectorAll('[data-listen-done]')],out=document.getElementById('listening-review-progress');function update(){out.textContent=checks.filter(c=>c.checked).length+' / '+checks.length+' comparações concluídas';}checks.forEach(c=>c.addEventListener('change',update));document.getElementById('listening-review-reset').addEventListener('click',()=>{checks.forEach(c=>c.checked=false);root.querySelectorAll('textarea').forEach(t=>t.value='');update();});update();})();
+</script><script data-panda-runtime="1">
+/* Shared Panda player lifecycle v1. No remote script required. */
+(()=>{
+'use strict';
+const videos={"https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=95b13bce-036b-46d7-bc04-7ac615ea9a5f":{"title":"Panda Videos, Bertha Lutz (português)","id":"73bd7cbd-baef-4a37-b642-c1ed81784461","external":"95b13bce-036b-46d7-bc04-7ac615ea9a5f"},"https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=3a486aac-9b38-46c4-924e-8c5914622e2f":{"title":"Panda Videos, Bertha Lutz (English version)","id":"9e93e27e-131c-46ac-805d-9c4d235346da","external":"3a486aac-9b38-46c4-924e-8c5914622e2f"},"https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=98cc7197-a399-4406-b11e-4c72aef6c54a":{"title":"Panda Videos, Johanna Döbereiner (português)","id":"ffde1069-09db-4d6e-b31f-83fbc85446a0","external":"98cc7197-a399-4406-b11e-4c72aef6c54a"},"https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=dcc0c6f8-55c0-43fa-b677-908d19b2ba5b":{"title":"Panda Videos, Johanna Döbereiner (English version)","id":"c0b0e78a-c1a4-46a8-bd43-d653ffe2a8ba","external":"dcc0c6f8-55c0-43fa-b677-908d19b2ba5b"}};
+const permissions='accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen';
+const states=new Map();let sequence=0;
+const texts={
+ idle:'O vídeo será carregado quando estiver próximo da área visível.',
+ loading:'Aguardando a confirmação do player.',
+ ready:'Player pronto. Use os controles do vídeo para iniciar a reprodução.',
+ playable:'O player informou que o vídeo pode ser reproduzido.',
+ error:'O player informou uma falha. Tente novamente ou abra o vídeo separadamente, se autorizado.',
+ unconfirmed:'Ainda não foi possível confirmar o player. Verifique sua conexão e as permissões do domínio; tente novamente se necessário.'
+};
+function setState(s,name){
+ clearTimeout(s.timer);s.timer=null;s.controls.dataset.pandaState=name;s.status.textContent=texts[name];
+}
+function wait(s){
+ if(!s.url||!s.frame.isConnected||s.controls.dataset.pandaState!=='idle')return;
+ setState(s,'loading');s.timer=setTimeout(()=>{if(s.controls.dataset.pandaState==='loading')setState(s,'unconfirmed');},18000);
+}
+const observer=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+ for(const e of entries){const s=states.get(e.target);if(e.isIntersecting&&s)wait(s);}
+},{rootMargin:'200px',threshold:0}):null;
+function configure(f,video){
+ f.dataset.pandaPlayer='1';f.title=video.title;f.width='960';f.height='540';f.loading='lazy';
+ f.allow=permissions;f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+}
+function findLink(anchor,url){
+ const next=anchor.nextElementSibling;if(!next)return null;
+ const links=next.matches('a[href]')?[next]:next.matches('p')?[...next.querySelectorAll('a[href]')]:[];
+ return links.find(a=>a.getAttribute('href')===url&&!a.dataset.pandaOpen)||null;
+}
+function mount(f){
+ const url=f.getAttribute('src')||'',video=videos[url],existing=states.get(f);
+ if(!video){if(existing){clearTimeout(existing.timer);existing.timer=null;existing.url='';existing.controls.hidden=true;}return;}
+ if(existing&&existing.url===url)return;
+ configure(f,video);
+ const anchor=f.parentElement.matches('[data-panda-shell="1"]')?f.parentElement:f;
+ let s=existing;
+ if(!s){
+  const key=String(++sequence),controls=document.createElement('div'),status=document.createElement('span'),retry=document.createElement('button');
+  controls.dataset.pandaControls=key;status.dataset.pandaStatus='';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+  retry.type='button';retry.dataset.pandaRetry='';retry.textContent='Recarregar vídeo';controls.append(status,retry);
+  const oldLink=findLink(anchor,url);
+  const link=oldLink||document.createElement('a');link.dataset.pandaOpen=key;link.target='_blank';link.rel='noopener noreferrer';
+  if(!oldLink){link.textContent='Abrir vídeo separadamente';controls.append(link);}
+  anchor.after(controls);
+  s={frame:f,controls,status,retry,link,oldLink,anchor,timer:null,url:''};states.set(f,s);
+  retry.addEventListener('click',()=>{if(!s.url)return;setState(s,'idle');f.setAttribute('src',s.url);wait(s);});
+  f.addEventListener('error',()=>{if(s.url)setState(s,'error');});
+ }
+ s.url=url;s.controls.hidden=false;s.link.href=url;s.link.setAttribute('aria-label','Abrir '+video.title+' separadamente (nova aba)');
+ setState(s,'idle');
+ if(observer){observer.unobserve(f);observer.observe(f);}else wait(s);
+}
+function scan(){
+ for(const [f,s] of states)if(!f.isConnected){clearTimeout(s.timer);observer?.unobserve(f);s.controls.remove();if(s.oldLink)delete s.oldLink.dataset.pandaOpen;states.delete(f);}
+ document.querySelectorAll('iframe[data-panda-player="1"]').forEach(mount);
+}
+window.addEventListener('message',event=>{
+ if(!event.data||typeof event.data!=='object')return;
+ for(const s of states.values()){
+  if(!s.url||!s.frame.isConnected||event.source!==s.frame.contentWindow||event.origin!==new URL(s.url).origin)continue;
+  const video=videos[s.url],id=event.data.video;
+  if(typeof id==='string'&&id!==video.id&&id!==video.external)return;
+  if(event.data.message==='panda_error')setState(s,'error');
+  else if(event.data.message==='panda_canplay'||event.data.message==='panda_play')setState(s,'playable');
+  else if(event.data.message==='panda_ready'&&s.controls.dataset.pandaState!=='playable')setState(s,'ready');
+  return;
+ }
+});
+function relevant(n){return n.nodeType===1&&(n.matches('iframe[data-panda-player="1"]')||n.querySelector('iframe[data-panda-player="1"]'));}
+new MutationObserver(records=>{
+ if(records.some(r=>r.type==='attributes'?r.target.matches('iframe[data-panda-player="1"]'):[...r.addedNodes,...r.removedNodes].some(relevant)))scan();
+}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
+scan();
+})();
 </script></body></html>
