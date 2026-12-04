@@ -1,6 +1,178 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Simulador de pressão arterial</title><style>
 :root{--ink:#243a3b;--accent:#17695d;--line:#cddfd9;--paper:#f0f5f3;--muted:#526964}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,sans-serif}header,main,footer{max-width:1120px;margin:auto;padding:clamp(16px,3vw,30px)}header{padding-bottom:0}h1,h2,h3{line-height:1.2;margin:0 0 12px}h1{font-size:clamp(2rem,5vw,3.3rem)}p{margin:8px 0 16px}.eyebrow{color:var(--accent);font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;font-weight:750}section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,26px);margin-bottom:20px}iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#193532}a{color:#176557}button{font:inherit;font-weight:650;background:var(--accent);color:white;border:1px solid var(--accent);border-radius:9px;padding:9px 14px;cursor:pointer}button.secondary{background:white;color:var(--accent)}button[aria-pressed=true]{background:var(--accent);color:white}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #b65c10;outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.control,.card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#f8fbfa}.control label{display:flex;justify-content:space-between;gap:10px;font-weight:700}.control input{width:100%;accent-color:var(--accent);margin:12px 0}.control small,.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0}.stat{background:#edf5f1;border:1px solid var(--line);padding:12px;border-radius:10px}.stat strong{display:block;font-size:clamp(1.3rem,3vw,2rem);font-variant-numeric:tabular-nums}.stat span{font-size:.84rem;color:var(--muted)}.vessel{background:#fff2ed;border:1px solid #eed6cd;border-radius:12px;padding:8px}.vessel svg,.chart svg{display:block;width:100%;height:auto}.vessel text,.chart text{font-family:system-ui,sans-serif;fill:var(--ink)}.particle{animation:travel var(--duration,4s) linear infinite;transform:translate(0,var(--y,95px))}@keyframes travel{from{transform:translate(20px,var(--y))}to{transform:translate(620px,var(--y))}}.paused .particle{animation-play-state:paused}.chart{border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}.chart h3{font-size:1rem}.feedback{background:#eef6ee;padding:12px;border-radius:9px;min-height:48px}.feedback:empty{display:none}.formula{font-family:ui-monospace,monospace;background:#f1f6f4;padding:12px;border-radius:8px;overflow-wrap:anywhere}fieldset{border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0;min-width:0}legend{font-weight:700}fieldset label{display:flex;align-items:baseline;gap:8px;padding:5px 0}fieldset p{color:#16594b}footer{padding-top:0}@media(max-width:650px){.grid,.controls{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.actions button{flex:1 1 auto}}@media(prefers-reduced-motion:reduce){.particle{animation:none;transform:translate(calc(36px + var(--phase)*568px),var(--y))}}
-</style><meta name="description" content="Investigue como o calibre de um vaso altera a resistência, o fluxo e a diferença de pressão. Compare dois experimentos com condições de contorno distintas."></head><body data-activity-id="16" data-activity-schema="1"><header data-activity-region="header" data-activity-intro="true"><p class="eyebrow">Atividade 16 / 30 · Fisiologia cardiovascular</p><h1 id="activity-title">Simulador de pressão arterial</h1><p>Investigue como o calibre de um vaso altera a resistência, o fluxo e a diferença de pressão. Compare dois experimentos com condições de contorno distintas.</p></header><main data-activity-region="main" aria-labelledby="activity-title">
+</style><meta name="description" content="Investigue como o calibre de um vaso altera a resistência, o fluxo e a diferença de pressão. Compare dois experimentos com condições de contorno distintas."><style data-activity-design="1">
+/* Shared visual system v1 — generated inline in every activity.
+   Generic rules follow local CSS; specialized selectors keep their specificity.
+   The --pv-* namespace never changes the legacy diagram/simulation tokens. */
+:root {
+  --pv-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --pv-page: #f4f7f8;
+  --pv-surface: #ffffff;
+  --pv-subtle: #edf3f4;
+  --pv-text: #20333e;
+  --pv-muted: #4f6571;
+  --pv-brand: #17665b;
+  --pv-brand-strong: #104d45;
+  --pv-brand-soft: #e7f3ef;
+  --pv-line: #d0dce0;
+  --pv-control-line: #829ba4;
+  --pv-focus: #a96016;
+  --pv-warning-bg: #fff5df;
+  --pv-warning: #895414;
+  --pv-error-bg: #fff0ed;
+  --pv-error: #9d392c;
+  --pv-radius: 12px;
+  --pv-control-radius: 8px;
+  --pv-max-width: 1160px;
+  --pv-gutter: clamp(14px, 3vw, 32px);
+  --pv-section-padding: clamp(16px, 3vw, 26px);
+  --pv-section-gap: 20px;
+}
+body[data-activity-schema="1"] {
+  color-scheme: light;
+  background: var(--pv-page);
+  color: var(--pv-text);
+  font: 16px/1.6 var(--pv-font);
+  --pv-button-bg: var(--pv-brand);
+  --pv-button-fg: white;
+  --pv-button-border: var(--pv-brand);
+}
+/* These activities distinguish a primary action from neutral choice buttons. */
+body:is([data-activity-id="21"],[data-activity-id="22"],[data-activity-id="23"],[data-activity-id="24"],[data-activity-id="25"],[data-activity-id="26"],[data-activity-id="27"],[data-activity-id="28"],[data-activity-id="30"]) {
+  --pv-button-bg: var(--pv-surface);
+  --pv-button-fg: var(--pv-text);
+  --pv-button-border: var(--pv-control-line);
+}
+main[data-activity-region="main"] {
+  max-width: var(--pv-max-width);
+  margin: 0 auto;
+  padding: var(--pv-gutter);
+}
+body > :is(header[data-activity-region="header"],footer[data-activity-region="footer"]) {
+  max-width: var(--pv-max-width);
+  margin: 0 auto;
+  padding-inline: var(--pv-gutter);
+}
+header[data-activity-region="header"] {
+  border-bottom: 1px solid var(--pv-line);
+  padding-block: 12px 16px;
+  margin-bottom: var(--pv-section-gap);
+}
+body > header[data-activity-region="header"] { margin-bottom: 0; }
+header[data-activity-region="header"]:not([data-activity-intro]) {
+  color: var(--pv-muted);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+[data-activity-intro="true"].hero {
+  padding-block: 10px 20px;
+  margin-bottom: var(--pv-section-gap);
+}
+#activity-title {
+  font-family: var(--pv-font);
+  font-size: clamp(1.9rem, 4.2vw, 3rem);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+  margin: 8px 0 12px;
+  color: var(--pv-text);
+}
+:where([data-activity-region="section"]) h2 {
+  font: 700 1.45rem/1.3 var(--pv-font);
+  margin: 0 0 12px;
+}
+:where([data-activity-region="section"]) h3 {
+  font-family: var(--pv-font);
+  font-size: 1.12rem;
+  line-height: 1.35;
+}
+[data-activity-intro="true"] :is(.eyebrow,.tag):first-child {
+  color: var(--pv-brand);
+  font-family: var(--pv-font);
+  font-size: .78rem;
+  font-weight: 750;
+  letter-spacing: .08em;
+}
+section[data-activity-region="section"] {
+  background: var(--pv-surface);
+  border: 1px solid var(--pv-line);
+  border-radius: var(--pv-radius);
+  padding: var(--pv-section-padding);
+  margin: 0 0 var(--pv-section-gap);
+}
+:where(body[data-activity-schema="1"]) button,
+:where(body[data-activity-schema="1"]) a.btn {
+  font-family: var(--pv-font);
+  font-weight: 650;
+  background: var(--pv-button-bg);
+  color: var(--pv-button-fg);
+  border-color: var(--pv-button-border);
+  border-radius: var(--pv-control-radius);
+}
+:where(body[data-activity-schema="1"]) button.primary,
+:where(body[data-activity-schema="1"]) a.btn.primary {
+  background: var(--pv-brand);
+  color: white;
+  border-color: var(--pv-brand);
+}
+:where(body[data-activity-schema="1"]) button.secondary,
+:where(body[data-activity-schema="1"]) a.btn.secondary {
+  background: var(--pv-subtle);
+  color: var(--pv-text);
+  border-color: var(--pv-control-line);
+}
+:where(body[data-activity-schema="1"]) button[aria-pressed="true"]:where(:not(.flip):not([data-result])) {
+  background: var(--pv-brand-strong);
+  color: white;
+  border-color: var(--pv-brand-strong);
+}
+:where(body[data-activity-schema="1"]) :is(button,a,input,select,textarea,summary):focus-visible {
+  outline-color: var(--pv-focus);
+}
+:where(body[data-activity-schema="1"]) :is(input,select,textarea) { font-family: var(--pv-font); }
+:where(body[data-activity-schema="1"]) :is(select,textarea,input[type="text"],input[type="number"],input[type="search"]) {
+  border-color: var(--pv-control-line);
+  border-radius: var(--pv-control-radius);
+}
+:where(body[data-activity-schema="1"]) :is(progress,input[type="range"],input[type="radio"],input[type="checkbox"]) {
+  accent-color: var(--pv-brand);
+}
+:where(body[data-activity-schema="1"]) progress { height: 12px; }
+:where(body[data-activity-schema="1"]) .muted { color: var(--pv-muted); }
+:where(body[data-activity-schema="1"]) a:not(.btn) { color: var(--pv-brand-strong); }
+:where(body[data-activity-schema="1"]) .stat {
+  background: var(--pv-subtle);
+  border-color: var(--pv-line);
+  border-radius: var(--pv-control-radius);
+}
+:where(body[data-activity-schema="1"]) .stat strong { font-variant-numeric: tabular-nums; }
+:where(body[data-activity-schema="1"]) :is(.feedback,.notice) {
+  background: var(--pv-brand-soft);
+  border-color: var(--pv-brand);
+  border-radius: var(--pv-control-radius);
+}
+:where(body[data-activity-schema="1"]) .note {
+  background: var(--pv-warning-bg);
+  border-color: var(--pv-warning);
+  border-radius: var(--pv-control-radius);
+}
+:where(body[data-activity-schema="1"]) :is(.feedback,.notice,.note).error {
+  background: var(--pv-error-bg);
+  color: var(--pv-error);
+  border-color: var(--pv-error);
+}
+:where(body[data-activity-schema="1"]) footer[data-activity-region="footer"] {
+  border-top: 1px solid var(--pv-line);
+  padding-block: 14px;
+  color: var(--pv-muted);
+  font-size: .85rem;
+}
+:where(body[data-activity-schema="1"]) nav[data-activity-region="navigation"] {
+  border-top: 1px solid var(--pv-line);
+  padding-top: 14px;
+}
+</style></head><body data-activity-id="16" data-activity-schema="1"><header data-activity-region="header" data-activity-intro="true"><p class="eyebrow">Atividade 16 / 30 · Fisiologia cardiovascular</p><h1 id="activity-title">Simulador de pressão arterial</h1><p>Investigue como o calibre de um vaso altera a resistência, o fluxo e a diferença de pressão. Compare dois experimentos com condições de contorno distintas.</p></header><main data-activity-region="main" aria-labelledby="activity-title">
 <section data-activity-region="section" data-activity-section="01" data-activity-media="true" aria-labelledby="activity-section-01-title"><h2 id="activity-section-01-title">Maurício Rocha e Silva e Sérgio Ferreira · Ciência em Gotas</h2><iframe src="https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=d7d369e4-e397-4065-92bd-4320c15f55c8" title="Maurício Rocha e Silva e Sérgio Ferreira, Panda Videos" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><p>O vídeo aborda pesquisas que levaram a medicamentos para hipertensão. Aqui, investigamos a física da circulação que ajuda a entender a importância do calibre vascular. <a href="https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=d7d369e4-e397-4065-92bd-4320c15f55c8" target="_blank" rel="noopener noreferrer">Abrir vídeo em outra aba</a>.</p></section>
 <section data-activity-region="section" data-activity-section="02" aria-labelledby="activity-section-02-title"><h2 id="activity-section-02-title">Bancada experimental</h2><p>Escolha o que permanece constante: o fluxo imposto por uma bomba ideal ou a diferença de pressão entre as extremidades de um tubo. A outra grandeza será calculada.</p><div class="actions"><button id="flow-mode" aria-pressed="true">Fluxo constante</button><button id="pressure-mode" class="secondary" aria-pressed="false">Diferença de pressão constante</button></div><p id="mode-note" class="muted"></p>
 <div class="controls"><div class="control"><label for="diameter">Diâmetro <output id="diameter-value" for="diameter">100%</output></label><input id="diameter" type="range" min="50" max="150" step="5" value="100"><small>Calibre relativo, 50 a 150% da referência.</small></div><div class="control"><label for="viscosity">Viscosidade <output id="viscosity-value" for="viscosity">100%</output></label><input id="viscosity" type="range" min="75" max="150" step="5" value="100"><small>Resistência interna do fluido, 75 a 150%.</small></div><div class="control"><label for="length">Comprimento <output id="length-value" for="length">100%</output></label><input id="length" type="range" min="75" max="150" step="5" value="100"><small>Extensão do tubo, 75 a 150%.</small></div><div class="control"><label for="drive"><span id="drive-label">Fluxo volumétrico fixado</span><output id="drive-value" for="drive">100%</output></label><input id="drive" type="range" min="50" max="150" step="5" value="100"><small>Grandeza controlada, 50 a 150%.</small></div></div>

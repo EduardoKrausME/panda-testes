@@ -2,7 +2,179 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laboratório virtual de síntese proteica</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f7f7;color:#17343b;font:16px/1.6 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:clamp(16px,4vw,40px)}h1{font-size:clamp(28px,5vw,46px);line-height:1.12;margin:10px 0}h2{line-height:1.25}header{border-bottom:1px solid #c9d9d9;padding-bottom:20px}.eyebrow{font-size:13px;letter-spacing:2px;font-weight:700;color:#246c65}.panel{background:white;border:1px solid #d6e4e4;border-radius:18px;padding:clamp(16px,3vw,28px);margin:20px 0}.video{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#15313a}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}.visual{background:#102d39;border-radius:14px;padding:12px;color:white}svg{width:100%;height:auto;display:block}.steps{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.steps span{padding:7px 12px;border-radius:20px;background:#e9efef}.steps .active{background:#17665c;color:white}.steps .done{background:#d0ebe0}button,a.btn{font:inherit;font-weight:650;background:#17665c;color:white;border:0;border-radius:9px;padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-block}button.secondary{background:#e4eeee;color:#17343b}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d88d24;outline-offset:3px}input,select{font:inherit;padding:10px;border:1px solid #789493;border-radius:8px;width:100%;margin:5px 0 12px}label{font-weight:650}.sequence{font-family:ui-monospace,monospace;overflow-wrap:anywhere;font-size:19px;color:#164d48;background:#edf6f2;padding:12px;border-radius:8px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}#feedback{min-height:3em;border-left:4px solid #24776e;padding:8px 12px;background:#edf6f2}#feedback.error{border-color:#b24832;background:#fff0eb}progress{width:100%;accent-color:#17665c}.muted{color:#49676b}details{margin:16px 0}summary{cursor:pointer;font-weight:650}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%}td,th{padding:5px 9px;border-bottom:1px solid #dae5e5;text-align:left}nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.pulse{animation:pulse 1.5s ease-in-out infinite}@keyframes pulse{50%{opacity:.5}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}@media(max-width:720px){.layout{grid-template-columns:1fr}}
-</style><meta name="description" content="Investigue como uma sequência de DNA pode orientar a produção de uma cadeia de aminoácidos. Você vai conduzir quatro etapas em uma célula eucariótica simplificada."></head><body data-activity-id="1" data-activity-schema="1"><main data-activity-region="main" aria-labelledby="activity-title"><header data-activity-region="header" data-activity-intro="true"><div class="eyebrow">BIOLOGIA MOLECULAR · ATIVIDADE 01</div><h1 id="activity-title">Laboratório virtual de síntese proteica</h1><p>Investigue como uma sequência de DNA pode orientar a produção de uma cadeia de aminoácidos. Você vai conduzir quatro etapas em uma célula eucariótica simplificada.</p></header>
+</style><meta name="description" content="Investigue como uma sequência de DNA pode orientar a produção de uma cadeia de aminoácidos. Você vai conduzir quatro etapas em uma célula eucariótica simplificada."><style data-activity-design="1">
+/* Shared visual system v1 — generated inline in every activity.
+   Generic rules follow local CSS; specialized selectors keep their specificity.
+   The --pv-* namespace never changes the legacy diagram/simulation tokens. */
+:root {
+  --pv-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --pv-page: #f4f7f8;
+  --pv-surface: #ffffff;
+  --pv-subtle: #edf3f4;
+  --pv-text: #20333e;
+  --pv-muted: #4f6571;
+  --pv-brand: #17665b;
+  --pv-brand-strong: #104d45;
+  --pv-brand-soft: #e7f3ef;
+  --pv-line: #d0dce0;
+  --pv-control-line: #829ba4;
+  --pv-focus: #a96016;
+  --pv-warning-bg: #fff5df;
+  --pv-warning: #895414;
+  --pv-error-bg: #fff0ed;
+  --pv-error: #9d392c;
+  --pv-radius: 12px;
+  --pv-control-radius: 8px;
+  --pv-max-width: 1160px;
+  --pv-gutter: clamp(14px, 3vw, 32px);
+  --pv-section-padding: clamp(16px, 3vw, 26px);
+  --pv-section-gap: 20px;
+}
+body[data-activity-schema="1"] {
+  color-scheme: light;
+  background: var(--pv-page);
+  color: var(--pv-text);
+  font: 16px/1.6 var(--pv-font);
+  --pv-button-bg: var(--pv-brand);
+  --pv-button-fg: white;
+  --pv-button-border: var(--pv-brand);
+}
+/* These activities distinguish a primary action from neutral choice buttons. */
+body:is([data-activity-id="21"],[data-activity-id="22"],[data-activity-id="23"],[data-activity-id="24"],[data-activity-id="25"],[data-activity-id="26"],[data-activity-id="27"],[data-activity-id="28"],[data-activity-id="30"]) {
+  --pv-button-bg: var(--pv-surface);
+  --pv-button-fg: var(--pv-text);
+  --pv-button-border: var(--pv-control-line);
+}
+main[data-activity-region="main"] {
+  max-width: var(--pv-max-width);
+  margin: 0 auto;
+  padding: var(--pv-gutter);
+}
+body > :is(header[data-activity-region="header"],footer[data-activity-region="footer"]) {
+  max-width: var(--pv-max-width);
+  margin: 0 auto;
+  padding-inline: var(--pv-gutter);
+}
+header[data-activity-region="header"] {
+  border-bottom: 1px solid var(--pv-line);
+  padding-block: 12px 16px;
+  margin-bottom: var(--pv-section-gap);
+}
+body > header[data-activity-region="header"] { margin-bottom: 0; }
+header[data-activity-region="header"]:not([data-activity-intro]) {
+  color: var(--pv-muted);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+[data-activity-intro="true"].hero {
+  padding-block: 10px 20px;
+  margin-bottom: var(--pv-section-gap);
+}
+#activity-title {
+  font-family: var(--pv-font);
+  font-size: clamp(1.9rem, 4.2vw, 3rem);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+  margin: 8px 0 12px;
+  color: var(--pv-text);
+}
+:where([data-activity-region="section"]) h2 {
+  font: 700 1.45rem/1.3 var(--pv-font);
+  margin: 0 0 12px;
+}
+:where([data-activity-region="section"]) h3 {
+  font-family: var(--pv-font);
+  font-size: 1.12rem;
+  line-height: 1.35;
+}
+[data-activity-intro="true"] :is(.eyebrow,.tag):first-child {
+  color: var(--pv-brand);
+  font-family: var(--pv-font);
+  font-size: .78rem;
+  font-weight: 750;
+  letter-spacing: .08em;
+}
+section[data-activity-region="section"] {
+  background: var(--pv-surface);
+  border: 1px solid var(--pv-line);
+  border-radius: var(--pv-radius);
+  padding: var(--pv-section-padding);
+  margin: 0 0 var(--pv-section-gap);
+}
+:where(body[data-activity-schema="1"]) button,
+:where(body[data-activity-schema="1"]) a.btn {
+  font-family: var(--pv-font);
+  font-weight: 650;
+  background: var(--pv-button-bg);
+  color: var(--pv-button-fg);
+  border-color: var(--pv-button-border);
+  border-radius: var(--pv-control-radius);
+}
+:where(body[data-activity-schema="1"]) button.primary,
+:where(body[data-activity-schema="1"]) a.btn.primary {
+  background: var(--pv-brand);
+  color: white;
+  border-color: var(--pv-brand);
+}
+:where(body[data-activity-schema="1"]) button.secondary,
+:where(body[data-activity-schema="1"]) a.btn.secondary {
+  background: var(--pv-subtle);
+  color: var(--pv-text);
+  border-color: var(--pv-control-line);
+}
+:where(body[data-activity-schema="1"]) button[aria-pressed="true"]:where(:not(.flip):not([data-result])) {
+  background: var(--pv-brand-strong);
+  color: white;
+  border-color: var(--pv-brand-strong);
+}
+:where(body[data-activity-schema="1"]) :is(button,a,input,select,textarea,summary):focus-visible {
+  outline-color: var(--pv-focus);
+}
+:where(body[data-activity-schema="1"]) :is(input,select,textarea) { font-family: var(--pv-font); }
+:where(body[data-activity-schema="1"]) :is(select,textarea,input[type="text"],input[type="number"],input[type="search"]) {
+  border-color: var(--pv-control-line);
+  border-radius: var(--pv-control-radius);
+}
+:where(body[data-activity-schema="1"]) :is(progress,input[type="range"],input[type="radio"],input[type="checkbox"]) {
+  accent-color: var(--pv-brand);
+}
+:where(body[data-activity-schema="1"]) progress { height: 12px; }
+:where(body[data-activity-schema="1"]) .muted { color: var(--pv-muted); }
+:where(body[data-activity-schema="1"]) a:not(.btn) { color: var(--pv-brand-strong); }
+:where(body[data-activity-schema="1"]) .stat {
+  background: var(--pv-subtle);
+  border-color: var(--pv-line);
+  border-radius: var(--pv-control-radius);
+}
+:where(body[data-activity-schema="1"]) .stat strong { font-variant-numeric: tabular-nums; }
+:where(body[data-activity-schema="1"]) :is(.feedback,.notice) {
+  background: var(--pv-brand-soft);
+  border-color: var(--pv-brand);
+  border-radius: var(--pv-control-radius);
+}
+:where(body[data-activity-schema="1"]) .note {
+  background: var(--pv-warning-bg);
+  border-color: var(--pv-warning);
+  border-radius: var(--pv-control-radius);
+}
+:where(body[data-activity-schema="1"]) :is(.feedback,.notice,.note).error {
+  background: var(--pv-error-bg);
+  color: var(--pv-error);
+  border-color: var(--pv-error);
+}
+:where(body[data-activity-schema="1"]) footer[data-activity-region="footer"] {
+  border-top: 1px solid var(--pv-line);
+  padding-block: 14px;
+  color: var(--pv-muted);
+  font-size: .85rem;
+}
+:where(body[data-activity-schema="1"]) nav[data-activity-region="navigation"] {
+  border-top: 1px solid var(--pv-line);
+  padding-top: 14px;
+}
+</style></head><body data-activity-id="1" data-activity-schema="1"><main data-activity-region="main" aria-labelledby="activity-title"><header data-activity-region="header" data-activity-intro="true"><div class="eyebrow">BIOLOGIA MOLECULAR · ATIVIDADE 01</div><h1 id="activity-title">Laboratório virtual de síntese proteica</h1><p>Investigue como uma sequência de DNA pode orientar a produção de uma cadeia de aminoácidos. Você vai conduzir quatro etapas em uma célula eucariótica simplificada.</p></header>
 <section class="panel" data-activity-region="section" data-activity-section="01" data-activity-media="true" aria-labelledby="activity-section-01-title"><h2 id="activity-section-01-title">Observe o processo</h2><iframe class="video" title="Panda Videos: Do DNA à proteína" src="https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=864a3c37-7759-4e96-bb0b-1b552f802025" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe><p class="muted">Use o vídeo como referência. A atividade não exige terminar a reprodução. <a href="https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=864a3c37-7759-4e96-bb0b-1b552f802025" target="_blank" rel="noopener noreferrer">Abrir vídeo separadamente</a>.</p></section>
 <section class="panel" aria-labelledby="lab" data-activity-region="section" data-activity-section="02"><h2 id="lab">Sua bancada molecular</h2><label for="progress">Etapas concluídas</label><progress id="progress" max="4" value="0"></progress><div class="steps" id="steps"></div><div class="layout"><div class="visual"><svg viewBox="0 0 400 300" role="img" aria-labelledby="diagramTitle diagramDesc"><title id="diagramTitle">Modelo de uma célula eucariótica</title><desc id="diagramDesc">Núcleo à esquerda, ribossomo à direita e caminho do RNA mensageiro.</desc><rect x="8" y="12" width="384" height="276" rx="60" fill="#174653" stroke="#65b7b0" stroke-width="2"/><circle cx="108" cy="145" r="82" fill="#23436c" stroke="#94b9ed" stroke-width="2"/><text x="108" y="80" fill="white" text-anchor="middle" font-size="14">Núcleo</text><g id="dna"><path d="M65 105 Q145 125 65 145 T65 185" fill="none" stroke="#efb568" stroke-width="5"/><path d="M145 105 Q65 125 145 145 T145 185" fill="none" stroke="#a3d9ec" stroke-width="5"/><path d="M84 113H126 M98 125H112 M84 137H126 M84 153H126 M98 165H112 M84 177H126" stroke="#d9e8ee" stroke-width="3"/></g><g id="rna" opacity=".22"><path d="M150 185 Q190 220 225 175 T350 185" stroke="#7ee2bb" stroke-width="5" fill="none"/><text x="205" y="235" fill="#b7f4dc" text-anchor="middle" font-size="13">RNA mensageiro</text></g><g id="ribosome" opacity=".22"><ellipse cx="285" cy="170" rx="48" ry="24" fill="#b7a7e9"/><ellipse cx="285" cy="192" rx="39" ry="15" fill="#8e7fd2"/><text x="285" y="225" fill="white" text-anchor="middle" font-size="13">Ribossomo</text></g><g id="chain" opacity=".22"><path d="M285 147L285 125L315 105L340 125L355 95" stroke="#ffd27e" stroke-width="4" fill="none"/><circle cx="285" cy="125" r="10" fill="#e6ae58"/><circle cx="315" cy="105" r="10" fill="#f5d18b"/><circle cx="340" cy="125" r="10" fill="#e6ae58"/><text x="300" y="73" fill="white" text-anchor="middle" font-size="13">Cadeia</text></g></svg><p id="visualCaption">O DNA permanece no núcleo. A informação será copiada para o RNA.</p></div><div><h3 id="stageTitle" tabindex="-1"></h3><div id="task"></div><p id="feedback" role="status" aria-live="polite">Escolha uma sequência e comece.</p><div class="actions"><button id="check" type="button">Conferir</button><button id="next" type="button" disabled>Próxima etapa</button><button id="reset" type="button" class="secondary">Reiniciar</button></div></div></div>
 <details><summary>Consultar tabela do código genético</summary><p>Códons do RNA mensageiro, lidos de 5′ para 3′. AUG pode iniciar a tradução; UAA, UAG e UGA sinalizam parada.</p><div class="tablewrap"><table><thead><tr><th scope="col">Aminoácido</th><th scope="col">Códons</th></tr></thead><tbody id="codeTable"></tbody></table></div></details>

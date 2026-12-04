@@ -13,3 +13,5 @@ Etapa 03: `npm run test:science` executa regressões numéricas diretamente sobr
 Etapa 04: `npm run test:architecture` valida o contrato semântico das 30 páginas e gera `audit-results/architecture.json`. Playwright verifica nomes acessíveis e montagem dos players. Consulte `tests/architecture.md`.
 
 Regra editorial das atividades: não usar travessões, meias-riscas ou aspas tipográficas, nem dois-pontos em títulos e cabeçalhos. Usar aspas retas, intervalos com a e conservar hífens, sinais matemáticos, horários, URLs e sintaxe do código. A validação estática verifica os 30 HTMLs e campos de títulos e perguntas em scripts; não substitui a revisão humana dos textos gerados em execução.
+
+Etapa 05: `npm run design:sync` atualiza as cópias inline de `assets/design-system.css`; `npm run test:design` valida sincronização e contrato. Playwright gera 60 screenshots e relatórios computados. Consulte `tests/design-system.md`.
