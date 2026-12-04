@@ -1,0 +1,68 @@
+name: Activity quality
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      strict_audit:
+        description: Fail on existing accessibility, HTML and overflow findings
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      STRICT_AUDIT: ${{ inputs.strict_audit && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npm run test:static
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: static-audit
+          path: audit-results/
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      STRICT_AUDIT: ${{ inputs.strict_audit && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-audit
+          path: |
+            audit-results/
+            playwright-report/
+            test-results/
+  external:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run test:external
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: external-audit
+          path: audit-results/

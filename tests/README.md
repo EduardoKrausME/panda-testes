@@ -1,0 +1,9 @@
+# Qualidade das atividades — etapa 01
+
+Node 22: `npm install --ignore-scripts`, `npx playwright install chromium`, `npm test`. Para dependências externas: `npm run test:external`.
+
+Três jobs independentes. Falhas de estrutura, sintaxe, embeds, links locais, interações e erros JS não capturados são bloqueantes. Achados do parser HTML, navegação ausente, acessibilidade axe e overflow são registrados sem bloquear nesta etapa; use `STRICT_AUDIT=1 npm test` ou workflow_dispatch com strict_audit para torná-los bloqueantes. Nenhuma violação é omitida por baseline.
+
+Uma interação explícita por atividade, seis larguras, axe em duas larguras, links e IDs em runtime e carregamento em iframe local. Não equivale a percorrer integralmente todos os jogos, homologar no Moodle ou certificar WCAG. O inventário é uma fotografia dos dez embeds consultados na API; não há credenciais. Os testes locais isolam a rede externa deliberadamente (inclusive players). O job externo verifica HTTP e diferencia erros/restrições de terceiros; não prova reprodução, CORS de áudio nem autorização em um domínio Moodle.
+
+Artefatos JSON, relatório HTML Playwright e traces de falha são publicados pelo Actions. Dependências diretas fixadas; lockfile ainda não gerado. Nenhum conteúdo pedagógico alterado.
