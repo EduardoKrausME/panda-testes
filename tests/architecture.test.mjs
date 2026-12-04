@@ -38,7 +38,7 @@ for(const a of activities)test('architecture '+a.id+' — '+a.title,()=>{
  for(const n of byTag('footer'))assert.equal(attr(n,'data-activity-region'),'footer');
  const scripts=byTag('script'),styles=byTag('style');
  assert.ok(scripts.length&&styles.length);
- for(const n of scripts){assert.equal(n.parentNode,body);assert.ok(!attr(n,'src'));assert.ok(n.sourceCodeLocation.startOffset>main.sourceCodeLocation.endOffset);}
+ for(const n of scripts){assert.equal(n.parentNode,body);assert.ok(!attr(n,'src'));assert.ok(n.sourceCodeLocation.startOffset>=main.sourceCodeLocation.endOffset);}
  for(const n of styles)assert.equal(n.parentNode,head);
  report.push({id:a.id,sections:sections.length,media:media.length,closing:closing.tagName,scripts:scripts.length,styles:styles.length});
 });
