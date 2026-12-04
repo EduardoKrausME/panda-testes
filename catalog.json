@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "planned": 30,
+  "activities": [
+    {
+      "id": 1,
+      "title": "Laboratório virtual de síntese proteica",
+      "path": "01-laboratorio-sintese-proteica/index.html",
+      "video": "https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=864a3c37-7759-4e96-bb0b-1b552f802025",
+      "next": 2
+    }
+  ]
+}
