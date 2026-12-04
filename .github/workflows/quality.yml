@@ -32,7 +32,7 @@ jobs:
       - run: npm run test:navigation
       - run: npm run test:responsive
       - run: npm run test:science
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: static-audit
@@ -50,7 +50,7 @@ jobs:
       - run: npm install --ignore-scripts --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: browser-audit
@@ -67,7 +67,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm run test:external
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: external-audit
