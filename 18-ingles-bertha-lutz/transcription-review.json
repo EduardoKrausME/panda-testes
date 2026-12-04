@@ -1,0 +1,57 @@
+{
+  "activity": 18,
+  "checked": "2026-12-04",
+  "method": "Comparação textual das duas legendas VTT fornecidas pela API Panda Videos; conferência de fatos em fontes institucionais. Sem acesso auditivo direto à narração.",
+  "videos": [
+    {
+      "language": "en",
+      "id": "9e93e27e-131c-46ac-805d-9c4d235346da",
+      "embed": "https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=3a486aac-9b38-46c4-924e-8c5914622e2f",
+      "configuredCaptionLanguage": "pt-BR",
+      "status": "unreliable for verbatim English",
+      "examples": [
+        "amfibiais",
+        "trêfrogs",
+        "croque",
+        "refecie"
+      ],
+      "notes": "Primeiro intervalo muito longo e conteúdo inicial incompleto; não há legenda en confirmada."
+    },
+    {
+      "language": "pt-BR",
+      "id": "73bd7cbd-baef-4a37-b642-c1ed81784461",
+      "embed": "https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=95b13bce-036b-46d7-bc04-7ac615ea9a5f",
+      "configuredCaptionLanguage": "pt-BR",
+      "status": "recognition errors",
+      "examples": [
+        "Filho do médico-izólogo",
+        "voltou ao Brasil e foi ao Brasil",
+        "coachar"
+      ],
+      "notes": "Sentido geral aproveitável, não transcrição literal validada."
+    }
+  ],
+  "segments": [
+    {
+      "time": "00:47–00:53",
+      "type": "original didactic paraphrase"
+    },
+    {
+      "time": "00:54–00:59",
+      "type": "original didactic paraphrase"
+    },
+    {
+      "time": "00:59–01:08",
+      "type": "original didactic paraphrase"
+    },
+    {
+      "time": "01:09–01:15",
+      "type": "original didactic paraphrase"
+    },
+    {
+      "time": "01:15–01:30",
+      "type": "original didactic paraphrase"
+    }
+  ],
+  "changedPandaSettings": false
+}

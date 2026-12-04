@@ -122,6 +122,17 @@
       "next": 18
     },
     {
+      "id": 18,
+      "title": "Aprendendo inglês com Bertha Lutz",
+      "path": "18-ingles-bertha-lutz/index.html",
+      "video": "https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=3a486aac-9b38-46c4-924e-8c5914622e2f",
+      "videos": [
+        "https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=3a486aac-9b38-46c4-924e-8c5914622e2f",
+        "https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=95b13bce-036b-46d7-bc04-7ac615ea9a5f"
+      ],
+      "next": 19
+    },
+    {
       "id": 21,
       "title": "Missão contra a malária",
       "path": "21-missao-contra-malaria/index.html",
