@@ -1,0 +1,110 @@
+[
+  {
+    "path": "atividades/01-carlos-chagas-linha-do-tempo.html",
+    "title": "A descoberta de Carlos Chagas",
+    "type": "Linha do tempo",
+    "source": "001 - Carlos Chagas",
+    "lang": "pt-BR",
+    "review": "00:29–01:40",
+    "mode": "order"
+  },
+  {
+    "path": "atividades/02-johanna-simulador-nitrogenio.html",
+    "title": "O nitrogênio que vem do ar",
+    "type": "Simulador conceitual",
+    "source": "002 - Johanna Döbereiner",
+    "lang": "pt-BR",
+    "review": "00:46–01:21",
+    "mode": "simulation"
+  },
+  {
+    "path": "atividades/03-bertha-lutz-associacao.html",
+    "title": "Bertha Lutz, ciência e cidadania",
+    "type": "Associação de conceitos",
+    "source": "003 - Bertha Lutz",
+    "lang": "pt-BR",
+    "review": "00:42–01:28",
+    "mode": "match"
+  },
+  {
+    "path": "atividades/04-rocha-silva-ferreira-cadeia.html",
+    "title": "Do veneno à pesquisa de medicamentos",
+    "type": "Cadeia de causa e efeito",
+    "source": "004 - Maurício Rocha e Silva e Sérgio Ferreira",
+    "lang": "pt-BR",
+    "review": "00:47–01:35",
+    "mode": "chain"
+  },
+  {
+    "path": "atividades/05-bertha-lutz-english-vocabulary.html",
+    "title": "Bertha Lutz — science vocabulary",
+    "type": "Vocabulário em inglês",
+    "source": "005 - Bertha Lutz (English version)",
+    "lang": "en",
+    "review": "00:47–01:30",
+    "mode": "cloze"
+  },
+  {
+    "path": "atividades/06-johanna-english-classification.html",
+    "title": "Johanna Döbereiner — classify the evidence",
+    "type": "Classificação em inglês",
+    "source": "006 - Johanna Döbereiner (English version)",
+    "lang": "en",
+    "review": "00:43–01:35",
+    "mode": "classify"
+  },
+  {
+    "path": "atividades/07-luiz-hildebrando-caso.html",
+    "title": "Malária além dos sintomas",
+    "type": "Estudo de caso",
+    "source": "007 - Luiz Hildebrando",
+    "lang": "pt-BR",
+    "review": "02:19–03:13",
+    "mode": "case"
+  },
+  {
+    "path": "atividades/08-juliano-moreira-evidencias.html",
+    "title": "Ciência, preconceito e cuidado",
+    "type": "Mito ou evidência",
+    "source": "008 - Juliano Moreira",
+    "lang": "pt-BR",
+    "review": "01:07–03:23",
+    "mode": "truth"
+  },
+  {
+    "path": "atividades/09-maria-deane-ciclo.html",
+    "title": "O ciclo que mudou uma hipótese",
+    "type": "Diagrama interativo",
+    "source": "009 - Maria Deane",
+    "lang": "pt-BR",
+    "review": "02:02–02:47",
+    "mode": "cycle"
+  },
+  {
+    "path": "atividades/10-dna-proteina-traducao.html",
+    "title": "Do DNA à proteína",
+    "type": "Laboratório de tradução",
+    "source": "From_DNA_to_Protein_audioPortuguês2.mp4",
+    "lang": "pt-BR",
+    "review": "00:48–02:36",
+    "mode": "codon"
+  },
+  {
+    "path": "atividades/11-dna-proteina-flashcards.html",
+    "title": "DNA e proteínas em cartões",
+    "type": "Flashcards",
+    "source": "From_DNA_to_Protein_audioPortuguês2.mp4",
+    "lang": "pt-BR",
+    "review": "00:23–02:36",
+    "mode": "flash"
+  },
+  {
+    "path": "atividades/12-carlos-chagas-trio.html",
+    "title": "Vetor, parasito e doença",
+    "type": "Desafio de identificação",
+    "source": "001 - Carlos Chagas",
+    "lang": "pt-BR",
+    "review": "00:29–01:40",
+    "mode": "classify"
+  }
+]
