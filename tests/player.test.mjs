@@ -25,6 +25,8 @@ for(const a of activities)test('player contract '+a.id,()=>{
  assert.equal(styles.length,1);assert.equal(scripts.length,1);
  assert.equal(raw(styles[0]),'\n'+css);assert.equal(raw(scripts[0]),'\n'+source(a));
  new vm.Script(raw(scripts[0]));assert.equal(scripts[0].parentNode.tagName,'body');assert.equal(styles[0].parentNode.tagName,'head');
+ for(const n of nodes){const at=attrs(n);for(const key of ['data-panda-controls','data-panda-status','data-panda-retry','data-panda-open'])assert.ok(!(key in at));if(n.tagName==='a')assert.ok(!Object.hasOwn(inventory,at.href||''),'External player link');}
+ assert.ok(!/Recarregar vídeo|Abrir vídeo separadamente|O player informou que o vídeo pode ser reproduzido/.test(h));
  const frames=nodes.filter(n=>n.tagName==='iframe'),expected=a.videos||[a.video];
  assert.equal(frames.length,[20,29].includes(a.id)?0:[18,19].includes(a.id)?2:1);
  for(const f of frames){const at=attrs(f);assert.equal(at['data-panda-player'],'1');assert.equal(at.width,'960');assert.equal(at.height,'540');assert.equal(at.loading,'lazy');assert.equal(at.allow,permissions);assert.ok('allowfullscreen' in at);assert.equal(at.referrerpolicy,'strict-origin-when-cross-origin');if(at.src){assert.ok(expected.includes(at.src));assert.equal(at.title,inventory[at.src].title);}else assert.equal(a.id,30);}

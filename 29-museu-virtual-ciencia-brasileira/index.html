@@ -27,34 +27,6 @@ iframe[data-panda-player="1"] {
   height: 100%;
   max-width: none;
 }
-[data-panda-controls] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 14px;
-  margin: 8px 0 12px;
-  font-size: .875rem;
-  color: var(--pv-muted, #4f6571);
-}
-[data-panda-controls] [data-panda-status] {
-  flex: 1 1 100%;
-  overflow-wrap: anywhere;
-}
-[data-panda-controls][data-panda-state="error"] [data-panda-status],
-[data-panda-controls][data-panda-state="unconfirmed"] [data-panda-status] {
-  color: var(--pv-error, #9d392c);
-}
-[data-panda-controls] button[data-panda-retry] {
-  font: 650 .875rem/1.4 var(--pv-font, system-ui, sans-serif);
-  color: var(--pv-brand-strong, #104d45);
-  background: var(--pv-surface, #fff);
-  border: 1px solid var(--pv-control-line, #829ba4);
-  border-radius: var(--pv-control-radius, 8px);
-  padding: 7px 12px;
-  cursor: pointer;
-}
-[data-panda-controls] a, a[data-panda-open] { overflow-wrap: anywhere; }
-[data-panda-controls][hidden] { display: none; }
 </style><style data-responsive-design="1">
 /* Responsive reading layer. Keep scientific SVG geometry and local game states. */
 body[data-activity-schema="1"] :is(main,header,footer,section,fieldset,article,figure) { min-width: 0; }
@@ -280,87 +252,28 @@ function svg(tag,attrs,text){const e=document.createElementNS(ns,tag);for(const 
 const positions=[[12,52],[252,52],[12,132],[252,132],[12,212],[252,212],[126,8]],short=['Chagas','Döbereiner','Lutz','Farmacologia','Hildebrando','Moreira','Deane'];
 rooms.forEach((r,i)=>{const b=document.createElement('button');b.type='button';b.className='room';const picture=svg('svg',{viewBox:'0 0 160 120','aria-hidden':'true'});picture.innerHTML=icons[r.icon];const text=document.createElement('span'),strong=document.createElement('strong'),small=document.createElement('small');strong.textContent=(i+1)+'. '+r.title;small.textContent=r.theme;text.append(strong,small);b.append(picture,text);b.onclick=()=>select(i,true);$('rooms').append(b);const [x,y]=positions[i],g=svg('g',{role:'button',tabindex:0,'aria-label':r.title,transform:'translate('+x+' '+y+')'});g.append(svg('rect',{width:136,height:48,rx:8}),svg('text',{x:68,y:29,'text-anchor':'middle'},short[i]));g.addEventListener('click',()=>select(i,true));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i,true)}});$('mapNodes').append(g);for(const ref of [r.source,r.extra].filter(Boolean)){const li=document.createElement('li');li.append(link(ref[1],ref[0]));$('sources').append(li)}});
 const milestones=[{"room":5,"year":"1903","event":"Juliano Moreira assume a direção hospitalar","detail":"Reformas psiquiátricas e enfrentamento ao racismo científico."},{"room":0,"year":"1909","event":"Carlos Chagas descreve a nova doença","detail":"Integração entre vetor, parasito e doença humana."},{"room":2,"year":"1936","event":"Bertha Lutz assume mandato parlamentar","detail":"A atuação pelos direitos das mulheres acompanha sua carreira científica."},{"room":3,"year":"1949","event":"Descrição da bradicinina","detail":"Rocha e Silva, Beraldo e Rosenfeld publicam a descoberta; em 1965, Ferreira descreve o fator potenciador."},{"room":1,"year":"1963 a 1969","event":"Programa de fixação biológica de nitrogênio","detail":"Döbereiner investiga limitações da fixação em leguminosas tropicais."},{"room":6,"year":"1984","event":"Dois padrões de desenvolvimento de T. cruzi","detail":"Deane, Lenzi e Jansen descrevem formas parasitárias em glândulas anais de gambás."},{"room":4,"year":"1990 em diante","event":"Pesquisa sobre malária em Rondônia","detail":"Hildebrando organiza uma frente de pesquisa com colegas da USP; investigações sobre infecções assintomáticas se desenvolvem nos anos seguintes."}];milestones.forEach(m=>{const b=document.createElement('button'),date=document.createElement('strong'),event=document.createElement('span'),detail=document.createElement('small');b.type='button';b.dataset.room=String(m.room);date.textContent=m.year;event.textContent=m.event;detail.textContent=m.detail;b.append(date,event,detail);b.addEventListener('click',()=>select(m.room,true));$('timeline').append(b)});
-function player(i){const r=rooms[current],v=r.videos[i];if(!v)return;languageChoices[current]=i;const url=base+v[1],existing=$('player').querySelector('iframe');Array.from($('languages').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));if(existing?.getAttribute('src')===url)return;const f=document.createElement('iframe');f.className='video';f.title='Panda Videos, '+r.title+' · '+v[0];f.dataset.pandaPlayer='1';f.width='960';f.height='540';f.allow='accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.loading='lazy';f.referrerPolicy='strict-origin-when-cross-origin';f.src=url;$('player').replaceChildren(f,link(url,'Abrir vídeo separadamente'))}
+function player(i){const r=rooms[current],v=r.videos[i];if(!v)return;languageChoices[current]=i;const url=base+v[1],existing=$('player').querySelector('iframe');Array.from($('languages').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));if(existing?.getAttribute('src')===url)return;const f=document.createElement('iframe');f.className='video';f.title='Panda Videos, '+r.title+' · '+v[0];f.dataset.pandaPlayer='1';f.width='960';f.height='540';f.allow='accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.loading='lazy';f.referrerPolicy='strict-origin-when-cross-origin';f.src=url;$('player').replaceChildren(f)}
 function update(){Array.from($('timeline').children).forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.room)===current)));const t=totals(state);$('visited').textContent=t.visited+' / 7';$('answered').textContent=t.answered+' / 7';$('score').textContent=t.points+' / 70';$('progress').value=t.answered;$('export').disabled=t.visited===0;$('summary').textContent=t.answered===7?'Passaporte completo! Você respondeu a todos os desafios. Resultado: '+t.points+'/70.':t.visited+' salas exploradas; '+(7-t.answered)+' desafios restantes.';$('passport').replaceChildren(...rooms.map((r,i)=>{const d=document.createElement('div'),b=document.createElement('strong'),s=document.createElement('small');d.className='stamp'+(state.visited.includes(i)?' done':'');b.textContent=short[i];s.textContent=state.answers[i]?(state.answers[i].correct?'Visitada · acerto':'Visitada · revise'):(state.visited.includes(i)?'Explorada':'Pendente');d.append(b,s);return d}));for(const id of ['rooms','mapNodes'])Array.from($(id).children).forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===current));b.classList.toggle('active',i===current);b.classList.toggle(id==='rooms'?'done':'seen',state.visited.includes(i));const status=state.answers[i]?'desafio respondido':state.visited.includes(i)?'sala explorada':'pendente';b.setAttribute('aria-label',rooms[i].title+', '+status);if(id==='rooms')b.querySelector('small').textContent=rooms[i].theme+' · '+status});$('mark').disabled=state.visited.includes(current);$('mark').textContent=state.visited.includes(current)?'Sala registrada':'Registrar sala explorada';$('check').disabled=!state.visited.includes(current)||!!state.answers[current]||!$('options').querySelector('input:checked')}
 function showQuiz(){const r=rooms[current],saved=state.answers[current];$('question').textContent=r.q;$('options').replaceChildren(...r.options.map((v,i)=>{const l=document.createElement('label'),inp=document.createElement('input');l.className='option';inp.type='radio';inp.name='choice';inp.value=String(i);inp.checked=saved?.choice===i;inp.disabled=!!saved||!state.visited.includes(current);inp.addEventListener('change',()=>{$('check').disabled=false});l.append(inp,document.createTextNode(v));return l}));$('feedback').classList.toggle('error',!!saved&&!saved.correct);$('feedback').textContent=saved?(saved.correct?'Correto! +10 pontos. ':'Revise este conceito. Resposta fundamentada: '+r.options[r.answer]+'. ')+r.feedback:state.visited.includes(current)?'Selecione uma resposta.':'Explore o conteúdo e registre a sala antes de responder.'}
 function select(i,focus=false){current=i;const r=rooms[i];$('theme').textContent='SALA '+(i+1)+' · '+r.theme;$('title').textContent=r.title;$('year').textContent=r.year;$('description').textContent=r.desc;$('legacy').textContent=r.legacy;$('reference').replaceChildren(link(r.source[1],r.source[0]));if(r.extra)$('reference').append(document.createTextNode(' · '),link(r.extra[1],r.extra[0]));$('related').href='../'+r.activity+'/';$('languages').replaceChildren(...r.videos.map((v,j)=>{const b=document.createElement('button');b.className='secondary';b.type='button';b.textContent=v[0];b.lang=v[0]==='English'?'en':'pt-BR';b.onclick=()=>player(j);return b}));player(languageChoices[current]);showQuiz();update();$('next').textContent=i===6?'Voltar à primeira sala':'Próxima sala';if(focus)$('title').focus()}
 $('mark').onclick=()=>{state=mark(state,current);showQuiz();update();$('options').querySelector('input')?.focus()};$('check').onclick=()=>{const c=document.querySelector('input[name=choice]:checked');if(!c){$('feedback').textContent='Selecione uma alternativa.';return}state=answer(state,current,Number(c.value));showQuiz();update();$('feedback').focus()};$('next').onclick=()=>select((current+1)%rooms.length,true);$('reset').onclick=()=>{if(confirm('Reiniciar a visita e apagar o passaporte desta sessão?')){state=initial();languageChoices.fill(0);select(0,true)}};$('export').onclick=()=>{const t=totals(state),lines=['Museu virtual da ciência brasileira, registro didático','Salas: '+t.visited+'/7 | Pontos: '+t.points+'/70',...rooms.map((r,i)=>r.title+': '+(state.visited.includes(i)?'explorada':'pendente')+(state.answers[i]?(state.answers[i].correct?', acerto':', revisar'):'')+(state.answers[i]?'\nPergunta: '+r.q+'\nResposta: '+r.options[state.answers[i].choice]+'\nResposta fundamentada: '+r.options[r.answer]+'\nExplicação: '+r.feedback:'')+'\nFonte: '+r.source[1]+(r.extra?'\nFonte complementar: '+r.extra[1]:'')),'Não é certificado oficial nem comprovação de reprodução integral.'];const url=URL.createObjectURL(new Blob([lines.join('\n\n')],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='passaporte-ciencia.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};select(0);
 </script><script data-panda-runtime="1">
-/* Shared Panda player lifecycle v1. No remote script required. */
+/* Shared Panda iframe configuration. Native player controls only. */
 (()=>{
 'use strict';
 const videos={"https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=fde6bb23-3e2f-42a4-97a9-0abe9593a879":{"title":"Panda Videos, Carlos Chagas","id":"4f77e017-3920-4203-ace9-4d8cda48ef31","external":"fde6bb23-3e2f-42a4-97a9-0abe9593a879"},"https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=98cc7197-a399-4406-b11e-4c72aef6c54a":{"title":"Panda Videos, Johanna Döbereiner (português)","id":"ffde1069-09db-4d6e-b31f-83fbc85446a0","external":"98cc7197-a399-4406-b11e-4c72aef6c54a"},"https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=dcc0c6f8-55c0-43fa-b677-908d19b2ba5b":{"title":"Panda Videos, Johanna Döbereiner (English version)","id":"c0b0e78a-c1a4-46a8-bd43-d653ffe2a8ba","external":"dcc0c6f8-55c0-43fa-b677-908d19b2ba5b"},"https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=95b13bce-036b-46d7-bc04-7ac615ea9a5f":{"title":"Panda Videos, Bertha Lutz (português)","id":"73bd7cbd-baef-4a37-b642-c1ed81784461","external":"95b13bce-036b-46d7-bc04-7ac615ea9a5f"},"https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=3a486aac-9b38-46c4-924e-8c5914622e2f":{"title":"Panda Videos, Bertha Lutz (English version)","id":"9e93e27e-131c-46ac-805d-9c4d235346da","external":"3a486aac-9b38-46c4-924e-8c5914622e2f"},"https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=d7d369e4-e397-4065-92bd-4320c15f55c8":{"title":"Panda Videos, Maurício Rocha e Silva e Sérgio Ferreira","id":"cf546818-8e0b-4ff3-8b9e-86c5126bcd9c","external":"d7d369e4-e397-4065-92bd-4320c15f55c8"},"https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=36ee8b4c-2045-42ca-a9af-29615c3734c8":{"title":"Panda Videos, Luiz Hildebrando","id":"94f18441-a72a-42df-9481-e4904ddd07a7","external":"36ee8b4c-2045-42ca-a9af-29615c3734c8"},"https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=029f4f74-766d-4764-add4-25e0e631eba3":{"title":"Panda Videos, Juliano Moreira","id":"820c2ad8-add0-4e09-962d-990f1980ca3f","external":"029f4f74-766d-4764-add4-25e0e631eba3"},"https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=ce65fa8f-d9ed-4c24-aeab-f7e5337789b1":{"title":"Panda Videos, Maria Deane","id":"bdd77817-9ea3-484b-b055-a9219c1ae7e7","external":"ce65fa8f-d9ed-4c24-aeab-f7e5337789b1"}};
 const permissions='accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen';
-const states=new Map();let sequence=0;
-const texts={
- idle:'O vídeo será carregado quando estiver próximo da área visível.',
- loading:'Aguardando a confirmação do player.',
- ready:'Player pronto. Use os controles do vídeo para iniciar a reprodução.',
- playable:'O player informou que o vídeo pode ser reproduzido.',
- error:'O player informou uma falha. Tente novamente ou abra o vídeo separadamente, se autorizado.',
- unconfirmed:'Ainda não foi possível confirmar o player. Verifique sua conexão e as permissões do domínio; tente novamente se necessário.'
-};
-function setState(s,name){
- clearTimeout(s.timer);s.timer=null;s.controls.dataset.pandaState=name;s.status.textContent=texts[name];
-}
-function wait(s){
- if(!s.url||!s.frame.isConnected||s.controls.dataset.pandaState!=='idle')return;
- setState(s,'loading');s.timer=setTimeout(()=>{if(s.controls.dataset.pandaState==='loading')setState(s,'unconfirmed');},18000);
-}
-const observer=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
- for(const e of entries){const s=states.get(e.target);if(e.isIntersecting&&s)wait(s);}
-},{rootMargin:'200px',threshold:0}):null;
-function configure(f,video){
- f.dataset.pandaPlayer='1';f.title=video.title;f.width='960';f.height='540';f.loading='lazy';
+function configure(f){
+ const video=videos[f.getAttribute('src')||''];
+ if(!video)return;
+ f.title=video.title;f.width='960';f.height='540';f.loading='lazy';
  f.allow=permissions;f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
 }
-function findLink(anchor,url){
- const next=anchor.nextElementSibling;if(!next)return null;
- const links=next.matches('a[href]')?[next]:next.matches('p')?[...next.querySelectorAll('a[href]')]:[];
- return links.find(a=>a.getAttribute('href')===url&&!a.dataset.pandaOpen)||null;
-}
-function mount(f){
- const url=f.getAttribute('src')||'',video=videos[url],existing=states.get(f);
- if(!video){if(existing){clearTimeout(existing.timer);existing.timer=null;existing.url='';existing.controls.hidden=true;}return;}
- if(existing&&existing.url===url)return;
- configure(f,video);
- const anchor=f.parentElement.matches('[data-panda-shell="1"]')?f.parentElement:f;
- let s=existing;
- if(!s){
-  const key=String(++sequence),controls=document.createElement('div'),status=document.createElement('span'),retry=document.createElement('button');
-  controls.dataset.pandaControls=key;status.dataset.pandaStatus='';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
-  retry.type='button';retry.dataset.pandaRetry='';retry.textContent='Recarregar vídeo';controls.append(status,retry);
-  const oldLink=findLink(anchor,url);
-  const link=oldLink||document.createElement('a');link.dataset.pandaOpen=key;link.target='_blank';link.rel='noopener noreferrer';
-  if(!oldLink){link.textContent='Abrir vídeo separadamente';controls.append(link);}
-  anchor.after(controls);
-  s={frame:f,controls,status,retry,link,oldLink,anchor,timer:null,url:''};states.set(f,s);
-  retry.addEventListener('click',()=>{if(!s.url)return;setState(s,'idle');f.setAttribute('src',s.url);wait(s);});
-  f.addEventListener('error',()=>{if(s.url)setState(s,'error');});
- }
- s.url=url;s.controls.hidden=false;s.link.href=url;s.link.setAttribute('aria-label','Abrir '+video.title+' separadamente (nova aba)');
- setState(s,'idle');
- if(observer){observer.unobserve(f);observer.observe(f);}else wait(s);
-}
-function scan(){
- for(const [f,s] of states)if(!f.isConnected){clearTimeout(s.timer);observer?.unobserve(f);s.controls.remove();if(s.oldLink)delete s.oldLink.dataset.pandaOpen;states.delete(f);}
- document.querySelectorAll('iframe[data-panda-player="1"]').forEach(mount);
-}
-window.addEventListener('message',event=>{
- if(!event.data||typeof event.data!=='object')return;
- for(const s of states.values()){
-  if(!s.url||!s.frame.isConnected||event.source!==s.frame.contentWindow||event.origin!==new URL(s.url).origin)continue;
-  const video=videos[s.url],id=event.data.video;
-  if(typeof id==='string'&&id!==video.id&&id!==video.external)return;
-  if(event.data.message==='panda_error')setState(s,'error');
-  else if(event.data.message==='panda_canplay'||event.data.message==='panda_play')setState(s,'playable');
-  else if(event.data.message==='panda_ready'&&s.controls.dataset.pandaState!=='playable')setState(s,'ready');
-  return;
- }
-});
-function relevant(n){return n.nodeType===1&&(n.matches('iframe[data-panda-player="1"]')||n.querySelector('iframe[data-panda-player="1"]'));}
+const selector='iframe[data-panda-player="1"]';
+function scan(){document.querySelectorAll(selector).forEach(configure);}
+function relevant(n){return n.nodeType===1&&(n.matches(selector)||n.querySelector(selector));}
 new MutationObserver(records=>{
- if(records.some(r=>r.type==='attributes'?r.target.matches('iframe[data-panda-player="1"]'):[...r.addedNodes,...r.removedNodes].some(relevant)))scan();
+ if(records.some(r=>r.type==='attributes'?r.target.matches(selector):[...r.addedNodes].some(relevant)))scan();
 }).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
 scan();
 })();

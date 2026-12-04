@@ -26,34 +26,6 @@ iframe[data-panda-player="1"] {
   height: 100%;
   max-width: none;
 }
-[data-panda-controls] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 14px;
-  margin: 8px 0 12px;
-  font-size: .875rem;
-  color: var(--pv-muted, #4f6571);
-}
-[data-panda-controls] [data-panda-status] {
-  flex: 1 1 100%;
-  overflow-wrap: anywhere;
-}
-[data-panda-controls][data-panda-state="error"] [data-panda-status],
-[data-panda-controls][data-panda-state="unconfirmed"] [data-panda-status] {
-  color: var(--pv-error, #9d392c);
-}
-[data-panda-controls] button[data-panda-retry] {
-  font: 650 .875rem/1.4 var(--pv-font, system-ui, sans-serif);
-  color: var(--pv-brand-strong, #104d45);
-  background: var(--pv-surface, #fff);
-  border: 1px solid var(--pv-control-line, #829ba4);
-  border-radius: var(--pv-control-radius, 8px);
-  padding: 7px 12px;
-  cursor: pointer;
-}
-[data-panda-controls] a, a[data-panda-open] { overflow-wrap: anywhere; }
-[data-panda-controls][hidden] { display: none; }
 </style><style data-responsive-design="1">
 /* Responsive reading layer. Keep scientific SVG geometry and local game states. */
 body[data-activity-schema="1"] :is(main,header,footer,section,fieldset,article,figure) { min-width: 0; }
@@ -280,81 +252,22 @@ function apply(p){parameters={...p};for(const f of fields){el(f.id).value=parame
 for(const f of fields){const wrapper=document.createElement('div'),label=document.createElement('label'),out=document.createElement('output'),input=document.createElement('input'),small=document.createElement('small');wrapper.className='field';label.htmlFor=f.id;label.append(f.name);out.id=f.id+'-value';out.htmlFor=f.id;label.append(out);input.type='range';input.id=f.id;input.min=0;input.max=100;input.step=5;input.setAttribute('aria-describedby',f.id+'-desc');small.id=f.id+'-desc';small.textContent=f.desc;input.addEventListener('input',()=>{parameters[f.id]=Number(input.value);out.textContent=input.value+'/100';recalc()});wrapper.append(label,input,small);el('controls').append(wrapper)}
 el('step').addEventListener('input',inspect);el('reference').addEventListener('click',()=>apply(defaults));el('combined').addEventListener('click',()=>apply({protection:75,care:80,surveillance:75}));apply(defaults);
 </script><script data-panda-runtime="1">
-/* Shared Panda player lifecycle v1. No remote script required. */
+/* Shared Panda iframe configuration. Native player controls only. */
 (()=>{
 'use strict';
 const videos={"https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=36ee8b4c-2045-42ca-a9af-29615c3734c8":{"title":"Panda Videos, Luiz Hildebrando","id":"94f18441-a72a-42df-9481-e4904ddd07a7","external":"36ee8b4c-2045-42ca-a9af-29615c3734c8"}};
 const permissions='accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen';
-const states=new Map();let sequence=0;
-const texts={
- idle:'O vídeo será carregado quando estiver próximo da área visível.',
- loading:'Aguardando a confirmação do player.',
- ready:'Player pronto. Use os controles do vídeo para iniciar a reprodução.',
- playable:'O player informou que o vídeo pode ser reproduzido.',
- error:'O player informou uma falha. Tente novamente ou abra o vídeo separadamente, se autorizado.',
- unconfirmed:'Ainda não foi possível confirmar o player. Verifique sua conexão e as permissões do domínio; tente novamente se necessário.'
-};
-function setState(s,name){
- clearTimeout(s.timer);s.timer=null;s.controls.dataset.pandaState=name;s.status.textContent=texts[name];
-}
-function wait(s){
- if(!s.url||!s.frame.isConnected||s.controls.dataset.pandaState!=='idle')return;
- setState(s,'loading');s.timer=setTimeout(()=>{if(s.controls.dataset.pandaState==='loading')setState(s,'unconfirmed');},18000);
-}
-const observer=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
- for(const e of entries){const s=states.get(e.target);if(e.isIntersecting&&s)wait(s);}
-},{rootMargin:'200px',threshold:0}):null;
-function configure(f,video){
- f.dataset.pandaPlayer='1';f.title=video.title;f.width='960';f.height='540';f.loading='lazy';
+function configure(f){
+ const video=videos[f.getAttribute('src')||''];
+ if(!video)return;
+ f.title=video.title;f.width='960';f.height='540';f.loading='lazy';
  f.allow=permissions;f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
 }
-function findLink(anchor,url){
- const next=anchor.nextElementSibling;if(!next)return null;
- const links=next.matches('a[href]')?[next]:next.matches('p')?[...next.querySelectorAll('a[href]')]:[];
- return links.find(a=>a.getAttribute('href')===url&&!a.dataset.pandaOpen)||null;
-}
-function mount(f){
- const url=f.getAttribute('src')||'',video=videos[url],existing=states.get(f);
- if(!video){if(existing){clearTimeout(existing.timer);existing.timer=null;existing.url='';existing.controls.hidden=true;}return;}
- if(existing&&existing.url===url)return;
- configure(f,video);
- const anchor=f.parentElement.matches('[data-panda-shell="1"]')?f.parentElement:f;
- let s=existing;
- if(!s){
-  const key=String(++sequence),controls=document.createElement('div'),status=document.createElement('span'),retry=document.createElement('button');
-  controls.dataset.pandaControls=key;status.dataset.pandaStatus='';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
-  retry.type='button';retry.dataset.pandaRetry='';retry.textContent='Recarregar vídeo';controls.append(status,retry);
-  const oldLink=findLink(anchor,url);
-  const link=oldLink||document.createElement('a');link.dataset.pandaOpen=key;link.target='_blank';link.rel='noopener noreferrer';
-  if(!oldLink){link.textContent='Abrir vídeo separadamente';controls.append(link);}
-  anchor.after(controls);
-  s={frame:f,controls,status,retry,link,oldLink,anchor,timer:null,url:''};states.set(f,s);
-  retry.addEventListener('click',()=>{if(!s.url)return;setState(s,'idle');f.setAttribute('src',s.url);wait(s);});
-  f.addEventListener('error',()=>{if(s.url)setState(s,'error');});
- }
- s.url=url;s.controls.hidden=false;s.link.href=url;s.link.setAttribute('aria-label','Abrir '+video.title+' separadamente (nova aba)');
- setState(s,'idle');
- if(observer){observer.unobserve(f);observer.observe(f);}else wait(s);
-}
-function scan(){
- for(const [f,s] of states)if(!f.isConnected){clearTimeout(s.timer);observer?.unobserve(f);s.controls.remove();if(s.oldLink)delete s.oldLink.dataset.pandaOpen;states.delete(f);}
- document.querySelectorAll('iframe[data-panda-player="1"]').forEach(mount);
-}
-window.addEventListener('message',event=>{
- if(!event.data||typeof event.data!=='object')return;
- for(const s of states.values()){
-  if(!s.url||!s.frame.isConnected||event.source!==s.frame.contentWindow||event.origin!==new URL(s.url).origin)continue;
-  const video=videos[s.url],id=event.data.video;
-  if(typeof id==='string'&&id!==video.id&&id!==video.external)return;
-  if(event.data.message==='panda_error')setState(s,'error');
-  else if(event.data.message==='panda_canplay'||event.data.message==='panda_play')setState(s,'playable');
-  else if(event.data.message==='panda_ready'&&s.controls.dataset.pandaState!=='playable')setState(s,'ready');
-  return;
- }
-});
-function relevant(n){return n.nodeType===1&&(n.matches('iframe[data-panda-player="1"]')||n.querySelector('iframe[data-panda-player="1"]'));}
+const selector='iframe[data-panda-player="1"]';
+function scan(){document.querySelectorAll(selector).forEach(configure);}
+function relevant(n){return n.nodeType===1&&(n.matches(selector)||n.querySelector(selector));}
 new MutationObserver(records=>{
- if(records.some(r=>r.type==='attributes'?r.target.matches('iframe[data-panda-player="1"]'):[...r.addedNodes,...r.removedNodes].some(relevant)))scan();
+ if(records.some(r=>r.type==='attributes'?r.target.matches(selector):[...r.addedNodes].some(relevant)))scan();
 }).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
 scan();
 })();

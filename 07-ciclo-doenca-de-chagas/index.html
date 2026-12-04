@@ -26,34 +26,6 @@ iframe[data-panda-player="1"] {
   height: 100%;
   max-width: none;
 }
-[data-panda-controls] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 14px;
-  margin: 8px 0 12px;
-  font-size: .875rem;
-  color: var(--pv-muted, #4f6571);
-}
-[data-panda-controls] [data-panda-status] {
-  flex: 1 1 100%;
-  overflow-wrap: anywhere;
-}
-[data-panda-controls][data-panda-state="error"] [data-panda-status],
-[data-panda-controls][data-panda-state="unconfirmed"] [data-panda-status] {
-  color: var(--pv-error, #9d392c);
-}
-[data-panda-controls] button[data-panda-retry] {
-  font: 650 .875rem/1.4 var(--pv-font, system-ui, sans-serif);
-  color: var(--pv-brand-strong, #104d45);
-  background: var(--pv-surface, #fff);
-  border: 1px solid var(--pv-control-line, #829ba4);
-  border-radius: var(--pv-control-radius, 8px);
-  padding: 7px 12px;
-  cursor: pointer;
-}
-[data-panda-controls] a, a[data-panda-open] { overflow-wrap: anywhere; }
-[data-panda-controls][hidden] { display: none; }
 </style><style data-responsive-design="1">
 /* Responsive reading layer. Keep scientific SVG geometry and local game states. */
 body[data-activity-schema="1"] :is(main,header,footer,section,fieldset,article,figure) { min-width: 0; }
@@ -260,7 +232,7 @@ section[data-activity-region="section"] {
   border-top: 1px solid var(--pv-line);
   padding-top: 14px;
 }
-</style></head><body data-activity-id="7" data-activity-schema="1"><main data-activity-region="main" aria-labelledby="activity-title"><header data-activity-region="header" data-activity-intro="true"><div class="eyebrow">PARASITOLOGIA</div><h1 id="activity-title">O ciclo da doença de Chagas</h1><p>Acompanhe o <i>Trypanosoma cruzi</i> entre mamíferos e triatomíneos, reconheça as formas evolutivas e descubra onde a prevenção pode interromper a transmissão.</p></header><section class="panel" data-activity-region="section" data-activity-section="01" data-activity-media="true" aria-labelledby="activity-section-01-title"><h2 id="activity-section-01-title">Ciência em Gotas com Carlos Chagas</h2><iframe class="video" src="https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=fde6bb23-3e2f-42a4-97a9-0abe9593a879" data-panda-player="1" title="Panda Videos, Carlos Chagas" width="960" height="540" loading="lazy" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="muted"><a href="https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=fde6bb23-3e2f-42a4-97a9-0abe9593a879" target="_blank" rel="noopener noreferrer">Abrir vídeo separadamente</a>.</p></section>
+</style></head><body data-activity-id="7" data-activity-schema="1"><main data-activity-region="main" aria-labelledby="activity-title"><header data-activity-region="header" data-activity-intro="true"><div class="eyebrow">PARASITOLOGIA</div><h1 id="activity-title">O ciclo da doença de Chagas</h1><p>Acompanhe o <i>Trypanosoma cruzi</i> entre mamíferos e triatomíneos, reconheça as formas evolutivas e descubra onde a prevenção pode interromper a transmissão.</p></header><section class="panel" data-activity-region="section" data-activity-section="01" data-activity-media="true" aria-labelledby="activity-section-01-title"><h2 id="activity-section-01-title">Ciência em Gotas com Carlos Chagas</h2><iframe class="video" src="https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=fde6bb23-3e2f-42a4-97a9-0abe9593a879" data-panda-player="1" title="Panda Videos, Carlos Chagas" width="960" height="540" loading="lazy" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="muted"></p></section>
 <section class="panel" data-activity-region="section" data-activity-section="02" aria-labelledby="activity-section-02-title"><h2 id="activity-section-02-title">Explore o ciclo biológico clássico</h2><p>Selecione uma etapa no desenho ou nos botões. As setas indicam a sequência do ciclo; as etapas de 1 a 4 representam o mamífero, e de 5 a 8 o inseto.</p><div class="layout"><div class="board"><p data-responsive-hint>Em telas pequenas, deslize o diagrama horizontalmente para ler os detalhes.</p><div data-responsive-scroll="diagram" role="region" aria-label="Área de leitura do diagrama" tabindex="0" style="--responsive-diagram-width:560px"><svg id="cycle" viewBox="0 0 620 650" role="group" aria-labelledby="ct cd"><title id="ct">Ciclo de Trypanosoma cruzi</title><desc id="cd">Oito etapas em sequência, da entrada no mamífero à formação de tripomastigotas metacíclicos no inseto.</desc><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#598c7d"/></marker></defs><rect x="4" y="4" width="612" height="309" rx="18" fill="#e1eee8"/><rect x="4" y="329" width="612" height="317" rx="18" fill="#f2eadc"/><g font-family="system-ui" font-weight="bold" fill="#31584d" font-size="17"><text x="22" y="29">HOSPEDEIRO MAMÍFERO</text><text x="22" y="356">VETOR TRIATOMÍNEO</text></g><g id="arrows"></g><g id="nodes"></g></svg></div></div><div><p class="tag" id="host"></p><h3 id="stageTitle" tabindex="-1"></h3><svg id="stagePic" viewBox="0 0 132 86" role="img" aria-label="Ilustração esquemática da etapa"></svg><p><strong id="formName"></strong></p><p class="detail" id="stageText" aria-live="polite"></p><div class="controls"><button id="prev" type="button" class="secondary">Anterior</button><button id="next" type="button">Próxima etapa</button><button id="play" type="button" class="secondary" aria-pressed="false">Reproduzir ciclo</button></div><label for="visited">Etapas exploradas <span id="visitedCount">1 / 8</span></label><progress id="visited" value="1" max="8"></progress><div class="steps" id="stepButtons"></div><p class="muted">O parasito também pode circular entre mamíferos domésticos e silvestres. Nem todo triatomíneo está infectado. O esquema não representa todas as variantes ecológicas do ciclo.</p></div></div></section>
 <section class="panel" data-activity-region="section" data-activity-section="03" aria-labelledby="activity-section-03-title"><h2 id="activity-section-03-title">Identifique as formas evolutivas</h2><div class="forms" id="forms"></div><p class="muted">SVGs originais e esquemáticos, sem escala. Núcleo em tom claro, cinetoplasto em dourado; nas formas flageladas, a linha fina representa o flagelo. Os desenhos não substituem identificação laboratorial.</p></section>
 <section class="panel" data-activity-region="section" data-activity-section="04" aria-labelledby="activity-section-04-title"><h2 id="activity-section-04-title">Transmissão e prevenção</h2><p>O ciclo vetorial não é a única forma de transmissão. Escolha uma via para conhecer as medidas preventivas correspondentes.</p><div class="controls" id="routes"></div><h3 id="routeName"></h3><p id="routeHow"></p><p class="detail" id="routePrevention" aria-live="polite"></p><p>Ao encontrar um inseto suspeito, evite manipulá-lo diretamente e solicite orientação à vigilância local. Em caso de suspeita de infecção, procure um serviço de saúde. Esta atividade é educacional, não diagnóstica.</p></section>
@@ -287,81 +259,22 @@ function feedback(s,error=false){$('feedback').textContent=s;$('feedback').class
 function renderQuiz(focus=false){attempted=false;passed=false;$('score').textContent=score+' / 80';$('qcount').textContent=Math.min(q+1,8)+' / 8';$('quizProgress').value=q;$('advance').disabled=true;$('check').disabled=q===questions.length;$('answers').hidden=q===questions.length;$('options').replaceChildren();if(q===questions.length){$('question').textContent='Desafio concluído';feedback('Resultado final: '+score+' de 80 pontos. Revise o ciclo ou reinicie os desafios.')}else{const item=questions[q];$('question').textContent=item[0];item[1].forEach((option,i)=>{const label=document.createElement('label');label.className='option';const input=document.createElement('input');input.type='radio';input.name='choice';input.value=i;label.append(input,document.createTextNode(option));$('options').append(label)});$('advance').textContent=q===7?'Concluir desafio':'Próxima questão';feedback('Escolha uma resposta e confira.')}if(focus)$('question').focus()}
 $('check').onclick=()=>{if(passed||q>=questions.length)return;const selected=document.querySelector('input[name=choice]:checked');if(!selected){feedback('Selecione uma resposta.',true);return}const item=questions[q],r=result(Number(selected.value),item[2],!attempted);attempted=true;if(!r.ok){feedback('Ainda não. '+item[3]+' Tente novamente.',true);return}passed=true;score+=r.points;$('score').textContent=score+' / 80';$('quizProgress').value=q+1;$('check').disabled=true;$('advance').disabled=false;$('options').querySelectorAll('input').forEach(e=>e.disabled=true);feedback('Correto! '+item[3]+(r.points?' +10 pontos.':''));$('advance').focus()};$('advance').onclick=()=>{if(passed){q++;renderQuiz(true)}};$('restart').onclick=()=>{q=0;score=0;renderQuiz(true)};renderQuiz();
 </script><script data-panda-runtime="1">
-/* Shared Panda player lifecycle v1. No remote script required. */
+/* Shared Panda iframe configuration. Native player controls only. */
 (()=>{
 'use strict';
 const videos={"https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=fde6bb23-3e2f-42a4-97a9-0abe9593a879":{"title":"Panda Videos, Carlos Chagas","id":"4f77e017-3920-4203-ace9-4d8cda48ef31","external":"fde6bb23-3e2f-42a4-97a9-0abe9593a879"}};
 const permissions='accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen';
-const states=new Map();let sequence=0;
-const texts={
- idle:'O vídeo será carregado quando estiver próximo da área visível.',
- loading:'Aguardando a confirmação do player.',
- ready:'Player pronto. Use os controles do vídeo para iniciar a reprodução.',
- playable:'O player informou que o vídeo pode ser reproduzido.',
- error:'O player informou uma falha. Tente novamente ou abra o vídeo separadamente, se autorizado.',
- unconfirmed:'Ainda não foi possível confirmar o player. Verifique sua conexão e as permissões do domínio; tente novamente se necessário.'
-};
-function setState(s,name){
- clearTimeout(s.timer);s.timer=null;s.controls.dataset.pandaState=name;s.status.textContent=texts[name];
-}
-function wait(s){
- if(!s.url||!s.frame.isConnected||s.controls.dataset.pandaState!=='idle')return;
- setState(s,'loading');s.timer=setTimeout(()=>{if(s.controls.dataset.pandaState==='loading')setState(s,'unconfirmed');},18000);
-}
-const observer=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
- for(const e of entries){const s=states.get(e.target);if(e.isIntersecting&&s)wait(s);}
-},{rootMargin:'200px',threshold:0}):null;
-function configure(f,video){
- f.dataset.pandaPlayer='1';f.title=video.title;f.width='960';f.height='540';f.loading='lazy';
+function configure(f){
+ const video=videos[f.getAttribute('src')||''];
+ if(!video)return;
+ f.title=video.title;f.width='960';f.height='540';f.loading='lazy';
  f.allow=permissions;f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
 }
-function findLink(anchor,url){
- const next=anchor.nextElementSibling;if(!next)return null;
- const links=next.matches('a[href]')?[next]:next.matches('p')?[...next.querySelectorAll('a[href]')]:[];
- return links.find(a=>a.getAttribute('href')===url&&!a.dataset.pandaOpen)||null;
-}
-function mount(f){
- const url=f.getAttribute('src')||'',video=videos[url],existing=states.get(f);
- if(!video){if(existing){clearTimeout(existing.timer);existing.timer=null;existing.url='';existing.controls.hidden=true;}return;}
- if(existing&&existing.url===url)return;
- configure(f,video);
- const anchor=f.parentElement.matches('[data-panda-shell="1"]')?f.parentElement:f;
- let s=existing;
- if(!s){
-  const key=String(++sequence),controls=document.createElement('div'),status=document.createElement('span'),retry=document.createElement('button');
-  controls.dataset.pandaControls=key;status.dataset.pandaStatus='';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
-  retry.type='button';retry.dataset.pandaRetry='';retry.textContent='Recarregar vídeo';controls.append(status,retry);
-  const oldLink=findLink(anchor,url);
-  const link=oldLink||document.createElement('a');link.dataset.pandaOpen=key;link.target='_blank';link.rel='noopener noreferrer';
-  if(!oldLink){link.textContent='Abrir vídeo separadamente';controls.append(link);}
-  anchor.after(controls);
-  s={frame:f,controls,status,retry,link,oldLink,anchor,timer:null,url:''};states.set(f,s);
-  retry.addEventListener('click',()=>{if(!s.url)return;setState(s,'idle');f.setAttribute('src',s.url);wait(s);});
-  f.addEventListener('error',()=>{if(s.url)setState(s,'error');});
- }
- s.url=url;s.controls.hidden=false;s.link.href=url;s.link.setAttribute('aria-label','Abrir '+video.title+' separadamente (nova aba)');
- setState(s,'idle');
- if(observer){observer.unobserve(f);observer.observe(f);}else wait(s);
-}
-function scan(){
- for(const [f,s] of states)if(!f.isConnected){clearTimeout(s.timer);observer?.unobserve(f);s.controls.remove();if(s.oldLink)delete s.oldLink.dataset.pandaOpen;states.delete(f);}
- document.querySelectorAll('iframe[data-panda-player="1"]').forEach(mount);
-}
-window.addEventListener('message',event=>{
- if(!event.data||typeof event.data!=='object')return;
- for(const s of states.values()){
-  if(!s.url||!s.frame.isConnected||event.source!==s.frame.contentWindow||event.origin!==new URL(s.url).origin)continue;
-  const video=videos[s.url],id=event.data.video;
-  if(typeof id==='string'&&id!==video.id&&id!==video.external)return;
-  if(event.data.message==='panda_error')setState(s,'error');
-  else if(event.data.message==='panda_canplay'||event.data.message==='panda_play')setState(s,'playable');
-  else if(event.data.message==='panda_ready'&&s.controls.dataset.pandaState!=='playable')setState(s,'ready');
-  return;
- }
-});
-function relevant(n){return n.nodeType===1&&(n.matches('iframe[data-panda-player="1"]')||n.querySelector('iframe[data-panda-player="1"]'));}
+const selector='iframe[data-panda-player="1"]';
+function scan(){document.querySelectorAll(selector).forEach(configure);}
+function relevant(n){return n.nodeType===1&&(n.matches(selector)||n.querySelector(selector));}
 new MutationObserver(records=>{
- if(records.some(r=>r.type==='attributes'?r.target.matches('iframe[data-panda-player="1"]'):[...r.addedNodes,...r.removedNodes].some(relevant)))scan();
+ if(records.some(r=>r.type==='attributes'?r.target.matches(selector):[...r.addedNodes].some(relevant)))scan();
 }).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
 scan();
 })();

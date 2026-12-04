@@ -23,31 +23,3 @@ iframe[data-panda-player="1"] {
   height: 100%;
   max-width: none;
 }
-[data-panda-controls] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 14px;
-  margin: 8px 0 12px;
-  font-size: .875rem;
-  color: var(--pv-muted, #4f6571);
-}
-[data-panda-controls] [data-panda-status] {
-  flex: 1 1 100%;
-  overflow-wrap: anywhere;
-}
-[data-panda-controls][data-panda-state="error"] [data-panda-status],
-[data-panda-controls][data-panda-state="unconfirmed"] [data-panda-status] {
-  color: var(--pv-error, #9d392c);
-}
-[data-panda-controls] button[data-panda-retry] {
-  font: 650 .875rem/1.4 var(--pv-font, system-ui, sans-serif);
-  color: var(--pv-brand-strong, #104d45);
-  background: var(--pv-surface, #fff);
-  border: 1px solid var(--pv-control-line, #829ba4);
-  border-radius: var(--pv-control-radius, 8px);
-  padding: 7px 12px;
-  cursor: pointer;
-}
-[data-panda-controls] a, a[data-panda-open] { overflow-wrap: anywhere; }
-[data-panda-controls][hidden] { display: none; }
