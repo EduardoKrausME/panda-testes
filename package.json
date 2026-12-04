@@ -6,7 +6,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "npm run test:static && npm run test:architecture && npm run test:design && npm run test:player && npm run test:navigation && npm run test:science && npm run test:browser",
+    "test": "npm run test:static && npm run test:architecture && npm run test:design && npm run test:player && npm run test:navigation && npm run test:responsive && npm run test:science && npm run test:browser",
     "test:static": "node tests/static.mjs",
     "test:browser": "playwright test",
     "test:external": "node tests/external.mjs",
@@ -18,7 +18,9 @@
     "test:player": "node --test tests/player.test.mjs",
     "player:sync": "node tests/sync-player.mjs",
     "test:navigation": "node --test tests/navigation.test.mjs",
-    "navigation:sync": "node tests/sync-navigation.mjs"
+    "navigation:sync": "node tests/sync-navigation.mjs",
+    "test:responsive": "node --test tests/responsive.test.mjs",
+    "responsive:sync": "node tests/sync-responsive.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.51.1",

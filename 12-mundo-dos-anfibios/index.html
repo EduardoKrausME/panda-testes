@@ -121,6 +121,40 @@ nav[data-collection-nav="1"] {
 @media (max-width: 620px) {
   [data-collection-nav="1"] .collection-links { grid-template-columns: minmax(0, 1fr); }
 }
+</style><style data-responsive-design="1">
+/* Responsive reading layer. Keep scientific SVG geometry and local game states. */
+body[data-activity-schema="1"] :is(main,header,footer,section,fieldset,article,figure) { min-width: 0; }
+body[data-activity-schema="1"] :is(img,canvas,audio,video,select,textarea,input,progress) { max-width: 100%; box-sizing: border-box; }
+body[data-activity-schema="1"] :is(button,legend,label,summary,th,td) { overflow-wrap: anywhere; }
+body[data-activity-schema="1"] button { max-width: 100%; white-space: normal; }
+body[data-activity-schema="1"] :is(.layout,.explorer,.game,.grid,.controls,.stats,.metrics,.forms,.filters,.compare,.match-layout,.passport,.medals,.sliders,.rooms,.timeline,.words,.rating,.steps,.bases,.collection-links) > * { min-width: 0; }
+body[data-activity-schema="1"] :is(.tablewrap,.table-wrap,.scroll,.route,.timeline,[data-responsive-scroll]) { max-width: 100%; min-width: 0; }
+body[data-activity-schema="1"] :is(.tablewrap,.table-wrap,.scroll,[data-responsive-scroll]) { overflow-x: auto; overscroll-behavior-inline: contain; }
+[data-responsive-scroll] { padding: 2px; box-sizing: border-box; }
+[data-responsive-scroll]:focus-visible { outline: 2px solid var(--pv-focus); outline-offset: -2px; }
+[data-responsive-scroll] > svg { display: block; height: auto; }
+[data-responsive-hint] { display: none; font-size: .82rem; color: var(--pv-muted); margin: 6px 0; }
+@media (max-width: 760px) {
+  body[data-activity-schema="1"] :is(.tablewrap,.table-wrap,.scroll) table { min-width: 420px; }
+  body[data-activity-schema="1"] .table-wrap table { min-width: 980px; }
+  [data-responsive-scroll] > svg { min-width: var(--responsive-diagram-width, 480px); max-width: none; width: 100%; }
+  [data-responsive-hint] { display: block; }
+  body:is([data-activity-id="18"],[data-activity-id="19"],[data-activity-id="20"]) [data-activity-media="true"] :is(.grid,.layout) { grid-template-columns: minmax(0,1fr); }
+  body[data-activity-id="18"] .progress-box { flex-wrap: wrap; }
+  body[data-activity-id="22"] .timeline button { grid-template-columns: minmax(0,1fr); gap: 3px; }
+  body[data-activity-id="13"] .legend { flex-wrap: wrap; }
+}
+@media (max-width: 420px) {
+  body[data-activity-schema="1"] :is(.rating,.forms,.metrics,.stats,.sliders,.filters,.medals) { column-gap: 8px; }
+  body[data-activity-id="5"] .rating { grid-template-columns: minmax(0,1fr); }
+  body[data-activity-id="7"] .steps { grid-template-columns: minmax(0,1fr); }
+  body[data-activity-id="14"] .event-list { grid-template-columns: minmax(0,1fr); }
+  body[data-activity-id="25"] .steps { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  body[data-activity-id="29"] :is(.passport,.timeline) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  body[data-activity-id="30"] .medals { grid-template-columns: minmax(0,1fr); }
+  body[data-activity-schema="1"] :is(.actions,.controls,.moves) { flex-wrap: wrap; }
+  body[data-activity-schema="1"] dialog { max-width: calc(100% - 24px); box-sizing: border-box; }
+}
 </style><style data-activity-design="1">
 /* Shared visual system v1 - generated inline in every activity.
    Generic rules follow local CSS; specialized selectors keep their specificity.
