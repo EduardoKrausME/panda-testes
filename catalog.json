@@ -31,6 +31,20 @@
       "next": 12
     },
     {
+      "id": 12,
+      "title": "Explorando o mundo dos anfíbios",
+      "path": "12-mundo-dos-anfibios/index.html",
+      "video": "https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=95b13bce-036b-46d7-bc04-7ac615ea9a5f",
+      "next": 13
+    },
+    {
+      "id": 21,
+      "title": "Missão contra a malária",
+      "path": "21-missao-contra-malaria/index.html",
+      "video": "https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=36ee8b4c-2045-42ca-a9af-29615c3734c8",
+      "next": 22
+    },
+    {
       "id": 22,
       "title": "Uma vida dedicada à ciência",
       "path": "22-uma-vida-dedicada-a-ciencia/index.html",
