@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   static:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
       STRICT_AUDIT: ${{ inputs.strict_audit && '1' || '0' }}
@@ -32,7 +32,7 @@ jobs:
           name: static-audit
           path: audit-results/
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       STRICT_AUDIT: ${{ inputs.strict_audit && '1' || '0' }}
@@ -53,7 +53,7 @@ jobs:
             playwright-report/
             test-results/
   external:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
