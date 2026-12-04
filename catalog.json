@@ -140,6 +140,19 @@
       "next": 20
     },
     {
+      "id": 20,
+      "title": "Laboratório de tradução científica",
+      "path": "20-laboratorio-traducao-cientifica/index.html",
+      "video": "https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=95b13bce-036b-46d7-bc04-7ac615ea9a5f",
+      "videos": [
+        "https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=95b13bce-036b-46d7-bc04-7ac615ea9a5f",
+        "https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=3a486aac-9b38-46c4-924e-8c5914622e2f",
+        "https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=98cc7197-a399-4406-b11e-4c72aef6c54a",
+        "https://player-vz-b6abcc7b-7a4.tv.pandavideo.com.br/embed/?v=dcc0c6f8-55c0-43fa-b677-908d19b2ba5b"
+      ],
+      "next": 21
+    },
+    {
       "id": 21,
       "title": "Missão contra a malária",
       "path": "21-missao-contra-malaria/index.html",
