@@ -1,0 +1,81 @@
+{
+  "activity": 8,
+  "checked": "2026-12-04",
+  "assets": [
+    {
+      "id": "portrait",
+      "type": "foto",
+      "title": "Carlos Chagas no laboratório",
+      "date": "Data da fotografia não determinada; disponibilizada em 2013",
+      "credit": "ZEISS Microscopy",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Carlos_Chagas.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Carlos_Chagas.png",
+      "alt": "Retrato histórico em preto e branco de um pesquisador de jaleco sentado ao lado de microscópio.",
+      "changes": "Sem alterações; exibição proporcional."
+    },
+    {
+      "id": "team",
+      "type": "foto",
+      "title": "Equipe científica em Manguinhos",
+      "date": "1908",
+      "credit": "Autor desconhecido; Domínio público / Casa de Oswaldo Cruz, BR RJCOC 02-10-20-15-004-005",
+      "license": "Domínio público",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Oswaldo_Cruz%2C_Carlos_Chagas%2C_Arthur_Neiva_e_outros_cientistas_em_frente_%C3%A0_Casa_de_Ch%C3%A1%2C_em_Manguinhos%2C_Casa_de_Oswaldo_Cruz_(BR_RJCOC_02-10-20-15-004-005).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Oswaldo_Cruz%2C_Carlos_Chagas%2C_Arthur_Neiva_e_outros_cientistas_em_frente_%C3%A0_Casa_de_Ch%C3%A1%2C_em_Manguinhos%2C_Casa_de_Oswaldo_Cruz_(BR_RJCOC_02-10-20-15-004-005).jpg",
+      "alt": "Grupo de cientistas reunidos diante de um pavilhão com treliças em Manguinhos.",
+      "changes": "Sem alterações."
+    },
+    {
+      "id": "paper",
+      "type": "documento",
+      "title": "Nova tripanozomiaze humana",
+      "date": "Agosto de 1909",
+      "credit": "Carlos Chagas, Memórias do Instituto Oswaldo Cruz, 1(2), 159–218",
+      "license": "Domínio público",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Nova_tripanozomiaze_humana.pdf",
+      "url": "https://doi.org/10.1590/S0074-02761909000200008",
+      "alt": "Artigo científico de 1909; acesso ao documento por link.",
+      "changes": "Referência ao documento original, sem transcrição integral."
+    },
+    {
+      "id": "press",
+      "type": "documento",
+      "title": "Moléstia “Carlos Chagas”",
+      "date": "12 de agosto de 1911 (publicação)",
+      "credit": "Jornal O Malho",
+      "license": "Domínio público",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Mol%C3%A9stia_%22Carlos_Chagas%22.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Mol%C3%A9stia_%22Carlos_Chagas%22.jpg",
+      "alt": "Registro fotográfico de uma conferência com numeroso público em uma sala da Academia Nacional de Medicina.",
+      "changes": "Sem alterações."
+    }
+  ],
+  "references": [
+    {
+      "title": "Fiocruz — A descoberta",
+      "url": "https://chagas.fiocruz.br/historia/a-descoberta/"
+    },
+    {
+      "title": "IOC — Carlos Chagas",
+      "url": "https://www.ioc.fiocruz.br/personalidades/carlos-chagas"
+    },
+    {
+      "title": "IOC — 110 anos da publicação da descoberta",
+      "url": "https://www.ioc.fiocruz.br/node/3915"
+    },
+    {
+      "title": "IOC — 115 anos da revista Memórias",
+      "url": "https://www.ioc.fiocruz.br/node/8132"
+    },
+    {
+      "title": "CDC — Como ocorre a transmissão",
+      "url": "https://www.cdc.gov/chagas/spreads/index.html"
+    }
+  ],
+  "notes": "Fotos e reprodução jornalística verificadas nas fichas de licença do Wikimedia Commons; documento científico referenciado por DOI, com estatuto de domínio público registrado no Commons. Imagens remotas sem alteração; SVGs originais didáticos."
+}
